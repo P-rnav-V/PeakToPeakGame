@@ -15,3 +15,8 @@ Team 20 is developing a text-based adventure game with RPG elements, set in a fa
 - [Yilan Li](https://git.cardiff.ac.uk/c24064415)
 - [Pranav Varanasi](https://git.cardiff.ac.uk/c24062879)
 
+
+## Useful Links
+
+- Trello ([Kanban Board](https://www.atlassian.com/agile/kanban/boards#:~:text=A%20kanban%20board%20is%20an,order%20in%20their%20daily%20work.) ) - [Invite to the group link](https://trello.com/invite/6710ee16e475a51218143a70/ATTI310c64ba24674c5e4d91761d10762bddCA11392B) - please join as soon as you can, this way we can keep track at what point we're all at. -> [Peak to Peak Board](https://trello.com/invite/b/6710f1ab52c67484d8696224/ATTIab714e471067dbc1405d3437b5de3736AA3F0260/peak-to-peak-kanban)
+-
