@@ -60,3 +60,5 @@ shadow_mimic ={
     "xp": 29
     "gold": 39
 }
+
+
