@@ -1,0 +1,30 @@
+import string
+
+def remove_punct(text):
+    return ''.join(char for char in text if char not in string.punctuation)
+
+def remove_spaces(text):
+    return text.strip()
+
+def normalise_input(user_input):
+    text = remove_punct(user_input)
+    text = remove_spaces(text)
+    return text.lower()
+
+def dialogue():
+    while True:
+        player_input = normalise_input(input("please choose your options:"))
+        if player_input == "1":
+            pass
+        elif player_input == "2":
+            pass
+        elif player_input == 'help':
+            print("\033[33mAvailable commands:\033[0m")
+            print("\033[33m- north, south, east, west: Move in a direction\033[0m")
+            print("\033[33m- pick <item>: Pick up an item from the room\033[0m")
+            print("\033[33m- exit, quit: Quit the game\033[0m")
+            print("\033[33m- TBD\033[0m")
+            pass
+        else:
+            print("\033[31mPlease choose between options given\033[0m")
+            print("\033[31mType 'help' for help\033[0m")
