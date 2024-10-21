@@ -49,3 +49,22 @@ npc_002 = {
     "quest_id": "quest_002",  
     "location_id": "location_002"  
 }
+npc_003 = {
+    "id": "npc_003",
+    "name": "Ashmyr the Alchemist",
+    "description": "A powerful alchemist with a strong accent",
+    "dialogue":{
+        "greeting": "Who art thou?",
+        "quest_offer": "You shalt do something for me.",
+        "quest_reminder": "Art thou slacking?",
+        "farewell": "Improve thyself henceforth."
+    },
+    "inventory": [
+        {
+            "item_id": "item_004",
+            "quantity": 3
+            }
+        ],
+    "quest_id": "quest_003",
+    "location_id": "location_003"
+}
