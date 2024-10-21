@@ -1,3 +1,8 @@
+north_village_items = {}
+east_village_items = {}
+west_village_items = {}
+south_village_items = {}
+
 item_001 = {
     "id": "item_001",
     "name": "Iron Sword",
