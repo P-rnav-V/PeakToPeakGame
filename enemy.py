@@ -1,7 +1,7 @@
 import enemy_attacks from actions.py
 
 monster =[
-    goblin, ghoul, vampire
+    goblin, ghoul, vampire, shadow_mimic
 ]
 encounter = {}
 
@@ -61,4 +61,17 @@ shadow_mimic ={
     "gold": 39
 }
 
+clay_person_fight ={
+    #if possible make this an npc that can sell to player but can be turned into an encounter if player messes up
+    "id": "monster_004"
+    "name" : "Clay Human"
+    "desc": """"""
+    "attacks":[]
+    "actions":[]
+    "mana":32
+    "xp": 45
+    "gold" : 50
 
+}
+
+clay_person_encounter = {}
