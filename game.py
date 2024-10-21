@@ -13,15 +13,11 @@ from quest import *
 
 WEIGHT_LIMIT = 2.0
 
-
-
 def list_of_items(items):
     """This function takes a list of items (see items.py for the definition) and
     returns a comma-separated list of item names (as a string)
     """
     return', '.join(item['name'] for item in items)
-    pass
-
 
 def print_room_items(room):
     """This function takes a room as an input and nicely displays a list of items
@@ -35,9 +31,6 @@ def print_room_items(room):
          print()
     else:
          return      #print()
-
-
-
 def print_inventory_items(items):
     """This function takes a list of inventory items and displays it nicely, in a
     manner similar to print_room_items(). The only difference is in formatting:
