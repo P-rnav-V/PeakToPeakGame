@@ -1,9 +1,16 @@
 #!/usr/bin/python3
 
-from map import rooms
-from player import *
+from actions import *
+from buildings import *
+from enemy import *
 from items import *
-from gameparser import *
+from locations import *
+from map import *
+from npcs import *
+from parser import *
+from player import *
+from quest import *
+
 WEIGHT_LIMIT = 2.0
 
 
