@@ -27,11 +27,24 @@ locations = [
         "items": [{}]
     },
     {
-        "id": "village_south",
-        "name": "Spring Village",
-        "description": "Village themed around Spring.",
-        "directions": {},
-        "npcs": [],     
-        "items": [{}]
-    }
+    "id": "village_south",
+    "name": "Spring Village",
+    "description": "A village themed around spring, full of blooming flowers, lush greenery, and vibrant energy. The center of the village is dominated by the Fountain of Seasons, where the villagers gather.",
+    "directions": {
+        "north": "forest_edge",
+        "east": "flower_fields",
+        "south": "village_entrance",
+        "west": "old_windmill"
+    },
+    "npcs": [
+        "npc_bartender",
+        "npc_blacksmith",
+        "npc_herbalist",
+        "npc_guildmaster"
+    ],
+    "items": [
+        "item_health_potion",
+        "item_flower_bouquet"
+    ]
+}
 ]
