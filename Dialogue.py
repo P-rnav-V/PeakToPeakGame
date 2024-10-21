@@ -22,6 +22,8 @@ def dialogue(npc_name):
             player_input = normalise_input(input("please choose your options:"))
             if player_input in npc["replies"]:
                 print(f"\033[92m{npc_name}: {npc['replies'][player_input]}\033[0m")
+                if npc['replies'][player_input] =="leave":
+                    break
 
             elif player_input == 'help':
                 print("\033[33mAvailable commands:\033[0m")
@@ -36,7 +38,7 @@ def dialogue(npc_name):
                 print("\033[31mType 'help' for help\033[0m")
 
     else:
-        print(f"there are no {npc_name}  nemed NPC。")
+        print(f"there are no {npc_name} nemed NPC。")
 
 
 dialogue("trash_can")
