@@ -30,12 +30,13 @@ ghoul ={
 vampire ={
     "id": "monster_002"
     "name": "Vampire"
-    "desc": """You felt a chill creep down your neck. You heard something squek behind you. 
+    "desc": """You felt a chill creep down your neck. You heard something squeak behind you. 
             As you move forward you see a man. A man with a figure that was well built considering
-            the environment. Too well built. He stook tall, had long hair that flowed like silk.
+            the environment. Too well built. He stood tall, had long hair that flowed like silk.
             He was muscular enough that he could probably lift a boar, but you felt as if he could carry
             more. He was wearing a well tailored suit that suffered no damage and was cleaner than anything
-            in the world. His pitch black cloack was """
+            in the world. His pitch black cloak was levitating. He smiled with you and his snow white teeth
+            showed his long fangs. A vampire, and he appears to be hungry!"""
     "attacks": [enemy_attacks[2], enemy_attacks[3]]
     "actions":[]
     "mana": 67
@@ -46,7 +47,13 @@ vampire ={
 shadow_mimic ={
     "id": "monster_003"
     "name": "Shadow Mimic"
-    "desc": ""
+    "desc": """You feel something touch your feet. You look behind you and all you see is your shadow.
+            You then look up to see if maybe something flew over, but all you see is the dim sun trying
+            to shine through the gas. Wait! The sun is far too dim to create such a clear shadow beneath
+            your feet. You see no other light source. You look at your shadow in disbelief. It moves on its own.
+            Waving back to you and it seperates from your feet. It gains form from its 2d self into the third
+            dimension. It resembles you, if you were made of nothing but darkness itself. It pulls out something
+            that's like your sword. You ready yourself, to fight yourself!"""
     "attacks": [enemy_attacks[4], enemy_attacks[5]]
     "actions":[]
     "mana": 35
