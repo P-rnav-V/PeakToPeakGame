@@ -1,7 +1,7 @@
 item_001 = {
     "id": "item_001",
     "name": "Iron Sword",
-    "type": "weapon",        
+    "type": "weaponH",        
     "description": "A sturdy iron sword.",
     "damage": 10,            
     "value": 50              
@@ -23,6 +23,15 @@ item_003 = {
     "description": "Restores 20 health when consumed.",
     "healing": 20,
     "value": 10
+}
+
+item_004 = {
+    "id" : "item_004"
+    "name": "Silver Sword"
+    "type": "weaponM"
+    "description": "A silver blade perfect for destroying unworldly creatures."
+    "damage": 10,
+    "value": 50
 }
 
     
