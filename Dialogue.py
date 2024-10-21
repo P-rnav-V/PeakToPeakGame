@@ -31,7 +31,6 @@ def dialogue(npc_name):
                 print("\033[33m- pick <item>: Pick up an item from the room\033[0m")
                 print("\033[33m- exit, quit: Quit the game\033[0m")
                 print("\033[33m- TBD\033[0m")
-                pass
             else:
 
                 print("\033[31mPlease choose between options given\033[0m")
