@@ -5,7 +5,7 @@ locations = [
         "description": "Village themed around Winter",
         "directions": {
             "north": "",  
-            "east": ""    
+            "west" : ""
         },
         "npcs": [],  
         "items": [{}]
