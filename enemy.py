@@ -25,3 +25,5 @@ vampire ={
     "actions":[]
     "mana": 67
 }
+
+
