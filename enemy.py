@@ -1,3 +1,5 @@
+import enemy_attacks from actions.py
+
 monster =[
     goblin
 ]
@@ -8,4 +10,9 @@ goblin ={
         "name" : "Goblin"
 } 
 
-ghoul
+ghoul ={
+    "id": "monster_002"
+    "name": "Ghoul"
+    "attacks": [enemy_attacks[0], enemy_attacks[1]]
+    #use the above as 
+}
