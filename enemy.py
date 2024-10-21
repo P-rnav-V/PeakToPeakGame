@@ -6,24 +6,39 @@ monster =[
 encounter = {}
 
 goblin ={
-        "id" : "monster_001"
+        "id" : "monster_000"
         "name" : "Goblin"
 } 
 
 ghoul ={
-    "id": "monster_002"
+    "id": "monster_001"
     "name": "Ghoul"
+    "desc": """You encounter a creature that looks human but upon further inspection you
+             realise something horrific. Their skin is a pale green blue. The type you would see
+             in a pool of water that was slowly getting infected. Their skin had holes filled with
+             squirming parasites and worms. You recoil in disgust hoping that none from them will
+             enter your suit. The last thing about them terrifies you. This person or foul creature is
+             as transparent as the thinnest fog, as if they were almost a part of it. By god! Why did you
+             not recoginze it by now? It's a ghoul and it's coming in to attack!"""
     "attacks": [enemy_attacks[0], enemy_attacks[1]]
     "actions":[]
     "mana":45
     }
 
 vampire ={
-    "id": "monster_003"
+    "id": "monster_002"
     "name": "Vampire"
+    "desc": ""
     "attacks": [enemy_attacks[2], enemy_attacks[3]]
     "actions":[]
     "mana": 67
 }
 
-
+shadow_mimic ={
+    "id": "monster_003"
+    "name": "Shadow Mimic"
+    "desc": ""
+    "attacks": [enemy_attacks[4], enemy_attacks[5]]
+    "actions":[]
+    "mana": 35
+}
