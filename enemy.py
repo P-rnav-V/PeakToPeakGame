@@ -23,15 +23,22 @@ ghoul ={
     "attacks": [enemy_attacks[0], enemy_attacks[1]]
     "actions":[]
     "mana":45
+    "xp": 34
     }
 
 vampire ={
     "id": "monster_002"
     "name": "Vampire"
-    "desc": ""
+    "desc": """You felt a chill creep down your neck. You heard something squek behind you. 
+            As you move forward you see a man. A man with a figure that was well built considering
+            the environment. Too well built. He stook tall, had long hair that flowed like silk.
+            He was muscular enough that he could probably lift a boar, but you felt as if he could carry
+            more. He was wearing a well tailored suit that suffered no damage and was cleaner than anything
+            in the world. His pitch black cloack was """
     "attacks": [enemy_attacks[2], enemy_attacks[3]]
     "actions":[]
     "mana": 67
+    "xp" : 54
 }
 
 shadow_mimic ={
@@ -41,4 +48,5 @@ shadow_mimic ={
     "attacks": [enemy_attacks[4], enemy_attacks[5]]
     "actions":[]
     "mana": 35
+    "xp": 29
 }
