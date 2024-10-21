@@ -1,3 +1,8 @@
+north_village_items = {}
+east_village_items = {}
+west_village_items = {}
+south_village_items = {}
+
 item_001 = {
     "id": "item_001",
     "name": "Iron Sword",
@@ -9,7 +14,7 @@ item_001 = {
 
 item_002 = {
     "id": "item_002",
-    "name": "Steel Armor",
+    "name": "Steel Armour",
     "type": "armor",         
     "description": "Strong steel armor.",
     "defense": 15,           
@@ -33,5 +38,10 @@ item_004 = {
     "damage": 10,
     "value": 50
 }
-
-    
+  
+item_list = {
+    "Iron Sword": item_001,
+    "Steel Armour": item_002,
+    "Healing Potion": item_003,
+    "Silver Sword": item_004
+}
