@@ -9,7 +9,7 @@ from locations import location_list
 from npcs import *
 from parser import *
 from player import *
-from quest import *
+from quest import quest_list
 
 WEIGHT_LIMIT = 2.0
 
