@@ -2,6 +2,7 @@
 
 from actions import *
 from buildings import *
+from combat import *
 from enemy import *
 from items import item_list
 from locations import location_list
