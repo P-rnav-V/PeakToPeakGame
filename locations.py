@@ -5,14 +5,10 @@ locations = [
         "description": "Village themed around Winter",
         "directions": {
             "north": "",  
-            "east": ""    
+            "west" : ""
         },
         "npcs": [],  
-        "items": [
-            {
-                # Item details can go here
-            }
-        ]
+        "items": [{}]
     },
     {
         "id": "village_east",
@@ -20,10 +16,22 @@ locations = [
         "description": "Village themed around Autumn.",
         "directions": {},
         "npcs": [],     
-        "items": [
-            {
-                # Item details can go here
-            }
-        ]
+        "items": [{}]
+    },
+    {
+        "id": "village_west",
+        "name": "Summer Village",
+        "description": "Village themed around Summer.",
+        "directions": {},
+        "npcs": [],     
+        "items": [{}]
+    },
+    {
+        "id": "village_south",
+        "name": "Spring Village",
+        "description": "Village themed around Spring.",
+        "directions": {},
+        "npcs": [],     
+        "items": [{}]
     }
 ]
