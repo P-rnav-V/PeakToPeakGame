@@ -1,7 +1,7 @@
 import enemy_attacks from actions.py
 
 monster =[
-    goblin
+    goblin, ghoul, vampire
 ]
 encounter = {}
 
@@ -14,5 +14,14 @@ ghoul ={
     "id": "monster_002"
     "name": "Ghoul"
     "attacks": [enemy_attacks[0], enemy_attacks[1]]
-    #use the above as 
+    "actions":[]
+    "mana":45
+    }
+
+vampire ={
+    "id": "monster_003"
+    "name": "Vampire"
+    "attacks": [enemy_attacks[2], enemy_attacks[3]]
+    "actions":[]
+    "mana": 67
 }
