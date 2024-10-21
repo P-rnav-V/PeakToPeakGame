@@ -1,7 +1,7 @@
 locations = [
     {
         "id": "village_north",
-        "name": "Winter Village",
+        "name": "Vouri Järvi",
         "description": "Village themed around Winter",
         "directions": {
             "north": "",  
