@@ -1,0 +1,44 @@
+[
+    {
+        "id": "npc_kirill_001",
+        "name": "Kirill the Wanderer",
+        "description": "A mysterious bounty hunter who traverses the mountain peaks, keeping to the shadows. Kirill knows the dangers of the mists below, and his calm demeanor hides a wealth of survival knowledge. Though this is your first encounter, it seems as if he’s been waiting for you.",
+        "dialogue": {
+            "greeting": "So, you’ve found your way to the mountain’s peak. Not many make it this far without losing themselves in the mist below. Let me give you some advice—never stray too close to the edge. That mist will chew you up and spit you out before you even realize you’ve stepped too far.",
+            "quest_offer": "There’s a bounty waiting, and it’s no ordinary hunt. You'll need to stay sharp and keep to the higher paths—go too far down, and the mist will find you. Your target knows these peaks well, but so do I. Take the job if you think you're ready to face both the mountain and its dangers.",
+            "quest_reminder": "The mist won’t wait, and neither will the bounty. Every moment you delay is a step closer to losing yourself to those toxic clouds. You want to stay alive? Keep moving.",
+            "farewell": "The peaks will test you in ways you haven’t yet imagined. Stay above the mist, and trust your instincts. We’ll meet again, assuming the mountain lets you walk its paths a little longer."
+        },
+        "inventory": [],
+        "quest_id": "quest_bounty_001",
+        "location_id": "tavern_interior"
+    },
+    {
+        "id": "npc_raina",
+        "name": "Raina 'Whisperleaf'",
+        "description": "A serene and enigmatic herbalist who has lived on the mountain for longer than most can remember. Raina’s knowledge of the mountain’s plants and their medicinal properties is unparalleled, but her distant demeanor and cryptic words often leave people wondering about her past.",
+        "dialogue": {
+            "greeting": "The mountains speak if you listen closely. The plants that grow here... they know more than you or I ever will.",
+            "quest_offer": "I may have a task for you, if you’re willing. There are rare herbs that only grow on the most treacherous peaks, far from the safety of the village. Bring them to me, and I’ll see that you’re rewarded.",
+            "quest_reminder": "The herbs won’t last long if left in the wild for too long. Their magic fades with time. I trust you haven’t forgotten.",
+            "farewell": "Be careful where you tread. The mist below doesn’t just take lives—it steals memories. Sometimes, the hardest thing to reclaim is yourself."
+        },
+        "inventory": [],
+        "quest_id": "quest_herb_001",
+        "location_id": "herbalist_interior"
+    },
+    {
+        "id": "npc_garron",
+        "name": "Garron Stonegrip",
+        "description": "A gruff blacksmith with arms as solid as the anvil he works on. Garron is as tough as the mountain itself, shaping metal with the precision of a craftsman and the force of a warrior. Despite his rough exterior, he has a deep care for those who respect his craft.",
+        "dialogue": {
+            "greeting": "If you’re looking for weapons, you’ve come to the right place. But don’t waste my time if you don’t know the difference between steel and scrap.",
+            "quest_offer": "I need a rare ore that’s found only in the cliffs below the mist. It’s dangerous, but if you can bring it back, I’ll forge you something worth your trouble.",
+            "quest_reminder": "Still wandering around empty-handed? You won’t get far without that ore. It’s the only thing strong enough to withstand the cold up here.",
+            "farewell": "The mountain gives nothing for free. Remember that next time you ask for something without paying the price."
+        },
+        "inventory": [],
+        "quest_id": "quest_ore_001",
+        "location_id": "blacksmith_forge_interior"
+    }
+]

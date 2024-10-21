@@ -1,0 +1,136 @@
+[
+    {
+        "id": "village_center",
+        "name": "Blossomheart Square",
+        "description": "The heart of the Spring Village, where the radiant Fountain of Seasons stands amidst a canopy of cherry blossoms. The air is filled with the scent of flowers, and villagers gather here to share stories and news.",
+        "directions": {
+            "north": "market_square",
+            "south": "village_entrance",
+            "east": "flower_fields",
+            "west": "tavern_exterior"
+        },
+        "npcs": [],
+        "items": []
+    },
+    {
+        "id": "village_entrance",
+        "name": "Whispering Gate",
+        "description": "The southern entrance to Spring Village, marked by a towering arch entwined with vines and flowers. The wind carries the soft sounds of rustling leaves, welcoming travelers into the village.",
+        "directions": {
+            "north": "village_center"
+        },
+        "npcs": [],
+        "items": []
+    },
+    {
+        "id": "market_square",
+        "name": "Verdant Market",
+        "description": "A lively square bustling with merchants selling fresh produce, vibrant flowers, and hand-crafted goods. The vibrant colors and constant chatter of shoppers make this the perfect spot to catch up on local gossip.",
+        "directions": {
+            "south": "village_center",
+            "east": "herbalist_exterior",
+            "west": "blacksmith_forge_exterior"
+        },
+        "npcs": [],
+        "items": []
+    },
+    {
+        "id": "herbalist_exterior",
+        "name": "Mossy Hollow (Exterior)",
+        "description": "The quaint exterior of Mossy Hollow, a humble cottage surrounded by lush greenery and carefully cultivated herb gardens. The scent of freshly picked herbs wafts through the air, promising remedies for any ailment.",
+        "directions": {
+            "west": "market_square",
+            "south": "flower_fields",
+            "in": "herbalist_interior"
+        },
+        "npcs": ["npc_raina"],
+        "items": []
+    },
+    {
+        "id": "herbalist_interior",
+        "name": "Mossy Hollow (Interior)",
+        "description": "Inside the herbalist’s cottage, shelves overflow with jars of dried herbs, roots, and mysterious tinctures. A large wooden table in the center is covered in open books and brewing potions.",
+        "directions": {
+            "out": "herbalist_exterior"
+        },
+        "npcs": ["npc_raina"],
+        "items": []
+    },
+    {
+        "id": "blacksmith_forge_exterior",
+        "name": "Emberstone Forge (Exterior)",
+        "description": "The sturdy stone exterior of Emberstone Forge is lined with heavy iron tools and the scent of smoldering embers. The clanging of hammer on metal can be heard from within, promising finely crafted gear for any adventurer.",
+        "directions": {
+            "east": "market_square",
+            "north": "training_grounds",
+            "south": "tavern_exterior",
+            "in": "blacksmith_forge_interior"
+        },
+        "npcs": ["npc_garron"],
+        "items": []
+    },
+    {
+        "id": "blacksmith_forge_interior",
+        "name": "Emberstone Forge (Interior)",
+        "description": "Inside the forge, the heat from the roaring fire is almost palpable. Weapons, armor, and tools line the walls, and a large anvil sits in the center, where the blacksmith works tirelessly to shape red-hot metal.",
+        "directions": {
+            "out": "blacksmith_forge_exterior"
+        },
+        "npcs": ["npc_garron"],
+        "items": []
+    },
+    {
+        "id": "tavern_exterior",
+        "name": "The Blooming Mug Tavern (Exterior)",
+        "description": "The exterior of the Blooming Mug is adorned with ivy and wildflowers, inviting travelers to rest their feet. The soft glow of lantern light spills out of the windows, hinting at the warmth and revelry inside.",
+        "directions": {
+            "north": "blacksmith_forge_exterior",
+            "east": "village_center",
+            "in": "tavern_interior"
+        },
+        "npcs": [],
+        "items": []
+    },
+    {
+        "id": "tavern_interior",
+        "name": "The Blooming Mug Tavern (Interior)",
+        "description": "Inside, the tavern is alive with the sound of clinking mugs and hearty laughter. Travelers and villagers alike gather here for food, drink, and the latest gossip. The fire crackles warmly in the hearth, and a corner table is reserved for a mysterious bounty hunter.",
+        "directions": {
+            "out": "tavern_exterior"
+        },
+        "npcs": ["npc_kirill_001"],
+        "items": []
+    },
+    {
+        "id": "flower_fields",
+        "name": "Dewdrop Fields",
+        "description": "A vast field of wildflowers, with morning dew shimmering on every petal. Butterflies and bees flit between the blooms, and the peaceful atmosphere is only occasionally interrupted by a wandering adventurer in search of rare herbs.",
+        "directions": {
+            "north": "herbalist_exterior",
+            "west": "village_center"
+        },
+        "npcs": [],
+        "items": []
+    },
+    {
+        "id": "training_grounds",
+        "name": "The Ironclad Yard",
+        "description": "A rugged area where villagers train and hone their combat skills. Straw dummies and worn targets stand ready for sparring, and the clang of steel on steel echoes through the yard.",
+        "directions": {
+            "south": "blacksmith_forge_exterior",
+            "north": "village_exit_north"
+        },
+        "npcs": [],
+        "items": []
+    },
+    {
+        "id": "village_exit_north",
+        "name": "Northern Trail",
+        "description": "A narrow path winding out of the village toward unknown lands to the north. The well-trodden dirt trail disappears into a dense forest, marking the beginning of new adventures.",
+        "directions": {
+            "south": "training_grounds"
+        },
+        "npcs": [],
+        "items": []
+    }
+]
