@@ -8,6 +8,6 @@ player_attacks = [
 enemy_attacks =[
     {"id": "Eattack_000", "name" : "Ghastly claw", "damage": 20, "mana": 6,"type" :"minor", "desc":"The enemy scrathes you with their blood stained claws!"},
     {"id": "Eattack_001", "name" : "Ghastly spin", "damage": 24, "mana": 6,"type": "major", "desc":"The enemy spins its form into you as if it were a drill!"},
-    {"id": "Eattack_002", "name" : "Bloodsucking Universe", "damage": 34, "mana":14, "desc":"The enemy bites you and drains some of your blood!"}
-    {"id": "Eattack_003", "name" : "Bat barage", "damage": 20, "mana": 6, "desc":"The enemy turns into a swarm of bats that all start scratching you!"}
+    {"id": "Eattack_002", "name" : "Bloodsucking Universe", "damage": 34, "mana":14,"type": "minor","desc":"The enemy bites you and drains some of your blood!"}
+    {"id": "Eattack_003", "name" : "Bat barage", "damage": 20, "mana": 6,"type": "major", "desc":"The enemy turns into a swarm of bats that all start scratching you!"}
 ]
