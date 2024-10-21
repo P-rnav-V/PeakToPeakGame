@@ -1,7 +1,7 @@
-north_village_npcs = []
-east_village_npcs = []
-west_village_npcs = []
-south_village_npcs = []
+north_village_npcs = {}
+east_village_npcs = {}
+west_village_npcs = {}
+south_village_npcs = {}
 
 
 
@@ -61,7 +61,7 @@ npc_003 = {
     },
     "inventory": [
         {
-            "item_id": "item_004",
+            "item_id": "item_003",
             "quantity": 3
             }
         ],
