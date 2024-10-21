@@ -6,5 +6,5 @@ player_attacks = [
 ]
 
 enemy_attacks =[
-    {"id": "attack_004", "name" : "Ghastly claw", "damage": 20, "mana": 6, "desc":"The enemy scrathes you with their blood stained claws!"}
+    {"id": "Eattack_000", "name" : "Ghastly claw", "damage": 20, "mana": 6, "desc":"The enemy scrathes you with their blood stained claws!"}
 ]

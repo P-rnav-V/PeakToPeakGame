@@ -13,5 +13,6 @@ goblin ={
 ghoul ={
     "id": "monster_002"
     "name": "Ghoul"
-    "action":
+    "attacks": [enemy_attacks[0], enemy_attacks[1]]
+    #use the above as 
 }
