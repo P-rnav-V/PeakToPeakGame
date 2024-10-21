@@ -24,6 +24,7 @@ ghoul ={
     "actions":[]
     "mana":45
     "xp": 34
+    "gold": 37
     }
 
 vampire ={
@@ -39,6 +40,7 @@ vampire ={
     "actions":[]
     "mana": 67
     "xp" : 54
+    "gold": 56
 }
 
 shadow_mimic ={
@@ -49,4 +51,5 @@ shadow_mimic ={
     "actions":[]
     "mana": 35
     "xp": 29
+    "gold": 39
 }
