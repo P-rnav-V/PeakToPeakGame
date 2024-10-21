@@ -68,3 +68,25 @@ npc_003 = {
     "quest_id": "quest_003",
     "location_id": "location_003"
 }
+
+npc_004 = {
+    "id": "npc_004",
+    "name": "Dyddler the Riddler",
+    "description": "A very nice and calm guy who will give you riddles",
+    "dialogue":{
+        "greeting": "WHAT DO YOU WANT OF ME?",
+        "quest_offer": "Riddle me this...",
+        "quest_reminder": "CAN YOU NOT SOLVE THIS??",
+        "farewell": "BECOME SMARTER NEXT TIME"
+    },
+    "inventory": [
+        {
+            "item_id": "item_006",
+            "quantity": 2
+            }
+        ],
+    "quest_id": "quest_005",
+    "location_id": "location_004"
+}
+
+
