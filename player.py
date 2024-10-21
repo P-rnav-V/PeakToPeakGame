@@ -1,6 +1,5 @@
 <<<<<<< HEAD
-testplayer_info = {"id": "player_001", "name" : "Jerry", "Level": 0,"xp" : 0,
-                "stats": {"health" : 100, "mana" : 50, "strength": 10}}
+testplayer_info = {"id": "player_001", "name" : "Jerry", "Level": 0,"xp" : 0, }
 =======
 player_info = {"id": "player_001", "name" : "Jerry", "Level": 0,"xp" : 0}
 
@@ -13,4 +12,7 @@ inventory = [{"item_id": "item_001", "quantity" : 1}]
 #equipment
 equipment = {"weapon" : "", "armour": ""}
 
+location = ""
+
+questlines = []
 >>>>>>> 5c12f67280605692dd6324287c779aecd8466858
