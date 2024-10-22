@@ -48,7 +48,16 @@ npc_003 = {
     "name": "Sir K.D. Duckworth",
     "description": """Renowned poet that can be often heard outside 
     the popular locations reciting his poems""",
-    "dialogue": ""
+    "dialogue": {
+        "greeting": "",
+        "farewell": "",
+        
+    },
+    "inventory":[
+        {
+            
+        }
+    ]
 
 }
 
