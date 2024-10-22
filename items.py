@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 #item_001 = {
     #"id": "item_001",
     #"name": "Iron Sword",
@@ -15,6 +16,30 @@
     #"defense": 15,
     #"value": 100
 #}
+=======
+north_village_items = {}
+east_village_items = {}
+west_village_items = {}
+south_village_items = {}
+
+item_001 = {
+    "id": "item_001",
+    "name": "Iron Sword",
+    "type": "weaponH",        
+    "description": "A sturdy iron sword.",
+    "damage": 10,            
+    "value": 50              
+}
+
+item_002 = {
+    "id": "item_002",
+    "name": "Steel Armour",
+    "type": "armor",         
+    "description": "Strong steel armor.",
+    "defense": 15,           
+    "value": 100
+}
+>>>>>>> 422ecab1d3c82018dcfea607fa5db729868ecd83
 
 item_003 = {
     "id": "item_003",
@@ -25,6 +50,7 @@ item_003 = {
     "value": 10
 }
 
+<<<<<<< HEAD
 #item_004 = {
     #"id" : "item_004"
     #"name": "Silver Sword"
@@ -99,3 +125,20 @@ item_005 = {
         "value": 250  # Example value for trading
     }
 }
+=======
+item_004 = {
+    "id" : "item_004"
+    "name": "Silver Sword"
+    "type": "weaponM"
+    "description": "A silver blade perfect for destroying unworldly creatures."
+    "damage": 10,
+    "value": 50
+}
+  
+item_list = {
+    "Iron Sword": item_001,
+    "Steel Armour": item_002,
+    "Healing Potion": item_003,
+    "Silver Sword": item_004
+}
+>>>>>>> 422ecab1d3c82018dcfea607fa5db729868ecd83
