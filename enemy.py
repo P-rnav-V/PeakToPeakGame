@@ -77,7 +77,9 @@ clay_person_encounter = {
                 bizzare considering that it would be nearly impossible to create this without first
                 making it in a nearby town then lugging it down the mountain side. You apporach it and
                 a strange woman seems to be incharge of it. She has a wide grin with teeth that look
-                heavily stained, but are also somehow the shinniest teeth you've seen in the region.""",
+                heavily stained, but are also somehow the shinniest teeth you've seen in the region.
+                
+                What will you ask her?""",
     "attacks":[],
     "actions":[],
     "mana":32,
