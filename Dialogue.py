@@ -28,6 +28,7 @@ def show_help():
     print("\033[33mAvailable commands:\033[0m")
     print("\033[33m- exit, quit: Quit the game\033[0m")
     print("\033[33m- help: Show this help message\033[0m")
+    print("\033[33m- help: type numbers to choose options\033[0m")
 
 def dialogue(npc_name, current_dialogue=None):
     special_npcs = ["trash_can"]
@@ -87,4 +88,3 @@ def dialogue(npc_name, current_dialogue=None):
             dialogue(npc_name, follow_up_dialogue)
             break
 
-dialogue("test_npc")
