@@ -1,10 +1,19 @@
-<<<<<<< HEAD
 from locations.py import  village_north 
 
 town_hall = {
                 "id": "town_hall",
                 "name": "Grand Town Hall",
-                "npcs":[]
+                "npcs":[],
+                "actions": []
+
+}
+
+tavern = {
+            "id": "tavern",
+            "name": "The Frozen Snow Ale",
+            "npcs":[],
+            "actions": []
+
 
 }
 
@@ -17,28 +26,4 @@ town_hall = {
 
 
 
-
-
-=======
-from locations.py import  village_north 
-
-town_hall = {
-                "id": "town_hall",
-                "name": "Grand Town Hall",
-                "npcs":[]
-
-}
-
-
-
-
-
-
-
-
-
-
-
-
->>>>>>> a110ec919770423237086ba922f89c3d39f8cd72
 nvillage_rooms = {"townhall" : ""}

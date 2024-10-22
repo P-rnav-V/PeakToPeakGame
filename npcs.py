@@ -1,10 +1,3 @@
-north_village_npcs = [npc_001]
-east_village_npcs = []
-west_village_npcs = []
-south_village_npcs = []
-
-
-
 
 npc_001 = {
     "id": "npc_001",
@@ -51,10 +44,16 @@ npc_002 = {
 }
 
 npc_003 = {
-    "id": "npc_003"
-    "name": "Sir K.D. Duckworth"
+    "id": "npc_003",
+    "name": "Sir K.D. Duckworth",
     "description": """Renowned poet that can be often heard outside 
-    the popular locations reciting his poems"""
-    "dialogue"
+    the popular locations reciting his poems""",
+    "dialogue": ""
 
 }
+
+#these will contain the npcs for each village can be retrived by each village file
+north_village_npcs = [npc_001]
+east_village_npcs = []
+west_village_npcs = []
+south_village_npcs = []
