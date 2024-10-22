@@ -1,7 +1,5 @@
 from actions.py import enemy_attacks
 
-encounter = {}
-
 goblin ={
         "id" : "monster_000",
         "name" : "Goblin",
