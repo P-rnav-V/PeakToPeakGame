@@ -1,0 +1,248 @@
+{
+    "dialogue_kirill_001": {
+        "greeting": "Ah, I was wondering when our paths would cross. These mountains are treacherous, but you seem determined.",
+        "options": [
+            {
+                "text": "Who are you?",
+                "response": "Some call me Kirill, but names are fleeting up here. It’s survival that matters.",
+                "next": "who_is_kirill"
+            },
+            {
+                "text": "What dangers lie ahead?",
+                "response": "The mists below... deadly. One breath, and you'll be lucky to come out alive. But it's not the mists alone you need to fear.",
+                "next": "dangers"
+            },
+            {
+                "text": "I’m ready for anything.",
+                "response": "Good. Then let me offer you a job.",
+                "next": "offer_quest"
+            },
+            {
+                "text": "Goodbye.",
+                "response": "Until next time, traveler.",
+                "farewell": true
+            }
+        ],
+        "branches": {
+            "who_is_kirill": {
+                "response": "A wanderer, a bounty hunter, someone who’s seen enough to know that nothing lasts forever. And yet, here we are.",
+                "options": [
+                    {
+                        "text": "You seem like you know these peaks well.",
+                        "response": "Better than most. The mountain is unforgiving, but it can be a friend if you know how to listen."
+                    },
+                    {
+                        "text": "Are you here for a job?",
+                        "response": "I’m always here for a job. The question is, are you?"
+                    },
+                    {
+                        "text": "Goodbye.",
+                        "response": "Until next time, traveler.",
+                        "farewell": true
+                    }
+                ]
+            },
+            "dangers": {
+                "response": "The creatures that lurk just beneath the fog, they’re not natural. Something stirs them. You’ll see for yourself soon enough.",
+                "options": [
+                    {
+                        "text": "What stirs them?",
+                        "response": "If I knew that, I’d have already claimed the bounty on it."
+                    },
+                    {
+                        "text": "How can I prepare?",
+                        "response": "Stay sharp, stay quiet, and trust no one who claims to know more than you do. They’re either lying or dead."
+                    },
+                    {
+                        "text": "Goodbye.",
+                        "response": "Until next time, traveler.",
+                        "farewell": true
+                    }
+                ]
+            },
+            "offer_quest": {
+                "response": "There’s a bounty out on a dangerous figure lurking in the mists. If you want to prove yourself, bring him to me, dead or alive.",
+                "options": [
+                    {
+                        "text": "I’ll take the bounty.",
+                        "response": "Good. Return to me when the job’s done.",
+                        "give_quest": "quest_bounty_001"
+                    },
+                    {
+                        "text": "I’m not ready yet.",
+                        "response": "Then we have nothing more to discuss for now."
+                    },
+                    {
+                        "text": "Goodbye.",
+                        "response": "Until next time, traveler.",
+                        "farewell": true
+                    }
+                ]
+            }
+        }
+    },
+    "dialogue_raina": {
+        "greeting": "The mountain speaks to those who listen, but its secrets are not for the faint of heart. What do you seek, traveler?",
+        "options": [
+            {
+                "text": "Can you teach me about herbs?",
+                "response": "Herbs are life and death in your hands, but they don’t give their secrets easily. Are you sure you want to learn?",
+                "next": "herb_teach"
+            },
+            {
+                "text": "You seem distant. What’s on your mind?",
+                "response": "Time changes much, but the mountain stays the same. Sometimes, I wonder if I’ve stayed too long.",
+                "next": "raina_past"
+            },
+            {
+                "text": "Do you need help with something?",
+                "response": "There is always something to be done, if you know where to look.",
+                "next": "offer_quest"
+            },
+            {
+                "text": "Goodbye.",
+                "response": "Until next time, traveler.",
+                "farewell": true
+            }
+        ],
+        "branches": {
+            "herb_teach": {
+                "response": "The herbs on this peak grow differently. Some heal, others harm. If you’re not careful, they might decide your fate for you.",
+                "options": [
+                    {
+                        "text": "Teach me more.",
+                        "response": "In time. First, find me the Whisperleaf that grows in the shadow of the tallest peak."
+                    },
+                    {
+                        "text": "That sounds dangerous.",
+                        "response": "All things worth learning carry risk, traveler."
+                    },
+                    {
+                        "text": "Goodbye.",
+                        "response": "Until next time, traveler.",
+                        "farewell": true
+                    }
+                ]
+            },
+            "raina_past": {
+                "response": "Once, I wandered like you. But the mountain... it has a way of drawing you in, making you forget what came before.",
+                "options": [
+                    {
+                        "text": "What did you forget?",
+                        "response": "Names, places, promises... it all fades. But the mountain remembers."
+                    },
+                    {
+                        "text": "Why stay here, then?",
+                        "response": "Perhaps I am waiting for something... or someone."
+                    },
+                    {
+                        "text": "Goodbye.",
+                        "response": "Until next time, traveler.",
+                        "farewell": true
+                    }
+                ]
+            },
+            "offer_quest": {
+                "response": "I need a herb that grows in the mist zone, but no one who goes there returns the same. Will you bring it to me?",
+                "options": [
+                    {
+                        "text": "I’ll do it.",
+                        "response": "Good. The herb grows in the deepest part of the mists. Be careful.",
+                        "give_quest": "quest_herb_001"
+                    },
+                    {
+                        "text": "That sounds too dangerous.",
+                        "response": "Then perhaps it is not your time to learn."
+                    },
+                    {
+                        "text": "Goodbye.",
+                        "response": "Until next time, traveler.",
+                        "farewell": true
+                    }
+                ]
+            }
+        }
+    },
+    "dialogue_garron": {
+        "greeting": "If you’re here to waste my time, turn around now. Otherwise, speak quickly. The forge waits for no one.",
+        "options": [
+            {
+                "text": "I need a weapon.",
+                "response": "A weapon? Ha! You’ll need more than that to survive these peaks, but I can give you something solid.",
+                "next": "get_weapon"
+            },
+            {
+                "text": "How did you become a blacksmith?",
+                "response": "By pounding metal until my hands bled and my back ached. You think it’s an easy life? You don’t get arms like these without sacrifice.",
+                "next": "blacksmith_life"
+            },
+            {
+                "text": "I’ve heard you have work for me.",
+                "response": "Aye, the mines are full of ore, but the last crew didn’t come back. Think you’re up for the task?",
+                "next": "offer_quest"
+            },
+            {
+                "text": "Goodbye.",
+                "response": "Until next time.",
+                "farewell": true
+            }
+        ],
+        "branches": {
+            "get_weapon": {
+                "response": "Here, take this sword. It's been tempered with the mountain’s fire. Treat it well, and it’ll keep you alive.",
+                "options": [
+                    {
+                        "text": "Thank you.",
+                        "response": "Just don’t bring it back dull, or I’ll have words with you."
+                    },
+                    {
+                        "text": "I was hoping for something stronger.",
+                        "response": "Stronger? Ha! You won’t last long enough to need anything stronger if you can’t handle this."
+                    },
+                    {
+                        "text": "Goodbye.",
+                        "response": "Until next time.",
+                        "farewell": true
+                    }
+                ]
+            },
+            "blacksmith_life": {
+                "response": "Years at the forge teach you one thing: nothing worth having comes easy. The mountain forges us all, just like the steel I work with.",
+                "options": [
+                    {
+                        "text": "That’s a hard life.",
+                        "response": "Hard? Maybe. But better than wandering these peaks with nothing but soft hands and empty pockets."
+                    },
+                    {
+                        "text": "You seem proud of your craft.",
+                        "response": "Damn right I am. Every piece I make has a part of me in it. You disrespect the steel, you disrespect me."
+                    },
+                    {
+                        "text": "Goodbye.",
+                        "response": "Until next time.",
+                        "farewell": true
+                    }
+                ]
+            },
+            "offer_quest": {
+                "response": "I need ore from the mist zone, but the last crew didn’t return. You think you’re tough enough?",
+                "options": [
+                    {
+                        "text": "I’ll get it.",
+                        "response": "Good. Don’t come back until you’ve got what I need.",
+                        "give_quest": "quest_ore_001"
+                    },
+                    {
+                        "text": "That sounds dangerous.",
+                        "response": "Then get out of my forge."
+                    },
+                    {
+                        "text": "Goodbye.",
+                        "response": "Until next time.",
+                        "farewell": true
+                    }
+                ]
+            }
+        }
+    }
+}

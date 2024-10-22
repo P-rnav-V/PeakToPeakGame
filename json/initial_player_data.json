@@ -1,0 +1,19 @@
+{
+    "id": "player_001",
+    "name": "Oskar",
+    "level": 1,
+    "experience": 0,
+    "gold": 0,
+    "stats": {
+      "health": 100,
+      "mana": 50,
+      "strength": 10
+    },
+    "inventory": [],
+    "equipment": {
+      "weapon": "",
+      "armor": ""
+    },
+    "location_id": "village_entrance",
+    "quests": []
+  }
