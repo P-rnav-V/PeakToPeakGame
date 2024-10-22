@@ -1,1 +1,19 @@
-{"id": "player_001", "name": "Oskar", "level": 1, "experience": 0, "gold": 0, "stats": {"health": 100, "mana": 50, "strength": 10}, "inventory": [], "equipment": {"weapon": "", "armor": ""}, "location_id": "blacksmith_forge_interior", "quests": [{"quest_id": "quest_bounty_001", "status": "in_progress"}, {"quest_id": "quest_ore_001", "status": "in_progress"}], "known_npcs": ["npc_kirill_001", "npc_garron"]}
+{
+    "id": "player_001",
+    "name": "Oskar",
+    "level": 1,
+    "experience": 0,
+    "gold": 0,
+    "stats": {
+        "health": 100,
+        "mana": 50,
+        "strength": 10
+    },
+    "inventory": [],
+    "equipment": {
+        "weapon": "",
+        "armor": ""
+    },
+    "location_id": "village_entrance",
+    "quests": []
+}

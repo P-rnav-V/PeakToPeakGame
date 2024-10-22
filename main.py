@@ -1,27 +1,35 @@
-from player import load_player, save_player, show_inventory
+from player import load_player, save_player
 from locations import load_locations, move_player
 from npcs import load_npcs, talk_to_npc
-from dialogue import load_dialogue, start_conversation  # Import dialogue functions
+from dialogue import load_dialogue  # Import dialogue functions
 import os, json
 
 
-# Load the game data
-player_data = load_player()
-locations_data = load_locations()
-npcs_data = load_npcs()
-dialogue_data = load_dialogue()  # Load dialogue data
+# Load essential game data from external modules
+player_data = load_player()           # Player-specific data (e.g., location, inventory)
+locations_data = load_locations()     # Information about the game locations
+npcs_data = load_npcs()               # Data related to non-player characters (NPCs)
+dialogue_data = load_dialogue()       # Predefined dialogues for interacting with NPCs
 
 
 def clear_console():
-    if os.name == 'nt':  # Windows
+    """
+    Clears the console screen based on the operating system.
+    Windows uses 'cls' while macOS/Linux uses 'clear'.
+    This helps maintain a clean interface for the player.
+    """
+    if os.name == 'nt':  # Check if the OS is Windows
         os.system('cls')
-    else:  # macOS/Linux
+    else:  # For macOS/Linux systems
         os.system('clear')
-        
         
 
 def restart_game():
-    # Load the initial player data from the initial state file
+    """
+    Resets the player's data to the initial state by loading data from a predefined JSON file.
+    Overwrites the current player data with this initial state and restarts the game loop.
+    """
+    # Load initial player data from a file
     with open("json/initial_player_data.json", "r", encoding='utf-8') as f:
         initial_player_data = json.load(f)
     
@@ -31,84 +39,113 @@ def restart_game():
 
     print("\nThe game has been restarted!\n")
     
-    # Start the game loop again with the reset data
+    # Restart the game loop with reset data
     main_game_loop()
 
 
 def process_command(command, player_data, locations_data, npcs_data):
-    directions = ['north', 'south', 'east', 'west', 'in', 'out', 'up', 'down']
+    """
+    Processes player input commands and executes the corresponding game action.
+    Supports movement commands, NPC interactions, and other valid game actions.
+    
+    Args:
+        command (str): The player's input command.
+        player_data (dict): Current state of the player (e.g., location, inventory).
+        locations_data (list): Information about all locations in the game.
+        npcs_data (list): Data related to NPCs available in the game.
+    """
+    directions = ['north', 'south', 'east', 'west', 'in', 'out', 'up', 'down']  # Valid movement directions
 
-    # Check for "talk to NPC" command
+    # Check if the command is for interacting with an NPC
     if command.startswith("talk to "):
-        npc_name = command.split("talk to ")[1]
-        print(f"Trying to talk to {npc_name}")  # Debugging statement
+        npc_name = command.split("talk to ")[1]  # Extract the NPC's name
+        print(f"Trying to talk to {npc_name}")  # Debugging statement for NPC interaction
         talk_to_npc(npc_name, player_data, npcs_data, dialogue_data, locations_data)
     
-    # Check for "go [direction]" or just direction
+    # Check if the command is a movement command ("go [direction]" or just a direction)
     elif command.startswith("go "):
         direction = command.split()[1]
-        move_player(direction, player_data, locations_data)
+        move_player(direction, player_data, locations_data)  # Move the player in the specified direction
     elif command in directions:
-        move_player(command, player_data, locations_data)
+        move_player(command, player_data, locations_data)  # Handle direction-only commands
 
     else:
+        # If the command is not recognized, prompt the player to try again
         print("Invalid command, try again.")
         input("\n(Press Enter to continue...)\n")
 
 
 def display_location_info(player_data, locations_data, npcs_data):
-    clear_console()  # Clear the console before showing the new location info
+    """
+    Displays information about the player's current location, including the description,
+    possible movement directions, and any NPCs present.
     
-    current_location = player_data['location_id']
-    location = next(loc for loc in locations_data if loc['id'] == current_location)
+    Args:
+        player_data (dict): Current state of the player.
+        locations_data (list): Information about all locations.
+        npcs_data (list): Data related to NPCs present in the game.
+    """
+    clear_console()  # Clear the console to provide a fresh view of the current location
+    
+    current_location = player_data['location_id']  # Get the player's current location ID
+    location = next(loc for loc in locations_data if loc['id'] == current_location)  # Find location details by ID
 
-    # Print the location name and description
+    # Display the location's name and description
     print("\n------------")
     print(f"{location['name'].upper()}")
     print("------------")
     print(location['description'], "\n")
     
-    # Show available movement directions
+    # Show available movement directions if any
     if 'directions' in location:
         for direction, connected_location in location['directions'].items():
+            # Find the name of the connected location and display it with the corresponding direction
             connected_location_name = next(loc for loc in locations_data if loc['id'] == connected_location)['name']
             print(f"Go {direction.capitalize()} to {connected_location_name}")
 
-    # Show NPCs by title if not known, or by name if known
+    # Display NPCs present in the location (by name if known, otherwise by title)
     if 'npcs' in location and location['npcs']:
         for npc_id in location['npcs']:
             npc = next(n for n in npcs_data if n['id'] == npc_id)
             if npc['id'] in player_data.get('known_npcs', []):
-                print(f"Talk to {npc['name']}")
+                print(f"Talk to {npc['name']}")  # Display known NPC by name
             else:
-                print(f"Talk to {npc['title']}")
+                print(f"Talk to {npc['title']}")  # Display unknown NPC by title
 
-    # Show other options
+    # Show additional options for the player
     print("\nRestart")
     print("Save\n")
     print("Quit\n")
 
 
 def main_game_loop():
-    global player_data
-    player_data = load_player()  # Reload player data each time the game starts
-    
+    """
+    The main game loop that continuously processes player commands
+    until the player chooses to quit or restart the game.
+    """
+    global player_data  # Ensure we are using the global player_data variable
+    player_data = load_player()  # Reload player data when the game starts
+
     while True:
+        # Display current location information to the player
         display_location_info(player_data, locations_data, npcs_data)
         
+        # Get and process player commands
         command = input("What do you want to do? ").strip().lower()
         
+        # Handle player commands: save the game, quit, restart, or execute actions
         if command == "save":
-            save_player(player_data)
+            save_player(player_data)  # Save the current player state
         elif command == "quit":
-            print("Thanks for playing!")
+            print("Thanks for playing!")  # Exit the game loop
             break
         elif command == "restart":
-            restart_game()  # Call the restart function to reset the game
-            break  # Exit this loop so that the restart happens cleanly
+            restart_game()  # Restart the game from the initial state
+            break  # Exit the loop for a clean restart
         else:
-            process_command(command, player_data, locations_data, npcs_data)
+            process_command(command, player_data, locations_data, npcs_data)  # Handle other game actions
 
 
+# Start the game by invoking the main game loop when the script is executed directly
 if __name__ == "__main__":
     main_game_loop()
