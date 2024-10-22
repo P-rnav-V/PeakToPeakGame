@@ -1,4 +1,4 @@
-north_village_npcs = []
+north_village_npcs = [npc_001]
 east_village_npcs = []
 west_village_npcs = []
 south_village_npcs = []
@@ -48,4 +48,13 @@ npc_002 = {
     ],
     "quest_id": "quest_002",  
     "location_id": "location_002"  
+}
+
+npc_003 = {
+    "id": "npc_003"
+    "name": "Sir K.D. Duckworth"
+    "description": """Renowned poet that can be often heard outside 
+    the popular locations reciting his poems"""
+    "dialogue"
+
 }

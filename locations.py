@@ -1,3 +1,5 @@
+from npcs.py import  *
+
 village_north = {
         "id": "village_north",
         "name": "Vouri Järvi",
