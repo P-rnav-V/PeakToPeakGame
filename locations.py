@@ -9,19 +9,19 @@ village_north = {
         "items": [{}]
     }
 
-village_east:  {
+village_east = {
         "id": "village_east",
         "name": "Autumn Village",
         "description": "Village themed around Autumn.",
         "directions": {
             "north": "village_north",
             "west": "village_west"
-        }
-        "npcs": [],     
+        },
+        "npcs": [],   
         "items": [{}]
 }
 
-village_west:  {
+village_west =  {
         "id": "village_west",
         "name": "Summer Village",
         "description": "Village themed around Summer.",
