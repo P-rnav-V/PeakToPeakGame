@@ -1,8 +1,5 @@
-import enemy_attacks from actions.py
+from actions.py import enemy_attacks
 
-monster =[
-    goblin, ghoul, vampire, shadow_mimic
-]
 encounter = {}
 
 goblin ={
@@ -74,4 +71,28 @@ clay_person_fight ={
 
 }
 
-clay_person_encounter = {}
+clay_person_encounter = {
+    #if possible make this an npc that can sell to player but can be turned into an encounter if player messes up
+    "id": "monster_004",
+    "name" : "Clay Human",
+    "desc": """You encounter a strange rock stand, carved in a way that implied an expert had done it.
+                bizzare considering that it would be nearly impossible to create this without first
+                making it in a nearby town then lugging it down the mountain side. You apporach it and
+                a strange woman seems to be incharge of it. She has a wide grin with teeth that look
+                heavily stained, but are also somehow the shinniest teeth you've seen in the region.""",
+    "attacks":[],
+    "actions":[],
+    "mana":32,
+    "xp": 45,
+    "gold" : 50
+}
+
+
+encounter = {
+    clay_person_encounter
+    
+}
+
+monster =[
+    goblin, ghoul, vampire, shadow_mimic, clay_person_fight
+]
