@@ -21,7 +21,7 @@
     }
     {
         "id": "npc_001",
-        "name": "Sir K.D. Duckworth",
+        "name": "Sir K.L. Duckworth",
         "title": "Poet",
         "description": "Renowned poet that can be often heard outside the popular locations reciting his poems",
         "dialogue": "dialogue_duckworth",

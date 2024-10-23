@@ -1,0 +1,46 @@
+{
+    "dialouge_kirill04":{
+
+    },
+
+    "dialouge_duckworth":{
+        "greetings":"Greetings fine travler. How do you go? Excuse me as I do not speak the venacular but I like to be spectacular!",
+        "options":[
+            {
+                "text":"What are you doing?",
+                "response":"I am recciting my poetry. As you can see.",
+
+            },
+            {
+                "text":"Why do you do this?",
+                "response":"I say what the people are feeling in the streets. Spreading the complaints held in every ceiling and house seats.",
+            },
+            {
+                "text":"You need any help with anything?",
+                "response":"A liar, a goblin and a theif stole my most recent poem. He also had an accomplice.",
+                "next":"offer_quest"
+            }
+        ],
+        "offer_quest":{
+            "response": "I'll reward you if you can accomplish. Will you retrive what was stolen?",
+            "optinons":[{
+
+                "text":"I'll do it",
+                "response":"My next work will be decicated to you! I hope you can capture the man I was trying to pursue!",
+                "give_quest": "quest_poem"
+
+
+            },
+            {
+                "text":"I think I will pass.",
+                "response":"Fair enough fellow travler. I hope you are granted more valour."
+                
+            },
+            {
+                "text":"Goodbye",
+                "response":"Farewell, farwell. Have asafe journey. Let no bad luck befell you!"
+            }
+            ]
+        }
+    }
+}
