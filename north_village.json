@@ -1,0 +1,16 @@
+[
+    {
+        "id": "town_hall",
+        "name": "Grand Town Hall",
+        "npcs":[],
+        "actions": []
+
+    }
+    {
+        "id": "tavern",
+        "name": "Simon's Frozen Pub",
+        "description"
+        "npcs":[],
+        "actions": []
+    }
+]
