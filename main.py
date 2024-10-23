@@ -1,7 +1,8 @@
 from player import load_player, save_player
 from locations import load_locations, move_player
 from npcs import load_npcs, talk_to_npc
-from dialogue import load_dialogue  # Import dialogue functions
+from dialogue import load_dialogue  
+from quest import load_quest
 import os, json
 
 
@@ -10,6 +11,7 @@ player_data = load_player()           # Player-specific data (e.g., location, in
 locations_data = load_locations()     # Information about the game locations
 npcs_data = load_npcs()               # Data related to non-player characters (NPCs)
 dialogue_data = load_dialogue()       # Predefined dialogues for interacting with NPCs
+quest_data = load_quest()
 
 
 def clear_console():
@@ -60,7 +62,7 @@ def process_command(command, player_data, locations_data, npcs_data):
     if command.startswith("talk to "):
         npc_name = command.split("talk to ")[1]  # Extract the NPC's name
         print(f"Trying to talk to {npc_name}")  # Debugging statement for NPC interaction
-        talk_to_npc(npc_name, player_data, npcs_data, dialogue_data, locations_data)
+        talk_to_npc(npc_name, player_data, npcs_data, dialogue_data, locations_data, quest_data)
     
     # Check if the command is a movement command ("go [direction]" or just a direction)
     elif command.startswith("go "):

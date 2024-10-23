@@ -17,7 +17,7 @@ def load_dialogue():
         return json.load(f)
 
 
-def start_conversation(npc_id, player_data, npcs_data, dialogue_data):
+def start_conversation(npc_id, player_data, npcs_data, dialogue_data, quest_data):
     """
     Initiates a conversation with an NPC using their ID and handles branching dialogues.
     
@@ -77,21 +77,32 @@ def start_conversation(npc_id, player_data, npcs_data, dialogue_data):
         
         # Handle quest-giving if the selected option initiates a quest
         if 'give_quest' in selected_option:
-            give_quest(selected_option['give_quest'], player_data)
+            if 'give_quest' in selected_option:
+                add_quest(selected_option['give_quest'], player_data, quest_data)
 
-
-def give_quest(quest_id, player_data):
+def add_quest(quest_id, player_data, quest_data):
     """
-    Adds a quest to the player's quest log when an NPC offers a quest.
-
+    Adds a quest to the player's quest log.
+    
     Args:
-        quest_id (str): The unique identifier of the quest being given.
-        player_data (dict): The player's current state, including their quest log.
-
+        quest_id (str): The ID of the quest being added.
+        player_data (dict): The player's data, including their current quests.
+        quest_data (dict): The quest data for the game, including quest objectives and rewards.
+    
     Behavior:
-        - Adds the specified quest to the player's list of active quests.
-        - Prints a message indicating that a new quest has been added.
+        - Checks if the player already has the quest.
+        - If not, adds the quest to the player's quest log with the status 'in_progress'.
     """
-    # Append the new quest to the player's active quests
-    player_data['quests'].append({"quest_id": quest_id, "status": "in_progress"})
-    print(f"\nNew quest added: {quest_id}")
+    # Check if the player already has the quest
+    if any(quest['quest_id'] == quest_id for quest in player_data['quests']):
+        print(f"You already have the quest: {quest_data[quest_id]['name']}")
+        return
+
+    # Add the quest to the player's quest log
+    new_quest = {
+        "quest_id": quest_id,
+        "status": "in_progress",
+        "objectives": quest_data[quest_id]['objectives']
+    }
+    player_data['quests'].append(new_quest)
+    print(f"New quest added: {quest_data[quest_id]['name']}")

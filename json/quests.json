@@ -1,0 +1,52 @@
+{
+    "quest_bounty_001": {
+        "name": "First Bounty",
+        "description": "Kirill the Wanderer has tasked you with tracking down a dangerous figure lurking in the mist zone.",
+        "objectives": [
+            {
+                "type": "enemy",
+                "target_id": "mist_bandit",
+                "description": "Track down and defeat the dangerous mist bandit.",
+                "completed": false
+            }
+        ],
+        "rewards": {
+            "gold": 100,
+            "items": ["bandit_sword"]
+        }
+    },
+    "quest_herb_001": {
+        "name": "Whisperleaf Retrieval",
+        "description": "Retrieve the rare Whisperleaf herb from the mist zone for Raina.",
+        "objectives": [
+            {
+                "type": "item",
+                "target_id": "whisperleaf",
+                "description": "Find and retrieve the Whisperleaf herb",
+                "completed": false
+            }
+        ],
+        "rewards": {
+            "gold": 50,
+            "items": []
+        }
+    },
+    "quest_ore_001": {
+        "name": "Ore Retrieval",
+        "description": "Collect ore from the mist zone for Garron.",
+        "objectives": [
+            {
+                "type": "item",
+                "target_id": "ore",
+                "description": "Collect ore from the mist zone",
+                "completed": false
+            }
+        ],
+        "rewards": {
+            "gold": 30,
+            "items": [
+                "sword"
+            ]
+        }
+    }
+}

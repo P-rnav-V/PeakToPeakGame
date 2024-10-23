@@ -16,7 +16,7 @@ def load_npcs():
         return json.load(f)
 
 
-def talk_to_npc(npc_name_or_title, player_data, npcs_data, dialogue_data, locations_data):
+def talk_to_npc(npc_name_or_title, player_data, npcs_data, dialogue_data, locations_data, quest_data):
     """
     Handles interactions with an NPC in the player's current location. The player can
     attempt to talk to an NPC by name or title. If the NPC is unknown, their true name
@@ -57,7 +57,7 @@ def talk_to_npc(npc_name_or_title, player_data, npcs_data, dialogue_data, locati
                 print(f"You now know the true name of the {npc['title']}: {npc['name']}")  # Inform the player
 
             # Start the conversation using the NPC's ID
-            start_conversation(npc['id'], player_data, npcs_data, dialogue_data)
+            start_conversation(npc['id'], player_data, npcs_data, dialogue_data, quest_data)
         
         except StopIteration:
             # If no matching NPC is found, inform the player
