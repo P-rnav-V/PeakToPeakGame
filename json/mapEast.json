@@ -1,0 +1,89 @@
+{
+    "slaver_market": {
+        "id": "slaver_market",
+        "name": "Karakorum Central Slaver Market",
+        "description": "You just arrived in the central slave market of Karakorum, it is a famous slave trading town in the region where nomads bring captured POWs and civilians for sale. You are confronted by the stench of corpses and loud slave traders. A slave trader approaches you and offers a reward if you bring back his runaway slave.",
+        "directions": {
+            "north": "nobles_house",
+            "south": {
+                "file": "mistSouth.json",
+                "entry_point": "mist_zone_hidden_alcove"
+            }
+        },
+        "npcs": [],
+        "items": [],
+        "enemies": []
+    },
+    "nobles_house": {
+        "id": "nobles_house",
+        "name": "Nobles House",
+        "description": "You enter the richest noble's massive villa, which overlooks the whole settlement. He is the town's wealthiest slaver and controls most of the business here. You gaze at his beautiful garden and slaves of all kinds. You are then led to meet him in his central home, where his guards greet you.",
+        "directions": {
+            "north": "outer_courtyard",
+            "south": "slaver_market",
+            "east": "blacksmith",
+            "west": "haunted_mansion"
+        },
+        "npcs": [],
+        "items": [],
+        "enemies": []
+    },
+    "haunted_mansion": {
+        "id": "haunted_mansion",
+        "name": "Haunted Mansion",
+        "description": "You enter the haunted mansion and are greeted by the sight of cobwebs and damaged old furniture. It is now night, and you hear strange screeching sounds from the kitchen in front of you.",
+        "directions": {
+            "east": "nobles_house",
+            "north": "kitchen"
+        },
+        "npcs": [],
+        "items": [],
+        "enemies": []
+    },
+    "kitchen": {
+        "id": "kitchen",
+        "name": "Kitchen",
+        "description": "As you enter the room, you are confronted by the horrifying spirit haunting the noble's family. It leaps toward you with the intention of harm.",
+        "directions": {
+            "south": "haunted_mansion"
+        },
+        "npcs": [],
+        "items": [],
+        "enemies": []
+    },
+    "blacksmith": {
+        "id": "blacksmith",
+        "name": "Blacksmith",
+        "description": "You enter the local blacksmith's shop. He has his own collection of silver and iron swords scavenged from old battlefields.",
+        "directions": {
+            "west": "nobles_house"
+        },
+        "npcs": [],
+        "items": [],
+        "enemies": []
+    },
+    "outer_courtyard": {
+        "id": "outer_courtyard",
+        "name": "Town Outer Courtyard",
+        "description": "You enter the outer courtyard and witness the mighty walls and barracks. Soldiers train in martial arts and classic sword fighting. In front of you is the large northern gate fiercely guarded by two giants.",
+        "directions": {
+            "north": "mist_zone_3",
+            "south": "nobles_house",
+            "east": "thiefs_layer"
+        },
+        "npcs": [],
+        "items": [],
+        "enemies": []
+    },
+    "thiefs_layer": {
+        "id": "thiefs_layer",
+        "name": "Thief's Layer",
+        "description": "You enter the thief's layer and see a large group of thieves, surrounded by a fierce wall of guards.",
+        "directions": {
+            "west": "outer_courtyard"
+        },
+        "npcs": [],
+        "items": [],
+        "enemies": []
+    }
+}

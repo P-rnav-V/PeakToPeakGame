@@ -1,28 +1,21 @@
 from player import load_player, save_player
-from locations import load_locations, move_player
 from npcs import load_npcs, talk_to_npc
 from dialogue import load_dialogue
 from quest import load_quest, show_quests
-import os
-import json
-
+from map import load_map
+from locations import move_player  
+import os, json
 
 # Load essential game data from external modules
-# Player-specific data (e.g., location, inventory)
-player_data = load_player()
-locations_data = load_locations()     # Information about the game locations
-npcs_data = load_npcs()               # Data related to non-player characters (NPCs)
-# Predefined dialogues for interacting with NPCs
-dialogue_data = load_dialogue()
-quest_data = load_quest()
+player_data = load_player()  # Player-specific data (e.g., location, inventory)
+npcs_data = load_npcs()      # Data related to non-player characters (NPCs)
+dialogue_data = load_dialogue()  # Predefined dialogues for interacting with NPCs
+quest_data = load_quest()     # Quest data for the game
+current_map_data = load_map(player_data['current_map'])  # Load the current map
 
 
 def clear_console():
-    """
-    Clears the console screen based on the operating system.
-    Windows uses 'cls' while macOS/Linux uses 'clear'.
-    This helps maintain a clean interface for the player.
-    """
+    """Clears the console screen based on the operating system."""
     if os.name == 'nt':  # Check if the OS is Windows
         os.system('cls')
     else:  # For macOS/Linux systems
@@ -30,76 +23,53 @@ def clear_console():
 
 
 def restart_game():
-    """
-    Resets the player's data to the initial state by loading data from a predefined JSON file.
-    Overwrites the current player data with this initial state and restarts the game loop.
-    """
-    # Load initial player data from a file
+    """Resets the player's data and restarts the game."""
     with open("json/initial_player_data.json", "r", encoding='utf-8') as f:
         initial_player_data = json.load(f)
 
-    confirmation = input(
-        "Are you sure you want to restart the game? (Yes or No): ")
+    confirmation = input("Are you sure you want to restart the game? (Yes or No): ")
     if confirmation.lower() == "yes":
-        # Overwrite the current player data with the initial state
         with open("json/player_data.json", "w", encoding='utf-8') as f:
             json.dump(initial_player_data, f, indent=4)
-
         print("\nThe game has been restarted!\n")
-
-        # Restart the game loop with reset data
         main_game_loop()
-    
     else:
-        print("\nThe game has not gbeen restarted!\n")
-        main_game_loop()
+        print("\nThe game has not been restarted!\n")
 
 
-def process_command(command, player_data, locations_data, npcs_data):
-    """
-    Processes player input commands and executes the corresponding game action.
-    Supports movement commands, NPC interactions, and other valid game actions.
+def process_command(command, player_data, current_map_data, npcs_data):
+    """Processes player input commands and executes the corresponding game action."""
+    directions = ['north', 'south', 'east', 'west', 'in', 'out', 'up', 'down']
 
-    Args:
-        command (str): The player's input command.
-        player_data (dict): Current state of the player (e.g., location, inventory).
-        locations_data (list): Information about all locations in the game.
-        npcs_data (list): Data related to NPCs available in the game.
-    """
-    directions = ['north', 'south', 'east', 'west', 'in',
-                  'out', 'up', 'down']  # Valid movement directions
-
-    # Check if the command is for interacting with an NPC
+    # Check for interacting with NPCs
     if command.startswith("talk to "):
-        npc_name = command.split("talk to ")[1]  # Extract the NPC's name
-        # Debugging statement for NPC interaction
-        print(f"Trying to talk to {npc_name}")
-        talk_to_npc(npc_name, player_data, npcs_data,
-                    dialogue_data, locations_data, quest_data)
+        npc_name = command.split("talk to ")[1]
+        talk_to_npc(npc_name, player_data, npcs_data, dialogue_data, current_map_data, quest_data)
 
-    # Check if the command is a movement command ("go [direction]" or just a direction)
+    # Check for movement commands ("go [direction]" or just a direction)
     elif command.startswith("go "):
         direction = command.split()[1]
-        # Move the player in the specified direction
-        move_player(direction, player_data, locations_data)
+        new_map_data = move_player(direction, player_data, current_map_data)
+        return new_map_data
     elif command in directions:
-        # Handle direction-only commands
-        move_player(command, player_data, locations_data)
+        new_map_data = move_player(command, player_data, current_map_data)
+        return new_map_data
 
     else:
-        # If the command is not recognized, prompt the player to try again
         print("Invalid command, try again.")
         input("\n(Press Enter to continue...)\n")
 
+    return current_map_data
 
-def display_location_info(player_data, locations_data, npcs_data):
+
+def display_location_info(player_data, current_map_data, npcs_data):
     """
     Displays information about the player's current location, including the description,
     possible movement directions, and any NPCs present.
-
+    
     Args:
         player_data (dict): Current state of the player.
-        locations_data (list): Information about all locations.
+        current_map_data (dict): Information about all locations in the current map.
         npcs_data (list): Data related to NPCs present in the game.
     """
     clear_console()  # Clear the console to provide a fresh view of the current location
@@ -107,8 +77,7 @@ def display_location_info(player_data, locations_data, npcs_data):
     # Get the player's current location ID
     current_location = player_data['location_id']
     # Find location details by ID
-    location = next(
-        loc for loc in locations_data if loc['id'] == current_location)
+    location = current_map_data[current_location]
 
     # Display the location's name and description
     print("\n------------")
@@ -119,10 +88,17 @@ def display_location_info(player_data, locations_data, npcs_data):
     # Show available movement directions if any
     if 'directions' in location:
         for direction, connected_location in location['directions'].items():
-            # Find the name of the connected location and display it with the corresponding direction
-            connected_location_name = next(
-                loc for loc in locations_data if loc['id'] == connected_location)['name']
-            print(f"Go {direction.capitalize()} to {connected_location_name}")
+            # If connected_location is a dictionary, it indicates a map transition
+            if isinstance(connected_location, dict):
+                print(f"Go {direction.capitalize()} to enter a new area.")
+            else:
+                # Handle locations within the same map and add error handling
+                try:
+                    connected_location_name = current_map_data[connected_location]['name']
+                    print(f"Go {direction.capitalize()} to {connected_location_name}")
+                except KeyError:
+                    # If the location is not implemented, show an error message
+                    print(f"Go {direction.capitalize()} to an area not yet implemented.")
 
     # Display NPCs present in the location (by name if known, otherwise by title)
     if 'npcs' in location and location['npcs']:
@@ -136,42 +112,41 @@ def display_location_info(player_data, locations_data, npcs_data):
 
     # Show additional options for the player
     print("\nShow Quests")
-    print("\nRestart")
+    print("Restart")
     print("Save\n")
     print("Quit\n")
 
 
 def main_game_loop():
-    """
-    The main game loop that continuously processes player commands
-    until the player chooses to quit or restart the game.
-    """
-    global player_data  # Ensure we are using the global player_data variable
+    """Main game loop that continuously processes player commands."""
+    global player_data
+    global current_map_data
+
     player_data = load_player()  # Reload player data when the game starts
+    current_map_data = load_map(player_data['current_map'])  # Load the initial map
 
     while True:
-        # Display current location information to the player
-        display_location_info(player_data, locations_data, npcs_data)
-
+        display_location_info(player_data, current_map_data, npcs_data)
+        
         # Get and process player commands
         command = input("What do you want to do? ").strip().lower()
 
-        # Handle player commands: save the game, quit, restart, or execute actions
         if command == "save" or command == "s":
-            save_player(player_data)  # Save the current player state
+            save_player(player_data)
         elif command == "quit" or command == "q":
-            print("Thanks for playing!")  # Exit the game loop
+            print("Thanks for playing!")
             break
         elif command == "restart" or command == "r":
-            restart_game()  # Restart the game from the initial state
-            break  # Exit the loop for a clean restart
+            restart_game()
+            break
         elif command == "show quests" or command == "quests":
             show_quests(player_data, quest_data)
         else:
-            process_command(command, player_data, locations_data,
-                            npcs_data)  # Handle other game actions
+            # Process movement or other commands
+            new_map_data = process_command(command, player_data, current_map_data, npcs_data)
+            if new_map_data != current_map_data:
+                current_map_data = new_map_data  # Update to the new map if the player moved
 
-
-# Start the game by invoking the main game loop when the script is executed directly
 if __name__ == "__main__":
+    # Start the game by invoking the main game loop
     main_game_loop()

@@ -15,5 +15,6 @@
     "armor": ""
   },
   "location_id": "village_entrance",
+  "current_map": "mapSouth.json",
   "quests": []
 }

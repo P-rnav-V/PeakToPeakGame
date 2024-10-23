@@ -1,0 +1,110 @@
+{
+    "mist_zone_entrance": {
+        "id": "mist_zone_entrance",
+        "name": "Mist Zone Entrance",
+        "description": "The thick mist swirls around you as you step into the unknown. You can barely make out shapes in the distance.",
+        "directions": {
+            "south": {
+                "file": "mapSouth.json",
+                "entry_point": "village_exit_north"
+            },
+            "north": "mist_zone_twisting_path",
+            "east": "mist_zone_dark_passage"
+        },
+        "npcs": [],
+        "items": [],
+        "enemies": []
+    },
+    "mist_zone_twisting_path": {
+        "id": "mist_zone_twisting_path",
+        "name": "Twisting Path",
+        "description": "The path twists through the mist, leading deeper into danger. You can hear faint echoes from all around.",
+        "directions": {
+            "south": "mist_zone_entrance",
+            "west": "mist_zone_ore_deposit",
+            "north": "mist_zone_rocky_clearing"
+        },
+        "npcs": [],
+        "items": [],
+        "enemies": []
+    },
+    "mist_zone_rocky_clearing": {
+        "id": "mist_zone_rocky_clearing",
+        "name": "Rocky Clearing",
+        "description": "A small clearing emerges from the mist, filled with large, jagged rocks. Among them, you notice the faint glow of the Whisperleaf herb growing in the shadows.",
+        "directions": {
+            "south": "mist_zone_twisting_path"
+        },
+        "npcs": [],
+        "items": [
+            "whisperleaf"
+        ],
+        "enemies": []
+    },
+    "mist_zone_dense_fog": {
+        "id": "mist_zone_dense_fog",
+        "name": "Dense Fog",
+        "description": "The fog here is so thick it feels like you’re wading through water. Your visibility is almost nothing.",
+        "directions": {
+            "south": "mist_zone_dark_passage",
+            "north": "mist_zone_silent_pit"
+        },
+        "npcs": [],
+        "items": [],
+        "enemies": [
+            "mist_bandit"
+        ]
+    },
+    "mist_zone_ore_deposit": {
+        "id": "mist_zone_ore_deposit",
+        "name": "Ore Deposit",
+        "description": "You see glimmers of metal in the rocks around you. The ore Garron seeks must be close by.",
+        "directions": {
+            "east": "mist_zone_twisting_path"
+        },
+        "npcs": [],
+        "items": [
+            "ore"
+        ],
+        "enemies": []
+    },
+    "mist_zone_dark_passage": {
+        "id": "mist_zone_dark_passage",
+        "name": "Dark Passage",
+        "description": "The mist parts slightly to reveal a narrow passage between two cliffs. Shadows move at the edge of your vision.",
+        "directions": {
+            "west": "mist_zone_entrance",
+            "north": "mist_zone_dense_fog"
+        },
+        "npcs": [],
+        "items": [],
+        "enemies": []
+    },
+    "mist_zone_silent_pit": {
+        "id": "mist_zone_silent_pit",
+        "name": "Silent Pit",
+        "description": "A deep pit lies ahead, with no sound emerging from it. You get the feeling something is watching you.",
+        "directions": {
+            "south": "mist_zone_dense_fog",
+            "north": "mist_zone_hidden_alcove"
+        },
+        "npcs": [],
+        "items": [],
+        "enemies": []
+    },
+    "mist_zone_hidden_alcove": {
+        "id": "mist_zone_hidden_alcove",
+        "name": "Hidden Alcove",
+        "description": "A hidden alcove emerges from the mist. This might be a safe place to rest, but it’s eerily quiet.",
+        "directions": {
+            "south": "mist_zone_silent_pit",
+            "east": {
+                "file": "mapEast.json",
+                "entry_point": "slaver_market"
+            }
+        },
+        "npcs": [],
+        "items": [],
+        "enemies": []
+    }
+}

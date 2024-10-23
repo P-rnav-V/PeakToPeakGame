@@ -1,50 +1,56 @@
 import json
+from map import load_map
+
 
 # Load location data from the JSON file
 def load_locations():
     """
     Loads location data from the specified JSON file.
-    
-    The JSON file contains all the location details, such as
-    location IDs, descriptions, and possible directions for player movement.
-    
+
     Returns:
-        list: A list of dictionaries, where each dictionary represents a location
-              with its properties like 'id', 'name', 'description', and 'directions'.
+        dict: A dictionary where each key is the location ID and the value is the location's details.
     """
     with open("json/mapSouth.json", encoding='utf-8') as f:
         return json.load(f)
 
 
 # Handle player movement between locations
-def move_player(direction, player_data, locations_data):
+def move_player(direction, player_data, current_map_data):
     """
-    Moves the player in the specified direction if a valid path exists.
-    
-    This function checks if the player's current location has a valid
-    direction that corresponds to the command given. If the direction
-    is valid, the player's location is updated; otherwise, an error message is shown.
+    Moves the player in the specified direction and handles inter-map travel if applicable.
     
     Args:
-        direction (str): The direction in which the player wants to move (e.g., 'north', 'east').
-        player_data (dict): The current state of the player, including their current location ID.
-        locations_data (list): A list of location dictionaries that contain all available locations.
-    
-    Behavior:
-        - If the direction is valid from the player's current location, the player's 'location_id' is updated.
-        - If the direction is invalid, the player is informed that they can't go that way.
+        direction (str): The direction the player wants to move.
+        player_data (dict): The player's data, including their current location and map.
+        current_map_data (dict): The data of the current map the player is in.
     """
-    # Get the player's current location based on their location ID
     current_location = player_data['location_id']
-    
-    # Find the current location data from the locations list
-    location = next(loc for loc in locations_data if loc['id'] == current_location)
+    location = current_map_data[current_location]
 
-    # Check if the requested direction is valid from the current location
+    # Check if the direction is valid
     if direction in location['directions']:
-        # Update the player's location ID to the new location based on the direction
-        player_data['location_id'] = location['directions'][direction]
-        print(f"You moved {direction} to {player_data['location_id']}.")
+        next_location = location['directions'][direction]
+
+        # Check if the next location is on the same map
+        if isinstance(next_location, str):
+            # Move to the next location within the same map
+            player_data['location_id'] = next_location
+            print(f"You moved to: {current_map_data[next_location]['name']}")
+        elif isinstance(next_location, dict):
+            # Handle inter-map travel (transition to another map)
+            new_map_file = next_location['file']  # The next map's file
+            new_entry_point = next_location['entry_point']  # Entry point in the new map
+
+            # Update player data with the new map and location
+            player_data['current_map'] = new_map_file
+            player_data['location_id'] = new_entry_point
+
+            # Load the new map and update the player's location
+            new_map_data = load_map(new_map_file)
+            print(f"You have traveled to a new area: {new_map_data[new_entry_point]['name']}")
+            return new_map_data  # Return the new map data
     else:
-        # Inform the player that the direction is invalid
-        print("You can't go that way!")
+        print(f"You can't go {direction} from here.")
+    
+    return current_map_data  # Return the same map if no transition
+
