@@ -81,6 +81,8 @@ def start_conversation(npc_id, player_data, npcs_data, dialogue_data, quest_data
                 add_quest(selected_option['give_quest'], player_data, quest_data)
 
 def add_quest(quest_id, player_data, quest_data):
+    print("Current quests:", player_data.get('quests', []))  # Debugging line
+
     """
     Adds a quest to the player's quest log.
     
@@ -106,3 +108,4 @@ def add_quest(quest_id, player_data, quest_data):
     }
     player_data['quests'].append(new_quest)
     print(f"New quest added: {quest_data[quest_id]['name']}")
+    print("Updated quests:", player_data['quests'])
