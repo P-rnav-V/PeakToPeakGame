@@ -18,29 +18,16 @@ def load_npcs():
 
 def talk_to_npc(npc_name_or_title, player_data, npcs_data, dialogue_data, locations_data, quest_data):
     """
-    Handles interactions with an NPC in the player's current location. The player can
-    attempt to talk to an NPC by name or title. If the NPC is unknown, their true name
-    is revealed after the first conversation.
-
-    Args:
-        npc_name_or_title (str): The name or title of the NPC the player wants to talk to.
-        player_data (dict): The current state of the player, including known NPCs and location.
-        npcs_data (list): A list of dictionaries containing all NPC data in the game.
-        dialogue_data (dict): Predefined dialogue data for NPC interactions.
-        locations_data (list): A list of dictionaries containing all location data in the game.
-
-    Behavior:
-        - Searches for an NPC in the player's current location by matching their name or title.
-        - If an NPC is found, the player's conversation with the NPC is initiated.
-        - If the NPC was previously unknown (matched by title), their name is revealed and added to the player's known NPCs.
-        - If no matching NPC is found, or if there are no NPCs in the location, an error message is displayed.
+    Talks to an NPC, trying to match their name or title.
     """
-    # Get the player's current location ID
     current_location = player_data['location_id']
-    # Find the current location data based on the location ID
-    location = next(loc for loc in locations_data if loc['id'] == current_location)
+    
+    # Ensure locations_data is a dictionary or list of dicts
+    location = locations_data.get(current_location)
+    if location is None:
+        print(f"Location with ID {current_location} not found.")
+        return
 
-    # Check if there are any NPCs present at the current location
     if 'npcs' in location and location['npcs']:
         try:
             # Try to find an NPC by matching either their name (if known) or title (if unknown)
@@ -60,8 +47,7 @@ def talk_to_npc(npc_name_or_title, player_data, npcs_data, dialogue_data, locati
             start_conversation(npc['id'], player_data, npcs_data, dialogue_data, quest_data)
         
         except StopIteration:
-            # If no matching NPC is found, inform the player
             print(f"No NPC matching '{npc_name_or_title}' is present.")
     else:
-        # If there are no NPCs at the current location
         print("There are no NPCs to talk to in this location.")
+

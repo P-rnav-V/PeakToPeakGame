@@ -14,7 +14,23 @@
         "weapon": "",
         "armor": ""
     },
-    "location_id": "village_center",
-    "current_map": "mapSouth.json",
-    "quests": []
+    "location_id": "blacksmith",
+    "current_map": "mapEast.json",
+    "quests": [
+        {
+            "quest_id": "quest_bounty_001",
+            "status": "in_progress",
+            "objectives": [
+                {
+                    "type": "enemy",
+                    "target_id": "mist_bandit",
+                    "description": "Track down and defeat the dangerous mist bandit.",
+                    "completed": false
+                }
+            ]
+        }
+    ],
+    "known_npcs": [
+        "npc_kirill_001"
+    ]
 }
