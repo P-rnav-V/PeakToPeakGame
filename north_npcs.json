@@ -1,0 +1,32 @@
+[
+    {
+        "id": "npc_000",
+        "name": "",
+        "title": "",
+        "description": "",
+        "dialogue": "",
+        "inventory":[],
+        "quest_id": "",
+        "location_id":""
+    },
+    {
+        "id": "npc_001",
+        "name": "Sir K.D. Duckworth",
+        "title": "Poet",
+        "description": "Renowned poet that can be often heard outside the popular locations reciting his poems",
+        "dialogue": "dialogue_duckworth",
+        "inventory":[],
+        "quest_id": "",
+        "location_id":"square"
+    },
+    {
+        "id": "npc_002",
+        "name": "Abbey R. Revolver",
+        "title": "Farmer",
+        "description": "",
+        "dialogue": "",
+        "inventory":[],
+        "quest_id": "",
+        "location_id":""
+    }
+]
