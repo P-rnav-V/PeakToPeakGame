@@ -60,6 +60,7 @@ npc_003 = {
     ]
 
 }
+ncp
 
 #these will contain the npcs for each village can be retrived by each village file
 north_village_npcs = [npc_001]

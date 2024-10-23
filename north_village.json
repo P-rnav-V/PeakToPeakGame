@@ -5,12 +5,64 @@
         "npcs":[],
         "actions": []
 
-    }
+    },
     {
-        "id": "tavern",
-        "name": "Simon's Frozen Pub",
-        "description"
+        "id": "town_hall_exterior",
+        "name": "Grand Town Hall(Exterior)",
+        "description":"It's centre was made out of a white stone. The right and left wing of the building appeared to be made of ice.",
         "npcs":[],
         "actions": []
-    }
+
+    },
+    {
+        "id": "pub_exterior",
+        "name": "Simon's Frozen Pub(Exterior)",
+        "description": "A decently sized pub, it had a large tatched roof and an exterior that was painted red.",
+        "npcs":[],
+        "actions": []
+    },
+    {
+        "id": "pub",
+        "name": "Simon's Frozen Pub",
+        "description": "The inside was warm. You could smell beer, cider and rhubarb liqueur? And is that ice in the drinks?",
+        "npcs":[],
+        "actions": []
+    },
+    {
+        "id": "square",
+        "name": "Town Square",
+        "description": "The square had a frozen fountain in the centre and people in thick winter coats were sitting around and talking.",
+        "npcs":[],
+        "actions": []
+    },
+    {
+        "id": "temple_exterior",
+        "name": "Old Temple(Exterior)",
+        "description": "An old temple that had a spiral roof and was made out of an anciet greyish- green cement. It has two golden bells on its sides.",
+        "npcs":[],
+        "actions": []
+    },
+    {
+        "id": "temple",
+        "name": "Old Temple",
+        "description": "The inside had paintings of the local deity and a strange painting on the ceiling that had a dragon.",
+        "npcs":[],
+        "actions": []
+    },
+    {
+        "id": "stalk_farm",
+        "name": "Night Stalk Farm",
+        "description": "A plant in a farm that grows well in the dark. Too well. This is the main food source of the area asmmits the only plant that grows well at night.",
+        "npcs":[],
+        "actions": []
+    },
+    {
+        "id": "guild_exterior",
+        "name": "Guild(Exterior)",
+        "description": "This is the town guild full of the bounties for the mountain areas",
+        "npcs":[],
+        "actions": []
+    },
+    
+
 ]
