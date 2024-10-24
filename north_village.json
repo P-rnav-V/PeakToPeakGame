@@ -1,5 +1,13 @@
 [
     {
+        "id": "",
+        "name": "",
+        "description":"",
+        "npcs":[],
+        "actions": []
+
+    },
+    {
         "id": "town_hall",
         "name": "Grand Town Hall",
         "npcs":[],
@@ -59,10 +67,75 @@
     {
         "id": "guild_exterior",
         "name": "Guild(Exterior)",
-        "description": "This is the town guild full of the bounties for the mountain areas",
+        "description": "This is the town guild full of the bounties for the mountain areas.",
         "npcs":[],
         "actions": []
-    }
+    },    
+    {
+        "id": "guild",
+        "name": "Guild",
+        "description":"The place looked rundown and abandoned. Weapons and equipment left on tables. Dust left everywhere.",
+        "npcs":[],
+        "actions": []
+
+    },
+    {
+        "id": "snow_forest_north",
+        "name": "Snow Forest North",
+        "description":"The northern half of the forest. The tall trees are covered in thick snow. You felt like something is watching you in the distance.",
+        "npcs":[],
+        "actions": []
+
+    },
+    {
+        "id": "snow_forest_south",
+        "name": "Snow Forest South",
+        "description":"The southern half of the forest has short trees. Your feet sink in the deep snow. You trudge your feet forward.",
+        "npcs":[],
+        "actions": []
+
+    },
+    {
+        "id": "Library_exterior",
+        "name": "Library(exterior)",
+        "description":"The outside of the library. It was quaint and cute. It wasn't the largest and could be mistaken as a cottage.",
+        "npcs":[],
+        "actions": []
+
+    },
+    {
+        "id": "Library",
+        "name": "Library",
+        "description":"Inside was very small, but it was even smaller with all the books that filled it. Shelves were filled and piles were acting as collums in the house.",
+        "npcs":[],
+        "actions": []
+
+    },
+    {
+        "id": "ice_farm",
+        "name": "Ice Farm",
+        "description":"A frozen lakes had square cut up holes. People were carrying them in large cloths. They were put on sleds as they were carried down the mountain.",
+        "npcs":[],
+        "actions": []
+
+    },
+    {
+        "id": "markert",
+        "name": "Town Market",
+        "description":"The Town market. A loud vendor is screaming out prices of his food. You decide to approach a quieter one.",
+        "npcs":[],
+        "actions": []
+
+    },
+    {
+        "id": "alleyway",
+        "name": "Shadey Alleyway",
+        "description":"A dark alley strange looking people are sitting outside their windows either lottering or gazing off in the distance. You see a man a long dark coat.",
+        "npcs":[],
+        "actions": []
+
+    }  
+
 
 
 ]
