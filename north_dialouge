@@ -42,5 +42,19 @@
             }
             ]
         }
+    },
+    "dialouge_abbey":{
+        "greetings":"Howdy, intresting to see someone like you on this mountain top?",
+        "options":[
+            {
+                "text":"What does 'intresting to see someone like you' mean?",
+                "response":"It's just not common to see travlers here with how down the weather is."
+            },
+            {
+                "text":"What is this farm? In fact how do you farm anything with this darkness?",
+                "response":"These are the only plants that are edible and growable. Everything else either barley grows or refuses to grow at all. The night stalk plants grow quickly in the dark because they think if they grow taller they will reach some sort of sunlight."
+            }
+        ]
+
     }
 }

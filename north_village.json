@@ -134,6 +134,14 @@
         "npcs":[],
         "actions": []
 
+    },
+    {
+        "id": "north_village_exit",
+        "name": "Town Exit",
+        "description":"This leads you to the paths down the mountain",
+        "npcs":[],
+        "actions": []
+
     }  
 
 
