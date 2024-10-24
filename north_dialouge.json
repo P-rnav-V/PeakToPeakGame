@@ -8,12 +8,12 @@
         "options":[
             {
                 "text":"What are you doing?",
-                "response":"I am recciting my poetry. As you can see.",
+                "response":"I am recciting my poetry. As you can see."
 
             },
             {
                 "text":"Why do you do this?",
-                "response":"I say what the people are feeling in the streets. Spreading the complaints held in every ceiling and house seats.",
+                "response":"I say what the people are feeling in the streets. Spreading the complaints held in every ceiling and house seats."
             },
             {
                 "text":"You need any help with anything?",
@@ -38,7 +38,8 @@
             },
             {
                 "text":"Goodbye",
-                "response":"Farewell, farwell. Have asafe journey. Let no bad luck befell you!"
+                "response":"Farewell, farwell. Have asafe journey. Let no bad luck befell you!",
+                "farewell":true
             }
             ]
         }
@@ -53,6 +54,31 @@
             {
                 "text":"What is this farm? In fact how do you farm anything with this darkness?",
                 "response":"These are the only plants that are edible and growable. Everything else either barley grows or refuses to grow at all. The night stalk plants grow quickly in the dark because they think if they grow taller they will reach some sort of sunlight."
+            },
+            {
+                "text":"Why is it always so dark?",
+                "response":"Ever since that damn beast destroyed the sky, no light has shone through with those thick clouds."
+            },
+            {
+                "text":"Can I buy a night stalk",
+                "response":"Sure, it cost 35 gold.",
+                "next":"purchase_nstalk"
+            },
+            {
+                "text":"Goodbye",
+                "response":"Well, Ill see ya around stranger",
+                "farewell": true
+            }
+        ],
+        "purchase_nstalk":[
+            {
+                "text":"Sure",
+                "response":"No problem. Here ya go."
+            },
+            {
+                "text":"Nah, I will pass.",
+                "response":"No worries.",
+                "next":"options"
             }
         ]
 
