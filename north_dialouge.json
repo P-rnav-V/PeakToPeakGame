@@ -48,6 +48,10 @@
         "greetings":"Howdy, intresting to see someone like you on this mountain top?",
         "options":[
             {
+                "text":"Who are you?",
+                "response":"I am Abbey. I'm the head farmer of this farm, am just out here checking to see how the crops are."
+            },
+            {
                 "text":"What does 'intresting to see someone like you' mean?",
                 "response":"It's just not common to see travlers here with how down the weather is."
             },
@@ -81,6 +85,35 @@
                 "next":"options"
             }
         ]
+
+    },
+    "dialouge_simon":{
+        "greetings":"Looks like some poor soul has managed to drift to this place.",
+        "options":[
+            {
+                "text":"Who are you?",
+                "response":"I am Simon and welcome to my establishment"
+            },
+            {
+                "text":"Give me your finest ale",
+                "reponse":"Sure. What do you want?",
+                "next":"drink"
+            },
+            {
+                "text":"Why is it always so cold?",
+                "reponse":"Well, we are at the top of the mountain so it's cold. But that's not the answer you want isn't it. Because of that beast, blocking out the sun will remove the warmth from more than just the environment."
+            },
+            {
+                "text":"So, why do you bartend?",
+                "reponse":"I get to hear people talk. I know things that most people in the town wouldn't dream of.",
+                "next":"what_you_know"
+            }
+        ],
+        "drink":[
+            {
+                "":
+            }
+    ]
 
     }
 }
