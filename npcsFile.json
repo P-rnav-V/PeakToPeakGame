@@ -1,0 +1,42 @@
+[
+    {
+        "id": "npc_Jordith",
+        "name": "Jordith Grimmervale",
+        "title": "Blacksmith",
+        "description": "A hard working blacksmith with a hard attitude. Loves weapons so much he will have a strong hatred for anyone with differing opinions. He wont show it but he is actually one of the richest people in the village.",
+        "dialogue_id": "dialogue_Jordith",
+        "inventory": ["sword","streel_sword"],
+        "quest_id": "",
+        "location_id": "warriors_armoury"
+    },
+    {
+        "id": "npc_Vytrisa",
+        "name": "Vytrisa Qrtiz",
+        "title": "Herbalist",
+        "description": "Comes from a far away land which was destroyed by the Great Sade organisation (a group of evil individuals who posses superhuman abilities). She has a generous heart and dedicates herself to helping other people.",
+        "dialogue_id": "dialogue_Vytrisa",
+        "inventory": [],
+        "quest_id": "",
+        "location_id": "herbalist_emporium"
+    },
+    {
+        "id": "npc_Ashmyr",
+        "name": "Ashmyr",
+        "title": "Unknown",
+        "description": "A mysterious figure who's origins are unknown. There are rumors he's an ex member of the Great Sade organisation (a group of evil individuals who posses superhuman abilities), there are other rumors he is some kind of powerful vigilante who protects this village from evil omens. One thing about him is certain, he posses supernatural abilities....He also seems to have good intentions but we cant confirm this. He's a tall person who wears a dark court and covers his face with a mask. He hires people to work with him but still never reveals much about himself...except his name, Why? no one knows...",
+        "dialogue_id": "dialogue_Ashmyr",
+        "inventory": [],
+        "quest_id": "",
+        "location_id": "quest_centre"
+    },
+    {
+        "id": "npc_Jaehaerys",
+        "name": "Jaehaerys II Baratheon",
+        "title": "Warlord",
+        "description": "Jaehaerys, the second of his name, is a powerful yet kind warlord, inheriting leadership from his father, who ruled the eastern village for 70 years. Known for his sharp intellect and strategic prowess. While his father was a traditional ruler, Jaehaerys blends strength with compassion, fiercely protecting his people while ensuring their prosperity. Residing in the village's citadel, he upholds his family's legacy, keeping the village safe and thriving under his balanced and wise rule.",
+        "dialogue_id": "dialogue_Jaehaerys",
+        "inventory": [],
+        "quest_id":"",
+        "location_id":"magnus_citadel"
+    } 
+]

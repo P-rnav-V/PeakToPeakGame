@@ -1,0 +1,72 @@
+{
+    "quest_bounty_1": {
+        "name": "First Bounty",
+        "description": "Ashmyr the secretive has given you a very dangerous task!!. It is to find and hunt a dangerous individual in the misk. Ensure you complete this bounty because who knows what Ashmyr may do if you dont...",
+        "objectives": [
+            {
+                "type": "enemy",
+                "target_id": "mist_bandit",
+                "description": "Track down and defeat the dangerous mist bandit.",
+                "completed": false
+            }
+        ],
+        "rewards": {
+            "gold": 100,
+            "items": ["bandit_sword"]
+        }
+    },
+    "quest_herb": {
+        "name": "Whisperleaf Retrieval",
+        "description": "The Great herbalist Vytrisa Qrtiz wants you to retrieve the rare Whisperleaf herb from the mist zone.",
+        "objectives": [
+            {
+                "type": "item",
+                "target_id": "whisperleaf",
+                "description": "Find and retrieve the Whisperleaf herb",
+                "completed": false
+            }
+        ],
+        "rewards": {
+            "gold": 50,
+            "items": []
+        }
+    },
+    "quest_laserStone": {
+        "name": "Mythic laser stone retrival",
+        "description": "Jordith Grimmervale wants you to get a rare but powerful mythic laser stone from the mist zone, this will help Jordith create weapons which harness the power of energy",
+        "objectives": [
+            {
+                "type": "item",
+                "target_id": "LaserStone",
+                "description": "Collect Mythic laser stone from the mist zone",
+                "completed": false
+            }
+        ],
+        "rewards": {
+            "gold": 70,
+            "items": [
+                "sword"
+            ]
+        }
+    },
+    "quest_bounty_2":{
+        "name":"Second Bounty",
+        "description": "The Great Warlord Jaehaerys II Baratheon the Mighty has given you a royal task to find and eleminate a person called 'Targaryen' Who is responsible for killing two elder villagers. Targaryen apparently resides in the mist zone which is where you will likley find him. Be warned! he is said to be extremely efficient in combat.",
+        "objectives": [
+            {
+                "type": "enemy",
+                "target_id": "Targaryen",
+                "description": "Find and elemenate the man known as the Targaryen who resides in the mist zone",
+                "completed":false
+            }
+        ],
+        "rewards":{
+            "gold":90,
+            "items":[
+                "sword"
+            ]
+        }
+    }
+
+    
+}

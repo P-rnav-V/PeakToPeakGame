@@ -1,0 +1,90 @@
+[
+        {
+            "id": "entrance",
+            "name": "Entrance",
+            "description": "Welcome to the Village of the East! The entrance to the village looms like a titan against the horizon. A grand gate soaring 400 meters into the sky. Forged from Astrium, a rare and precious metal known to shimmer with a thousand colours under any light, it is as impenetrable as it is breathtaking.",
+            "directions": {
+                "north": "Magnus Citadel",
+                "east": "Training Arena",
+                "west": "Guard Tower"
+            }
+        },
+        {
+            "id": "magnus_citadel",
+            "name": "Magnus Citadel",
+            "description": "At the heart of the village stands the Magnus Citadel, a sprawling palace that commands the center of all life. Its towering spires, crafted from gleaming Aetherstone, rise far above the surrounding buildings, casting an ever-shifting light across the village square. This magnificent structure is the home of the village's minister, a leader both wise and respected, who governs from within its hallowed halls. The palace isn't just a seat of power—it's a hub for the people. Villagers regularly visit the Quest Centre, where new adventures and tasks are issued; the Quick Health Hospital, renowned for its fusion of magical healing and advanced medical tech; and the Lumina Library, a vast archive filled with ancient tomes and digital records alike. The grand corridors of the Citadel bustle with life, offering both the villagers and travelers a place to gather, seek aid, and discover the village's deeper secrets.",
+            "directions": {
+                "north": "Lumina Library",
+                "west": "Herbalist's Emporium",
+                "east": "Quest Centre",
+                "south": "Entrance"
+            }
+        },
+        {
+            "id": "guard_tower",
+            "name": "Guard Tower",
+            "description": "East of the grand entrance rises the village's only guard tower, a 450-meter tower that overlooks the village's defenses. From its height, soldiers keep watch over the outskirts, ready to respond to any threat. Equipped with long-range cannons and steel swords, they stand prepared for battle, whether it comes from afar or up close. The tower's vantage point ensures no movement goes unnoticed, providing a crucial defense for the village.",
+            "directions": {
+                "north": "Herbalist's Emporium",
+                "east": "Entrance"
+            }
+        },
+        {
+            "id": "lumina_library",
+            "name": "Lumina Library",
+            "description": "The Lumina Library holds over 900,000 books, its shelves stretching far into the distance. Soft lights cast a gentle glow, creating a quiet, focused atmosphere. At its center is a large reading hall where visitors can study or explore the library's vast collection. From here, the library also serves as a crossroads, with pathways leading directly to the All Buy Market, the Magnus Citadel, and the Warrior’s Armory, connecting it to other important parts of the village.",
+            "directions": {
+                "south": "Magnus Citadel",
+                "west": "Warrior's armoury",
+                "east": "All-Buy Market"
+            }
+        },
+        {
+            "id": "training_arena",
+            "name": "Training Arena",
+            "description": "The Training Arena lies west of the entrance, directly below the Quest Centre. It's an open, expansive space where students come to train and hone their skills with various weapons. Rows of targets line one side, while practice dummies and sparring areas fill the other. Instructors guide students through drills, teaching the fundamentals of swordsmanship, archery, and other combat techniques. The constant sound of clashing blades and arrows hitting their marks fills the air, making the arena a lively place of learning and preparation.",
+            "directions": {
+                "north": "Quest Centre",
+                "west": "Entrance"
+            }
+        },
+        {
+            "id": "herbalist_emporium",
+            "name": "Herbalist's Emporium",
+            "description": "Vytrisa Qrtiz's Emporium, located just to the left of the imposing Magnus Citadel, is a serene contrast to its towering neighbor. The air around it is rich with the scent of drying herbs, and its shelves are lined with carefully labeled vials and jars of healing concoctions. For years, Vytrisa has been the village's trusted herbalist, known for her deep knowledge of plants and their powerful remedies. Locals and travelers alike seek her out, finding comfort in both her expertise and her calm, reassuring presence, making the emporium a vital refuge in the shadow of the citadel.",
+            "directions": {
+                "north": "Warrior's armoury",
+                "south": "Guard Tower",
+                "east": "Magnus Citadel"
+            }
+        },
+        {
+                "id":"warriors_armoury",
+                "name":"Warrior's Armoury",
+                "description":"The Warrior' Armoury, located at the far northwest of the village, is renowned for its state-of-the-art craftsmanship. Known for producing top-tier combat gear, it draws warriors from all around, trusted for its unmatched quality and precision. This armoury is the go-to destination for those seeking the finest tools for battle.",
+                "directions":{
+                        "south":"Herbalist's Emporium",
+                        "east":"Lumina Library"                   
+                }
+        },
+        {
+                "id":"quest_centre",
+                "name":"Quest Centre",
+                "description":"The Quest Centre, located just to the right of the Magnus Citadel and below the All-Buy Market, is where players come to find new adventures. It’s the hub for all quests, offering a range of challenges and missions for those seeking excitement or reward. Whether you're a seasoned warrior or a novice, this is the go-to spot for embarking on your next journey.",
+                "directions":{
+                        "west":"Magnus Citadel",
+                        "south":"Training Arena",
+                        "north":"All-Buy Market"
+                }
+        },
+        {
+                "id":"all_buy_market",
+                "name":"All-Buy Market",
+                "description":"",
+                "directions":{
+                        "south":"Quest Centre",
+                        "west":"Lumina Library"
+                }
+        }
+    ]
+    
