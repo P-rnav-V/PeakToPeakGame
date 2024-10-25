@@ -107,13 +107,63 @@
                 "text":"So, why do you bartend?",
                 "reponse":"I get to hear people talk. I know things that most people in the town wouldn't dream of.",
                 "next":"what_you_know"
+            },
+            {
+                "text":"Goodbye",
+                "response":"Come back whenever you have money for a drink!",
+                "farewell":true
             }
         ],
-        "drink":[
+        "branches":[
+        {"drink":[
             {
-                "":
+                "text":"Vodka for 35 gold"
             }
+        ],
+        "what_you_know":[
+            {
+                "text":"So, do you know what the beast in the sky is?",
+                "response":"I'm not sure, but it's defintley the cause of everything. It's killed all of our best soilders. The mayor said not to bother with it anymore."
+            },
+            {
+                "text":"Is the mayor trustworthy?",
+                "response":"Can't say, but if you can't say then they aren't really someone to be trusted. All I know is that even people close to him feel like he's hiding something."
+            },
+            {
+                "text":"Who is the mayor?",
+                "response":"Mayor Hammond, he came in after the previous mayor died trying to lead a raid against the beast."
+            },
+            {
+                "text":"I don't feel as curious as I thought I would",
+                "next":"options"
+            }
+        ]
+        }
     ]
+    },
+    "dialouge_hammond":{
+        "greetings":"Greetings travler, what brings you to this fine town?",
+        "optinons":[
+            {
+                "text":"Just passing by.",
+                "response":"Surely could be more? Not even to try our early ski resort or our famous ice cold alcohol?"
+            },
+            {
+                "text":"Actually I am here for a reason. To kill the beast thats rumored in the town.",
+                "response":"Oh, you're a bounty hunter. I highly reccomend that you don't try and kill the beast. It can destoy your insides in a second and fighting it could be a danger to the town.",
+                "next":"kill_beast"
+            }
+        ],
+        "branches":[
+            {
+                "kill_beast":
+                [
+                    {
+                        "":""
+                    }
 
+                ]
+            }
+        ]
     }
 }

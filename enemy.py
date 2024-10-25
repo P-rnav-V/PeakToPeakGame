@@ -17,6 +17,7 @@ ghoul ={
              not recoginze it by now? It's a ghoul and it's coming in to attack!""",
     "attacks": [enemy_attacks[0], enemy_attacks[1]],
     "actions":[],
+    "hp": 40,
     "mana":45,
     "xp": 34,
     "gold": 37
@@ -34,6 +35,7 @@ vampire ={
             showed his long fangs. A vampire, and he appears to be hungry!""",
     "attacks": [enemy_attacks[2], enemy_attacks[3]],
     "actions":[],
+    "hp": 45,
     "mana": 67,
     "xp" : 54,
     "gold": 56
@@ -51,9 +53,15 @@ shadow_mimic ={
             that's like your sword. You ready yourself, to fight yourself!""",
     "attacks": [enemy_attacks[4], enemy_attacks[5]],
     "actions":[],
+    "hp": 30,
     "mana": 35,
     "xp": 29,
     "gold": 39
+}
+
+mist_demon ={
+    "id":"monster_005",
+    "name":"Mist Demon"
 }
 
 clay_person_fight ={
@@ -63,6 +71,7 @@ clay_person_fight ={
     "desc": """""",
     "attacks":[],
     "actions":[],
+    "hp": 50,
     "mana":32,
     "xp": 45,
     "gold" : 50
@@ -91,6 +100,10 @@ clay_person_encounter = {
 encounter = {
     clay_person_encounter
     
+}
+
+boss = {
+
 }
 
 monster =[
