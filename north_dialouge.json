@@ -118,6 +118,10 @@
         {"drink":[
             {
                 "text":"Vodka for 35 gold"
+            },
+            {
+                "text":"Actually I'm good for alcohol.",
+                "goback":true
             }
         ],
         "what_you_know":[
