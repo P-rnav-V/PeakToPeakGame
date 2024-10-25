@@ -82,7 +82,7 @@
             {
                 "text":"Nah, I will pass.",
                 "response":"No worries.",
-                "next":"options"
+                "goback":true
             }
         ]
 
@@ -135,7 +135,7 @@
             },
             {
                 "text":"I don't feel as curious as I thought I would",
-                "next":"options"
+                "goback":true
             }
         ]
         }
@@ -152,6 +152,11 @@
                 "text":"Actually I am here for a reason. To kill the beast thats rumored in the town.",
                 "response":"Oh, you're a bounty hunter. I highly reccomend that you don't try and kill the beast. It can destoy your insides in a second and fighting it could be a danger to the town.",
                 "next":"kill_beast"
+            },
+            {
+                "text":"I will be off then",
+                "response":"See you again travler, and enjoy what the town has",
+                "farewell":true
             }
         ],
         "branches":[
@@ -159,7 +164,21 @@
                 "kill_beast":
                 [
                     {
-                        "":""
+                        "text":"Why not?",
+                        "response":"I'm trying to save you young one. Please listen to this old man's words."
+                    },
+                    {
+                        "text":"Why do you not want to kill it? The darkness clearly depresses your people!",
+                        "response":"Because I have seen too much death with this creature. I dont want to see annother condemed to it."
+                    },
+                    {
+                        "text":"You are truly sure there is no way to kill the beast",
+                        "response":"There is no possible way for you to kill it."
+                    },
+                    {
+                        "text":"I will be off then",
+                        "response":"See you again travler, and enjoy what the town has",
+                        "farewell":true
                     }
 
                 ]

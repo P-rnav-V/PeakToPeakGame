@@ -142,7 +142,16 @@
         "npcs":[],
         "actions": []
 
-    }  
+    },
+    {
+        "id": "town_hall_centre",
+        "name": "Town Hall ",
+        "description":"",
+        "npcs":[],
+        "actions": []
+
+    },
+
 
 
 
