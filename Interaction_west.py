@@ -192,6 +192,117 @@ def boss_dialogue(npc_name, current_dialogue=None):
             follow_up_dialogue = current_dialogue["follow_up"][player_input]
             return boss_dialogue(npc_name, follow_up_dialogue)
 
+def display_health_bar(current_hp, max_hp, bar_length=20):
+    health_ratio = current_hp / max_hp
+    filled_length = int(bar_length * health_ratio)
+    bar = '▓' * filled_length + '-' * (bar_length - filled_length)
+    return f"[{bar}] {current_hp}/{max_hp}"
+
+def battle_with_king():
+    player_color = "\033[34m"
+    king_color = "\033[93m"
+    npc_color = "\033[92m"
+    reset_color = "\033[0m"
+
+    player_max_hp = 301
+    player_hp = player_max_hp
+    king_max_hp = 999
+    king_hp = king_max_hp
+    king_phase = 1
+    player_attack_count = 0
+    king_damage = 100
+    damage = 300
+    npc_L = 900
+    npc_M = 1500
+
+    king_taunts = [
+        "Ha! That didn't even hurt!",
+        "Is that all you've got, mortal?",
+        "You think you can defeat me?",
+        "Foolish human, prepare to face my wrath!",
+        "Your resistance is futile!",
+        "This is just the beginning of your end!",
+        "You’re nothing but trash before me!"
+    ]
+
+    print(f"{king_color}You encountered the King of Trash Can, the battle begins!{reset_color}")
+
+    while player_hp > 0 and king_hp > 0:
+        print("\n" + "=" * 40)
+        print(f"{player_color}Your Health: {display_health_bar(player_hp, player_max_hp)}{reset_color}")
+        print(f"{king_color}King's Health: {display_health_bar(king_hp, king_max_hp)}{reset_color}")
+        print("=" * 40)
+
+        action =normalise_input(input("Enter 'attack' to continue fighting: "))
+
+        if action != "attack":
+            print(f"{player_color}Focus on the battle!{reset_color}")
+            continue
+
+        player_attack_count += 1
+
+        if player_attack_count == 3 and king_phase == 1:
+            king_hp = 0
+            print(f"{king_color}King's Health: {display_health_bar(king_hp, king_max_hp)}{reset_color}")
+            time.sleep(1)
+            print(f"{player_color}You unleashed a powerful critical hit, dealing 1000 damage!{reset_color}")
+            print(f"{king_color}The King of Trash Can stumbles, his health is completely drained...{reset_color}")
+            king_phase = 2
+            king_max_hp = 150
+            king_hp = 0
+            print(f"{king_color}The King of Trash Can begins to regenerate!{reset_color}")
+            for i in range(0, king_max_hp + 1, 10):
+                king_hp = i
+                print(f"{king_color}King's Health: {display_health_bar(king_hp, king_max_hp)}{reset_color}")
+                time.sleep(0.3)
+            king_hp = king_max_hp
+            king_max_hp = 99999
+            king_hp = king_max_hp
+            print(f"\n{king_color}The King has fully regenerated to his second form! His power has increased!{reset_color}")
+
+            player_hp = 1
+            print(f"{player_color}Your Health: {display_health_bar(player_hp, player_max_hp)}{reset_color}")
+            print(f"{king_color}King's Health: {display_health_bar(king_hp, king_max_hp)}{reset_color}")
+            print(f"{king_color}The King unleashes a powerful strike, leaving you at the brink of defeat with 1 HP!{reset_color}")
+            print(f"{npc_color}At this moment, your other trash can allies rush forward to shield you from further attacks!{reset_color}")
+            print(f"{npc_color}Your allies now stand between you and the King, ready to fight!{reset_color}")
+
+        else:
+
+            king_hp -= damage
+            print(f"{player_color}You attacked the King of Trash Can, dealing {damage} damage.{reset_color}")
+
+        if king_phase == 1:
+
+            taunt = random.choice(king_taunts)
+            print(f"{king_color}King of Trash Can: {taunt}{reset_color}")
+            player_hp -= king_damage
+            print(f"{king_color}The King attacked you, dealing {king_damage} damage.{reset_color}")
+
+        elif king_phase == 2:
+            damage += 1000
+            npc_L += 1000
+            npc_M += 2000
+            print(f"{npc_color}Your allies block the King's attack, protecting you from harm!{reset_color}")
+            npcs = ["Self-Esteem Trash Can", "Philosophy Trash Can", "Riddle Trash Can", "Greedy Trash Can", "Strict Trash Can"]
+            for npc in npcs:
+                if king_hp > 0:
+                    npc_damage = random.randint(npc_L, npc_M)
+                    king_hp -= npc_damage
+                    print(f"{npc_color}{npc} attacks the King, dealing {npc_damage} damage.{reset_color}")
+                    time.sleep(0.5)
+                else:
+                    print(f"{npc_color}The King of Trash Can has fallen! You and your allies have won!{reset_color}")
+                    break
+
+    if player_hp > 0 and king_hp <= 0:
+        print(f"\n{npc_color}You and your trash can friends defeated the King of Trash Can! Victory is yours!{reset_color}")
+
+
+
+
+
+
 def trash_king():
     for i in range(3):
         print("\033[31m------warning-----\033[0m")
@@ -202,7 +313,6 @@ def trash_king():
     time.sleep(1)
     print("\033[31mIt is the King Of Trash Can\033[0m")
     boss_dialogue("King_of_trash_can")
-    #combat function here
-    print("\033[31m---------------------combat goes here-------------------\033[0m")
+    battle_with_king()
     print("\033[31m----------------village west finnish here----------------\033[0m")
     print("\033[31m################type exit to end game#####################\033[0m")
