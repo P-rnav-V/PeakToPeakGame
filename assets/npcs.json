@@ -1,0 +1,38 @@
+{
+  "npc_kirill": {
+    "name": "Kirill the Wanderer",
+    "title": "Mysterious Figure",
+    "description": "A mysterious bounty hunter who traverses the mountain peaks, keeping to the shadows. Kirill knows the dangers of the mists below, and his calm demeanor hides a wealth of survival knowledge. Though this is your first encounter, it seems as if he’s been waiting for you.",
+    "dialogue_id": "dialogue_kirill_001",
+    "inventory": [],
+    "quest_id": "quest_bounty",
+    "location_id": "tavern_interior"
+  },
+  "npc_raina": {
+    "name": "Raina 'Whisperleaf'",
+    "title": "Herbalist",
+    "description": "A serene and enigmatic herbalist who has lived on the mountain for longer than most can remember. Raina’s knowledge of the mountain’s plants and their medicinal properties is unparalleled, but her distant demeanor and cryptic words often leave people wondering about her past.",
+    "dialogue_id": "dialogue_raina",
+    "inventory": [],
+    "quest_id": "quest_herb_001",
+    "location_id": "herbalist_interior"
+  },
+  "npc_garron": {
+    "name": "Garron Stonegrip",
+    "title": "Blacksmith",
+    "description": "A gruff blacksmith with arms as solid as the anvil he works on. Garron is as tough as the mountain itself, shaping metal with the precision of a craftsman and the force of a warrior. Despite his rough exterior, he has a deep care for those who respect his craft.",
+    "dialogue_id": "dialogue_garron",
+    "inventory": [],
+    "quest_id": "quest_ore_001",
+    "location_id": "blacksmith_forge_interior"
+  },
+  "npc_duckworth": {
+    "name": "Sir K.D Duckworth",
+    "title": "Poet",
+    "description": "A renowned poet that can be often heard outside the popular locations reciting his poems.",
+    "dialogue_id": "dialogue_duckworth",
+    "inventory": [],
+    "quest_id": "quest_poem",
+    "location_id": "nobles_house"
+  }
+}

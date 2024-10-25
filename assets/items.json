@@ -1,0 +1,26 @@
+{
+  "health_potion": {
+    "name": "Health Potion",
+    "type": "consumable",
+    "effect": {
+      "heal": 50
+    },
+    "description": "A potion that restores your vitality."
+  },
+  "iron_sword": {
+    "name": "Iron Sword",
+    "type": "weapon",
+    "effect": {
+      "damage": 10
+    },
+    "description": "A basic iron sword that deals 10 damage."
+  },
+  "leather_armour": {
+    "name": "Leather Armour",
+    "type": "armour",
+    "effect": {
+      "armour": 10
+    },
+    "description": "A basic leather armour that blocks 10 damage."
+  }
+}

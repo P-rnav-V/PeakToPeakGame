@@ -1,0 +1,20 @@
+{
+  "quest_bounty_001": {
+    "name": "Bandit Hunt",
+    "description": "Track down and defeat the bandit lurking in the mist.",
+    "giver_npc": "npc_kirill",
+    "objectives": [
+      {
+        "type": "kill",
+        "target": "bandit",
+        "amount": 1,
+        "progress": 0
+      }
+    ],
+    "rewards": {
+      "gold": 100,
+      "items": ["iron_sword"]
+    },
+    "status": "inactive"
+  }
+}
