@@ -188,5 +188,37 @@
                 ]
             }
         ]
+    },
+    "dialouge_narukami":{
+        "greetings":"How is it going?",
+        "options":[
+            {
+                "text":"Who are you?",
+                "response":"I'm the librarian, and this is the narukami family library."
+            },
+            {
+                "text":"How are you in charge of this place at a young age.",
+                "response":"My dad passed away not too long after the beast came about, so natrually I inherited this place."
+            },
+            {
+                "text":"So, do you maybe have any books on the beast?",
+                "response":"Yeah, but it depends on why you want it? Last person who read them did some bad things, but I can't say more than that.",
+                "next":"why_book"
+            },
+            {
+                "text":"I'll see ya around.",
+                "response":"See ya.",
+                "goback":true
+            }
+
+        ],
+        "why_book":[
+            {
+                "text":"To kill the beast. Nothing more and nothing less",
+                "response":"Good answer. Lemme go get them for you.",
+                "goback":true
+            }
+        ]
+
     }
 }
