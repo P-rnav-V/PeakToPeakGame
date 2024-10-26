@@ -13,7 +13,26 @@
     ],
     "rewards": {
       "gold": 100,
-      "items": ["iron_sword"]
+      "items": [
+        "iron_sword"
+      ]
+    },
+    "status": "inactive"
+  },
+  "quest_herb_001": {
+    "name": "Medicinal Worries",
+    "description": "Placeholder for now",
+    "giver_npc": "npc_reina",
+    "objectives": [
+      {
+        "type": "fetch",
+        "items": ["healroot"],
+        "progress": 0
+      }
+    ],
+    "rewards": {
+      "gold": 50,
+      "items": ["health_potion"]
     },
     "status": "inactive"
   }

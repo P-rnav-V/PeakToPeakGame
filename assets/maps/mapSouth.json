@@ -53,7 +53,7 @@
         "directions": {
             "out": "herbalist_exterior"
         },
-        "npcs": [],
+        "npcs": ["npc_raina"],
         "items": []
     },
     "blacksmith_forge_exterior": {

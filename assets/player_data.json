@@ -3,27 +3,28 @@
     "name": "Oskar",
     "level": 1,
     "experience": 0,
-    "gold": 700,
+    "gold": 1200,
     "stats": {
         "health": 100,
         "mana": 50,
         "strength": 10
     },
     "inventory": [
-        "test item",
+        "healroot",
+        "health_potion",
         "iron_sword",
-        "note"
+        "iron_sword"
     ],
     "equipment": {
         "weapon": "",
         "armour": ""
     },
-    "location_id": "hidden_room",
-    "current_map": "assets/maps/mapWest.json",
+    "location_id": "tavern_interior",
+    "current_map": "assets/maps/mapSouth.json",
     "quests": {
-        "active_quests": [],
-        "completed_quests": [
+        "active_quests": [
             "quest_bounty_001"
-        ]
+        ],
+        "completed_quests": []
     }
 }

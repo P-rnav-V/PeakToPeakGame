@@ -9,7 +9,9 @@ import json
 # Initialize DialogueManager and QuestManager
 dialogue_manager = DialogueManager('assets/dialogue.json')
 player = load_player_data('assets/player_data.json')
-quest_manager = QuestManager(player, 'assets/quests.json')
+quest_manager = QuestManager('assets/quests.json')
+
+player.quest_manager = quest_manager
 map_manager = MapManager(player.current_map)
 
 # Load NPCs (move this logic from game_manager.py to main.py)

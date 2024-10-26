@@ -1,0 +1,39 @@
+Test Case 1: Activating a Kill Quest
+Steps: Start the game, interact with Kirill to activate the "Bandit Hunt" quest.
+Expected Outcome: The quest should be added to the player's active quests list and show progress of 0 kills.
+Outcome: quest is added, does not show progress as there's no quest log implemented, but there is also a missing line of dialogue that should be happening, similar to the issue i had with complete quest.
+
+Test Case 2: Progressing a Kill Quest
+Steps: Kill the specified enemies for the quest and check quest progress.
+Expected Outcome: The quest progress should be updated, and the number of kills should increase accordingly.
+Outcome: as expected.
+
+Test Case 3: Completing a Kill Quest
+Steps: Complete the required number of kills, then return to Kirill and hand in the quest.
+Expected Outcome: The quest should be moved to the completed quests list, and the player should receive rewards.
+Outcome: as expected
+
+Test Case 4: Post-Completion Dialogue
+Steps: After completing the quest, talk to Kirill again.
+Expected Outcome: The dialogue should reflect the quest is completed and should not offer to "return with the bounty."
+Outcome: the dialogue does not reflect that, it still gives me the option to return with the bounty.
+
+Test Case 5: Quest Persistence After Reload
+Steps: Save the game after completing the quest, then reload the game and check the quest status.
+Expected Outcome: The completed quest should still be marked as complete and not appear in active quests.
+Outcome: not implemented
+
+Test Case 6: Handling of Quest-Dependent Dialogue Options
+Steps: Start the game, talk to Kirill before accepting any quest, then proceed with the quest and return to him after completion.
+Expected Outcome: Before quest activation, there should be no options for completing it. After completion, the correct options should update based on quest progress.
+Outcome: as expected
+
+Test Case 7: Hidden Options for Completed Quests
+Steps: After completing the quest, interact with Kirill again.
+Expected Outcome: Any options for taking or progressing the quest should be hidden once the quest is completed.
+Outcome: see test case 4
+
+Test Case 8: Attempting to Activate a Quest Already Completed
+Steps: Complete the quest, then try to re-activate it by interacting with Kirill again.
+Expected Outcome: The quest should not be available for re-activation, and the dialogue should reflect that it's already completed.
+Outcome: as expected, no option to activate the quest appears as was planned.

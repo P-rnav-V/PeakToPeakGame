@@ -1,0 +1,41 @@
+Test Case 1: Activating a Kill Quest
+
+Steps: Start the game, interact with an NPC to activate a kill quest, then check if the quest is added to the player's active quests.
+Expected Outcome: The quest should be activated, added to the active quests list, and show a progress of 0 kills.
+Outcome: As expected
+
+Test Case 2: Progressing a Kill Quest
+
+Steps: Kill the specified enemy type for the quest, then check if the quest progress is updated.
+Expected Outcome: The kill quest progress should update, and the number of kills should increase accordingly.
+Outcome: As expected
+
+Test Case 3: Completing a Kill Quest
+
+Steps: Kill the required number of enemies for the quest, then check if the quest is marked as completed and moved to the completed quests list.
+Expected Outcome: The quest should be marked as completed, removed from the active quests list, and the player should receive their rewards.
+Outcome: As expected
+
+Test Case 4: Activating a Fetch Quest
+
+Steps: Start the game, interact with an NPC to activate a fetch quest, then check if the quest is added to the player's active quests.
+Expected Outcome: The fetch quest should be activated and listed in the active quests.
+Outcome: As expected
+
+Test Case 5: Progressing a Fetch Quest
+
+Steps: Collect the required item(s) for the fetch quest, then check the quest progress.
+Expected Outcome: The quest should update to reflect the collected items.
+Outcome: As expected
+
+Test Case 6: Completing a Fetch Quest
+
+Steps: After collecting all the required items, return to the quest giver to complete the quest.
+Expected Outcome: The fetch quest should be marked as completed, removed from active quests, and the player should receive their rewards.
+Outcome: As expected
+
+Test Case 7: Quest Persistence After Reload
+
+Steps: Save the game while in the middle of a quest, reload the game, and check the status of active and completed quests.
+Expected Outcome: The player’s quest progress should be preserved, and the active/completed quests should be accurate after reloading.
+Outcome: The progress is not being saved. Let's not worry about that now.

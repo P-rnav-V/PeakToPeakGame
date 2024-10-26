@@ -27,7 +27,7 @@ class GameManager:
 
         elif command.startswith('add'):
             item_name = command[len("add "):].strip()
-            player.add_item(item_name)
+            player.add_item_to_inventory(item_name)
             player.save()
 
         elif command.startswith('remove'):
@@ -72,12 +72,22 @@ class GameManager:
         """Simulate killing an enemy and update quest progress."""
         print(f"Player defeated a {enemy_type}!")
 
-        # Debug: Print player data to ensure 'quests' exists
-        print("Player data:", player)
-
-        # Loop through player's active quests and update progress if the enemy is a target
+        # Check if any active quest requires this enemy type to be killed
         for quest_id in player.quests['active_quests']:
-            self.quest_manager.update_quest_progress(quest_id, "kill", enemy_type)
-            self.quest_manager.check_quest_completion(quest_id)
+            quest = self.quest_manager.get_quest_by_id(quest_id)
 
-        player.save()
+            # Loop through the objectives of the quest to check for kill type objectives
+            for objective in quest.get('objectives', []):
+                if objective['type'] == 'kill' and objective['target'] == enemy_type:
+                    objective['progress'] += 1
+                    print(
+                        f"Progress for '{quest['name']}': {objective['progress']}/{objective['amount']} {enemy_type} killed.")
+
+                    # Check if the quest is ready for completion
+                    if self.quest_manager.check_quest_objectives_met(quest_id):
+                        print(f"Quest '{quest['name']}' is ready to be handed in.")
+                    player.save()
+                    return  # Exit after updating the quest
+
+        # If no quest was updated, it's just a regular enemy kill
+        print(f"{enemy_type} defeated, but no quest requires it.")

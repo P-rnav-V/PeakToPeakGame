@@ -1,6 +1,5 @@
 import json
 
-
 class Player:
     def __init__(self, player_data, player_data_path):
         self.id = player_data.get('id')
@@ -18,6 +17,7 @@ class Player:
             'completed_quests': []
         })
         self.player_data_path = player_data_path
+        self.quest_manager = None
 
     # Methods for managing quests
     def add_quest(self, quest_id):
@@ -32,9 +32,19 @@ class Player:
             print(f"Quest {quest_id} completed.")
 
     # Methods for inventory management
-    def add_item(self, item):
+    def add_item_to_inventory(self, item):
+        """Adds an item to the player's inventory."""
         self.inventory.append(item)
         print(f"{item} added to inventory.")
+
+        # Loop through active quests to check if the item fulfills any fetch quest
+        for quest_id in self.quests['active_quests']:
+            quest = self.quest_manager.quests.get(quest_id)  # Use quest_manager linked in main.py
+            if quest:
+                # Find fetch-type objectives and check if quest is completed
+                for objective in quest.get('objectives', []):
+                    if objective['type'] == 'fetch':
+                        self.quest_manager.check_fetch_quest_completion(quest, objective, quest_id)
 
     def remove_item(self, item):
         if item in self.inventory:

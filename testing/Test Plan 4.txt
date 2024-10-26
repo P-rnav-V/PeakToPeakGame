@@ -1,0 +1,43 @@
+Test Case 1: Basic Movement Between Rooms
+
+Steps: Start the game and move between visible rooms using commands like 'go north', 'go south', etc.
+Expected Outcome: The player should move freely between rooms, and the description of each room should be displayed once upon entry.
+Outcome: As expected
+
+Test Case 2: Entering a Locked Room with Item Requirement
+
+Steps: Try to enter a room that requires an item (e.g., key) without having the required item, then add the item to the player’s inventory and try again.
+Expected Outcome: Without the item, the game should block access. With the item, the player should enter the room and see the description.
+Outcome: As expected
+
+Test Case 3: Moving to a Hidden Room
+
+Steps: Try moving to a hidden room before and after meeting the required condition to unhide it.
+Expected Outcome: Before the condition is met, the room should not appear in the directions list and the movement should be blocked. After the condition is met, the room should be accessible.
+Outcome: The room doesn't appear in the list, but movement is not being blocked if the player puts the right command.
+Plan: Add a check similar to required item, but for the hidden condition.
+New Outcome: As expected.
+
+Test Case 4: Attempting Invalid Movements
+
+Steps: Try to move in a direction that doesn’t exist or leads to an invalid room.
+Expected Outcome: The game should display an error and not move the player.
+Outcome: As expected
+
+Test Case 5: Transition Between Maps
+
+Steps: Move between rooms that transition to different map files (e.g., from mapSouth.json to mapWest.json) and then return to the original map.
+Expected Outcome: The player should seamlessly transition between maps, with the correct room descriptions and directions displayed in each map.
+Outcome: As expected
+
+Test Case 6: Room with Item Requirement After Transition
+
+Steps: Move to a different map, try to enter a locked room without the required item, then add the item and try again.
+Expected Outcome: Without the item, the player should not enter the room. With the item, the player should enter the room.
+Outcome: As expected
+
+Test Case 7: Loading and Saving Between Movements
+
+Steps: Move between rooms, save the game, then reload and check that the player starts in the correct room with all data intact.
+Expected Outcome: The player should load into the correct room with inventory and quest progress preserved.
+Outcome: As expected
