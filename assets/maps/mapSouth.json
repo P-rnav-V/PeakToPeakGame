@@ -101,7 +101,7 @@
             "out": "tavern_exterior"
         },
         "npcs": [
-            "npc_kirill_001"
+            "npc_kirill"
         ],
         "items": []
     },

@@ -1,0 +1,35 @@
+Test Case 1: Exact Name Match
+
+Steps: Move to a location with Kirill the Wanderer, enter the command: talk to Kirill the Wanderer.
+Expected Outcome: The conversation with "Kirill the Wanderer" should start.
+Outcome: As expected
+
+Test Case 2: Partial Name Match (First Name)
+
+Steps: Stay in the same location as Kirill, enter the command: talk to Kirill.
+Expected Outcome: The conversation with "Kirill the Wanderer" should start.
+Outcome: As expected
+
+Test Case 3: Partial Name Match (Last Name)
+
+Steps: Stay in the same location as Kirill, enter the command: talk to Wanderer.
+Expected Outcome: The conversation with "Kirill the Wanderer" should start.
+Outcome: As expected
+
+Test Case 4: Fuzzy Name Match
+
+Steps: Stay in the same location as Kirill, enter the command: talk to Kiril (misspelled name).
+Expected Outcome: The conversation with "Kirill the Wanderer" should start despite the slight misspelling.
+Outcome: As expected
+
+Test Case 5: Non-Matching Name
+
+Steps: Stay in the same location as Kirill, enter the command: talk to Raina (no such NPC in the location).
+Expected Outcome: The system should output: There is no NPC named 'Raina' here.
+Outcome: As expected
+
+Test Case 6: Move to a Different Location Without the NPC
+
+Steps: Move to a location where Kirill is not present, enter the command: talk to Kirill the Wanderer.
+Expected Outcome: The system should output: There is no NPC named 'Kirill the Wanderer' here.
+Outcome: As expected

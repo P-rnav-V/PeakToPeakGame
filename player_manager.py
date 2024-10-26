@@ -49,6 +49,10 @@ class Player:
         else:
             print("Your inventory is empty.")
 
+    def move_to(self, new_location_id):
+        self.location_id = new_location_id
+        self.save()
+
     # Method to export player data for saving
     def to_dict(self):
         return {
