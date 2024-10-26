@@ -56,7 +56,7 @@
     "options": [
       {
         "text": "Can you teach me about herbs?",
-        "response": "Herbs are life and death in your hands, but they don’t give their secrets easily. Are you sure you want to learn?",
+        "response": "Herbs are life and death in your hands, but they don’t give their secrets easily.",
         "next": "herb_teach"
       },
       {
@@ -80,17 +80,14 @@
         "response": "The herbs on this peak grow differently. Some heal, others harm. If you’re not careful, they might decide your fate for you.",
         "options": [
           {
-            "text": "Teach me more.",
-            "response": "In time. First, find me the Whisperleaf that grows in the shadow of the tallest peak."
-          },
-          {
             "text": "That sounds dangerous.",
-            "response": "All things worth learning carry risk, traveler."
+            "response": "All things worth learning carry risk, traveler.",
+            "goback": true
           },
           {
-            "text": "Goodbye.",
-            "response": "Until next time, traveler.",
-            "farewell": true
+            "text": "Let's talk about something else.",
+            "response": "As you wish.",
+            "goback": true
           }
         ]
       },
@@ -106,9 +103,8 @@
             "response": "Perhaps I am waiting for something... or someone."
           },
           {
-            "text": "Goodbye.",
-            "response": "Until next time, traveler.",
-            "farewell": true
+            "text": "...",
+            "goback": true
           }
         ]
       },
@@ -118,16 +114,17 @@
           {
             "text": "I’ll do it.",
             "response": "Good. The herb grows in the deepest part of the mists. Be careful.",
-            "give_quest": "quest_herb_001"
+            "give_quest": "quest_herb_001",
+            "goback": true
           },
           {
             "text": "That sounds too dangerous.",
-            "response": "Then perhaps it is not your time to learn."
+            "response": "Then perhaps it is not your time to learn.",
+            "goback": true
           },
           {
-            "text": "Goodbye.",
-            "response": "Until next time, traveler.",
-            "farewell": true
+            "text": "...",
+            "goback": true
           }
         ]
       }

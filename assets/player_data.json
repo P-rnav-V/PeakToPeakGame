@@ -19,11 +19,12 @@
         "weapon": "",
         "armour": ""
     },
-    "location_id": "tavern_interior",
+    "location_id": "herbalist_interior",
     "current_map": "assets/maps/mapSouth.json",
     "quests": {
         "active_quests": [
-            "quest_bounty_001"
+            "quest_bounty_001",
+            "quest_herb_001"
         ],
         "completed_quests": []
     }
