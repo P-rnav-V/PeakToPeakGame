@@ -25,6 +25,11 @@ class GameManager:
         elif command in ['inventory', 'inv'] or command.startswith('check inv'):
             player.check_inventory()
 
+        elif command in ['quest log', 'quests', 'ql'] or command.startswith('quest') or command.startswith(
+                'log'):
+            player.display_quest_log()
+            return
+
         elif command.startswith('add'):
             item_name = command[len("add "):].strip()
             player.add_item_to_inventory(item_name)

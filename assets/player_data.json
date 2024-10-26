@@ -11,21 +11,18 @@
     },
     "inventory": [
         "healroot",
-        "health_potion",
-        "iron_sword",
-        "iron_sword"
+        "healroot",
+        "healroot",
+        "healroot"
     ],
-    "equipment": {
-        "weapon": "",
-        "armour": ""
-    },
-    "location_id": "herbalist_interior",
+    "equipment": [],
+    "location_id": "tavern_interior",
     "current_map": "assets/maps/mapSouth.json",
     "quests": {
-        "active_quests": [
-            "quest_bounty_001",
-            "quest_herb_001"
-        ],
-        "completed_quests": []
+        "active_quests": [],
+        "completed_quests": [
+            "quest_herb_001",
+            "quest_bounty_001"
+        ]
     }
 }

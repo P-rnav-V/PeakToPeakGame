@@ -67,7 +67,19 @@
       {
         "text": "Do you need help with something?",
         "response": "There is always something to be done, if you know where to look.",
-        "next": "offer_quest"
+        "next": "offer_quest",
+        "conditional": "quest_herb_001_inactive"
+      },
+      {
+        "text": "Where was the herb again?",
+        "response": "The Healroot is located just on the outskirts of the village, past where the mist starts to thicken. I'd be careful if I were you when venturing out there.",
+        "conditional": "quest_herb_001_active"
+      },
+      {
+        "text": "I've found the herb.",
+        "response": "Perfect! Pass it to me, please.",
+        "conditional": "quest_herb_001_complete",
+        "next": "complete_quest"
       },
       {
         "text": "Goodbye.",
@@ -127,132 +139,142 @@
             "goback": true
           }
         ]
-      }
-    }
-  },
-  "dialogue_garron": {
-    "greeting": "If you’re here to waste my time, turn around now. Otherwise, speak quickly. The forge waits for no one.",
-    "options": [
-      {
-        "text": "I need a weapon.",
-        "response": "A weapon? Ha! You’ll need more than that to survive these peaks, but I can give you something solid.",
-        "next": "get_weapon"
       },
-      {
-        "text": "How did you become a blacksmith?",
-        "response": "By pounding metal until my hands bled and my back ached. You think it’s an easy life? You don’t get arms like these without sacrifice.",
-        "next": "blacksmith_life"
-      },
-      {
-        "text": "I’ve heard you have work for me.",
-        "response": "Aye, the mines are full of ore, but the last crew didn’t come back. Think you’re up for the task?",
-        "next": "offer_quest"
-      },
-      {
-        "text": "Goodbye.",
-        "response": "Until next time.",
-        "farewell": true
-      }
-    ],
-    "branches": {
-      "get_weapon": {
-        "response": "Here, take this sword. It's been tempered with the mountain’s fire. Treat it well, and it’ll keep you alive.",
+      "complete_quest": {
+        "response": "This is exactly what I was looking for, here, take this potion, it should protect you from any further ventures out into the mist zone. At least for a while",
         "options": [
           {
             "text": "Thank you.",
-            "response": "Just don’t bring it back dull, or I’ll have words with you."
-          },
-          {
-            "text": "I was hoping for something stronger.",
-            "response": "Stronger? Ha! You won’t last long enough to need anything stronger if you can’t handle this."
-          },
-          {
-            "text": "Goodbye.",
-            "response": "Until next time.",
-            "farewell": true
-          }
-        ]
-      },
-      "blacksmith_life": {
-        "response": "Years at the forge teach you one thing: nothing worth having comes easy. The mountain forges us all, just like the steel I work with.",
-        "options": [
-          {
-            "text": "That’s a hard life.",
-            "response": "Hard? Maybe. But better than wandering these peaks with nothing but soft hands and empty pockets."
-          },
-          {
-            "text": "You seem proud of your craft.",
-            "response": "Damn right I am. Every piece I make has a part of me in it. You disrespect the steel, you disrespect me."
-          },
-          {
-            "text": "Goodbye.",
-            "response": "Until next time.",
-            "farewell": true
-          }
-        ]
-      },
-      "offer_quest": {
-        "response": "I need ore from the mist zone, but the last crew didn’t return. You think you’re tough enough?",
-        "options": [
-          {
-            "text": "I’ll get it.",
-            "response": "Good. Don’t come back until you’ve got what I need.",
-            "give_quest": "quest_ore_001"
-          },
-          {
-            "text": "That sounds dangerous.",
-            "response": "Then get out of my forge."
-          },
-          {
-            "text": "Goodbye.",
-            "response": "Until next time.",
+            "complete_quest": "quest_herb_001",
             "farewell": true
           }
         ]
       }
-    }
-  },
-  "dialogue_duckworth": {
-    "greeting": "Greetings, fine traveler. How do you go? Excuse me as I do not speak the venacular but I like to be spectacular!",
-    "options": [
-      {
-        "text": "What are you doing?",
-        "response": "I am reciting my poetry, as you can see."
-      },
-      {
-        "text": "Why do you do this?",
-        "response": "I say what the people are feeling in the streets. Spreading the complaints held in every ceiling and house seat."
-      },
-      {
-        "text": "Do you need help with anything?",
-        "response": "A liar, a goblin, and a thief stole my most recent poem. He also had an accomplice.",
-        "next": "offer_quest"
-      },
-      {
-        "text": "Goodbye.",
-        "response": "Farewell, farewell. Have a safe journey, lest no bad luck befell you!",
-        "farewell": true
+    },
+    "dialogue_garron": {
+      "greeting": "If you’re here to waste my time, turn around now. Otherwise, speak quickly. The forge waits for no one.",
+      "options": [
+        {
+          "text": "I need a weapon.",
+          "response": "A weapon? Ha! You’ll need more than that to survive these peaks, but I can give you something solid.",
+          "next": "get_weapon"
+        },
+        {
+          "text": "How did you become a blacksmith?",
+          "response": "By pounding metal until my hands bled and my back ached. You think it’s an easy life? You don’t get arms like these without sacrifice.",
+          "next": "blacksmith_life"
+        },
+        {
+          "text": "I’ve heard you have work for me.",
+          "response": "Aye, the mines are full of ore, but the last crew didn’t come back. Think you’re up for the task?",
+          "next": "offer_quest"
+        },
+        {
+          "text": "Goodbye.",
+          "response": "Until next time.",
+          "farewell": true
+        }
+      ],
+      "branches": {
+        "get_weapon": {
+          "response": "Here, take this sword. It's been tempered with the mountain’s fire. Treat it well, and it’ll keep you alive.",
+          "options": [
+            {
+              "text": "Thank you.",
+              "response": "Just don’t bring it back dull, or I’ll have words with you."
+            },
+            {
+              "text": "I was hoping for something stronger.",
+              "response": "Stronger? Ha! You won’t last long enough to need anything stronger if you can’t handle this."
+            },
+            {
+              "text": "Goodbye.",
+              "response": "Until next time.",
+              "farewell": true
+            }
+          ]
+        },
+        "blacksmith_life": {
+          "response": "Years at the forge teach you one thing: nothing worth having comes easy. The mountain forges us all, just like the steel I work with.",
+          "options": [
+            {
+              "text": "That’s a hard life.",
+              "response": "Hard? Maybe. But better than wandering these peaks with nothing but soft hands and empty pockets."
+            },
+            {
+              "text": "You seem proud of your craft.",
+              "response": "Damn right I am. Every piece I make has a part of me in it. You disrespect the steel, you disrespect me."
+            },
+            {
+              "text": "Goodbye.",
+              "response": "Until next time.",
+              "farewell": true
+            }
+          ]
+        },
+        "offer_quest": {
+          "response": "I need ore from the mist zone, but the last crew didn’t return. You think you’re tough enough?",
+          "options": [
+            {
+              "text": "I’ll get it.",
+              "response": "Good. Don’t come back until you’ve got what I need.",
+              "give_quest": "quest_ore_001"
+            },
+            {
+              "text": "That sounds dangerous.",
+              "response": "Then get out of my forge."
+            },
+            {
+              "text": "Goodbye.",
+              "response": "Until next time.",
+              "farewell": true
+            }
+          ]
+        }
       }
-    ],
-    "branches": {
-      "offer_quest": {
-        "response": "I'll reward you if you can accomplish, will you retrieve what was stolen?",
-        "options": [
-          {
-            "text": "I'll do it.",
-            "response": "My next work will be dedicated to you! I hope you capture the man I was trying to pursue!",
-            "give_quest": "quest_poem_001"
-          },
-          {
-            "text": "I think I will pass.",
-            "response": "Fair enough fellow traveler, I hope you are granted more valour."
-          },
-          {
-            "text": "Goodbye.",
-            "response": "Farewell, farewell. Have a safe journey, lest no bad luck befell you!",
-            "farewell": true
-          }
-        ]
+    },
+    "dialogue_duckworth": {
+      "greeting": "Greetings, fine traveler. How do you go? Excuse me as I do not speak the venacular but I like to be spectacular!",
+      "options": [
+        {
+          "text": "What are you doing?",
+          "response": "I am reciting my poetry, as you can see."
+        },
+        {
+          "text": "Why do you do this?",
+          "response": "I say what the people are feeling in the streets. Spreading the complaints held in every ceiling and house seat."
+        },
+        {
+          "text": "Do you need help with anything?",
+          "response": "A liar, a goblin, and a thief stole my most recent poem. He also had an accomplice.",
+          "next": "offer_quest"
+        },
+        {
+          "text": "Goodbye.",
+          "response": "Farewell, farewell. Have a safe journey, lest no bad luck befell you!",
+          "farewell": true
+        }
+      ],
+      "branches": {
+        "offer_quest": {
+          "response": "I'll reward you if you can accomplish, will you retrieve what was stolen?",
+          "options": [
+            {
+              "text": "I'll do it.",
+              "response": "My next work will be dedicated to you! I hope you capture the man I was trying to pursue!",
+              "give_quest": "quest_poem_001"
+            },
+            {
+              "text": "I think I will pass.",
+              "response": "Fair enough fellow traveler, I hope you are granted more valour."
+            },
+            {
+              "text": "Goodbye.",
+              "response": "Farewell, farewell. Have a safe journey, lest no bad luck befell you!",
+              "farewell": true
+            }
+          ]
+        }
       }
     }
   }

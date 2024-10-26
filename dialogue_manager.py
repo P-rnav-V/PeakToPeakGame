@@ -89,8 +89,10 @@ class DialogueManager:
             if quest_complete:
                 print(f"DEBUG: Quest {quest_id} is complete. Completing quest now...")
                 quest_manager.complete_quest(quest_id, player)
-                print(f"{npc.name}: {selected_option['response']}")  # Print completion response
-
+                try:
+                    print(f"{npc.name}: {selected_option['response']}")  # Print completion response
+                except KeyError:
+                    pass
                 # Handle the 'next' branch transition if it exists
                 if 'next' in selected_option:
                     print(f"DEBUG: Moving to next branch: {selected_option['next']}")

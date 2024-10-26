@@ -1,0 +1,44 @@
+Test Case 1: Activating a Fetch Quest
+Steps: Start the game, interact with Reina to activate the "Medicinal Worries" quest.
+Expected Outcome: The fetch quest should be added to the player's active quests list.
+Outcome: As expected
+
+Test Case 2: Progressing a Fetch Quest
+Steps: Pick up the required quest item (e.g., "healroot").
+Expected Outcome: The quest progress should update, showing that the item has been collected.
+Outcome: As expected
+
+Test Case 3: Completing a Fetch Quest
+Steps: Collect all required quest items and return to Reina to hand in the quest.
+Expected Outcome: The quest should move from active to completed quests, and the player should receive rewards.
+Outcome: As expected
+
+Test Case 4: Post-Completion Dialogue for Fetch Quest
+Steps: After completing the fetch quest, talk to Reina again.
+Expected Outcome: The dialogue should reflect that the quest is complete and should not offer to "return with the item."
+Outcome: As expected
+
+Test Case 5: Activating a Kill Quest
+Steps: Start the game, interact with Kirill to activate the "Bandit Hunt" quest.
+Expected Outcome: The kill quest should be added to the player's active quests list.
+Outcome: As expected
+
+Test Case 6: Progressing a Kill Quest
+Steps: Kill the required enemies for the kill quest (e.g., kill two bandits).
+Expected Outcome: The quest progress should update, and the number of kills should increase accordingly.
+Outcome: As expected
+
+Test Case 7: Completing a Kill Quest
+Steps: Complete the required number of kills and return to Kirill to hand in the quest.
+Expected Outcome: The kill quest should move from active to completed quests, and the player should receive rewards.
+Outcome: As expected
+
+Test Case 8: Post-Completion Dialogue for Kill Quest
+Steps: After completing the kill quest, talk to Kirill again.
+Expected Outcome: The dialogue should reflect that the quest is complete and should not offer to "return with the bounty."
+Outcome: As expected
+
+Test Case 9: Quest Persistence After Reload
+Steps: Save the game after completing a quest, then reload the game and check the quest status.
+Expected Outcome: The quest progress and completion should persist after reloading, and the completed quests should not appear in active quests.
+Outcome: As expected

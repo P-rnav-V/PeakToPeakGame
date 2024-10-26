@@ -1,7 +1,7 @@
 import json
 
 class QuestManager:
-    def __init__(self, quest_data_file):
+    def __init__(self, quest_data_file='assets/quests.json'):
         with open(quest_data_file, 'r', encoding='utf-8') as file:
             self.quests = json.load(file)
 

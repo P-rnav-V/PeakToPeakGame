@@ -27,6 +27,7 @@
       {
         "type": "fetch",
         "items": ["healroot"],
+        "amount": 1,
         "progress": 0
       }
     ],

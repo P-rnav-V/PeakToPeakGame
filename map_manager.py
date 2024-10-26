@@ -17,7 +17,7 @@ class MapManager:
             print(f"Error: Failed to load the map file '{map_file}': {e}")
             return None
 
-    def describe_location(self, player, npc_list):
+    def describe_location(self, player):
         """Print the description of the player's current location, possible directions, and NPCs."""
         location = self.map_data[player.location_id]
 
