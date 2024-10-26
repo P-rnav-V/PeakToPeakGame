@@ -7,7 +7,7 @@
       {
         "type": "kill",
         "target": "bandit",
-        "amount": 1,
+        "amount": 2,
         "progress": 0
       }
     ],

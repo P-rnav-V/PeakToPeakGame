@@ -15,8 +15,11 @@ class QuestManager:
             self.player.quests['active_quests'].append(quest_id)
             self.quests[quest_id]["status"] = "in_progress"
             print(f"Quest '{self.quests[quest_id]['name']}' activated!")
-
             self.player.save()
+        else:
+            print(f"Quest '{self.quests[quest_id]['name']}' already activated!")
+
+
 
     def update_quest_progress(self, quest_id, objective_type, target, amount=1):
         quest = self.quests[quest_id]

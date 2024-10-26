@@ -17,6 +17,18 @@ class GameManager:
             enemy_type = command[len("kill "):].strip()
             self.kill_enemy(player, enemy_type)
 
+        elif command in ['inventory', 'inv'] or command.startswith('check inv'):
+            player.check_inventory()
+
+        elif command.startswith('add'):
+            item_name = command[len("add "):].strip()
+            player.add_item(item_name)
+            player.save()
+
+        elif command.startswith('remove'):
+            item_name = command[len("remove "):].strip()
+            player.remove_item(item_name)
+            player.save()
         else:
             print("Unrecognized command.")
 

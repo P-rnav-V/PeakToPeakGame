@@ -3,15 +3,13 @@
     "name": "Oskar",
     "level": 1,
     "experience": 0,
-    "gold": 500,
+    "gold": 600,
     "stats": {
         "health": 100,
         "mana": 50,
         "strength": 10
     },
-    "inventory": [
-        "iron_sword"
-    ],
+    "inventory": [],
     "equipment": {
         "weapon": "",
         "armour": ""
@@ -19,7 +17,9 @@
     "location_id": "village_entrance",
     "current_map": "mapSouth.json",
     "quests": {
-        "active_quests": [],
+        "active_quests": [
+            "quest_bounty_001"
+        ],
         "completed_quests": [
             "quest_bounty_001"
         ]

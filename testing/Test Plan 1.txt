@@ -1,0 +1,138 @@
+Test Case 1.1: Quest Activation by NPC
+
+Steps: Talk to an NPC who gives a quest.
+Expected Outcome: The quest should be added to the player's active_quests, and the player data should be saved automatically.
+Outcome: As expected.
+
+Test Case 1.2: Quest Progression Tracking
+
+Steps: Perform an action that progresses the quest (e.g., kill an enemy for a quest objective).
+Expected Outcome: The quest objective should be updated (progress increase) and saved to the player data.
+Outcome: The progress is being saved to player data, but not the player file.
+
+Test Case 1.3: Quest Completion
+
+Steps: Complete all objectives of the quest.
+Expected Outcome: The quest should move from active_quests to completed_quests in the player data, and rewards (e.g., gold or items) should be granted.
+Outcome: As expected
+
+Test Case 1.4: Duplicate Quest Prevention
+
+Steps: Attempt to start a quest that is already in active_quests.
+Expected Outcome: The quest should not be duplicated in the active_quests list.
+Outcome: As expected, but no error message pops up when that happens which I think could be implemented.
+
+2. Player Data Saving and Loading
+
+Objective: Verify that the player's progress, quests, inventory, and stats are saved and loaded correctly.
+
+Test Cases:
+
+Test Case 2.1: Saving Player Data After Quest Activation
+
+Steps: Activate a quest and check if the player's data is saved.
+Expected Outcome: The player data file should be updated with the active quest in active_quests.
+Outcome: As expected
+
+Test Case 2.2: Saving Player Data After Quest Completion
+
+Steps: Complete a quest and check if the player data is saved with the quest marked as complete.
+Expected Outcome: The completed quest should move to completed_quests, and rewards should be reflected in the player's inventory/stats.
+Outcome: As expected.
+
+Test Case 2.3: Loading Player Data
+
+Steps: Restart the game and load existing player data (including active and completed quests).
+Expected Outcome: The player’s progress (quests, inventory, stats) should be loaded correctly from the saved data file.
+Outcome: As expected.
+
+3. NPC Interaction
+
+Objective: Ensure NPC interaction, dialogue, and quest assignment work smoothly.
+
+Test Cases:
+
+Test Case 3.1: Starting a Conversation with an NPC
+
+Steps: Talk to an NPC by typing talk to <npc_name>.
+Expected Outcome: The correct NPC’s dialogue should appear, and the player should be able to select from a list of dialogue options.
+Outcome: As expected
+
+Test Case 3.2: Fuzzy NPC Name Matching
+
+Steps: Talk to an NPC by typing a slightly misspelled name (e.g., talk to Krill instead of Kirill).
+Expected Outcome: The game should find and interact with the correct NPC, even if the name is slightly misspelled.
+Outcome: As expected
+
+Test Case 3.3: Dialogues with Quest Giving
+
+Steps: Talk to an NPC who offers a quest and select the dialogue option to accept the quest.
+Expected Outcome: The quest should be added to active_quests, and the dialogue should reflect that the quest was given.
+Outcome: As expected.
+
+Test Case 3.4: Conversation Flow
+
+Steps: Engage in multiple conversations with an NPC, including navigating back and forth between branches of the conversation.
+Expected Outcome: The conversation should follow the correct branches, allow returning to previous branches (goback option), and end with a farewell message when chosen.
+Outcome: As expected.
+
+Test Case 3.5: Branching Logic
+
+Steps: Test the goback functionality by navigating to a new branch and then attempting to return to a previous branch using the "goback" option.
+Expected Outcome: The dialogue should return to the previous branch, and the conversation should continue smoothly.
+Outcome: As expected.
+
+4. Inventory and Rewards
+
+Objective: Test that items and gold rewards are added to the player’s inventory and stats correctly.
+
+Test Cases:
+
+Test Case 4.1: Granting Rewards After Quest Completion
+
+Steps: Complete a quest that grants items or gold as a reward.
+Expected Outcome: The player's gold or inventory should be updated according to the quest rewards.
+Outcome: As expected.
+
+Test Case 4.2: Check Inventory After Reward
+
+Steps: Check the player’s inventory after completing a quest that gives an item.
+Expected Outcome: The newly acquired item should appear in the player’s inventory.
+Outcome: There's no functionality to check it in game but checking game files, as expected.
+Suggested Plan: Implemenet check inventory function in game, and see if it works.
+Outcome 2: As expecteed.
+
+Test Case 4.3: Removing and Adding Items from Inventory
+
+Steps: Add and remove items from the player's inventory using appropriate functions (e.g., player.add_item(item) and player.remove_item(item)).
+Expected Outcome: Items should be correctly added or removed from the inventory.
+Outcome: No way to access functionality in game through commands, but that's fine. Testing inside code, functions as expected.
+Suggested Plan: Add debug functionality via commands for the time being, and test it that way.
+Outcome 2: As expected.
+
+5. Error Handling and Edge Cases
+
+Objective: Ensure the game handles incorrect inputs or edge cases gracefully.
+
+Test Cases:
+
+Test Case 5.1: Invalid NPC Name
+
+Steps: Try to interact with an NPC by entering an invalid or nonexistent NPC name.
+Expected Outcome: The game should display an appropriate error message and continue without crashing.
+Outcome: As expected.
+
+Test Case 5.2: Invalid Command Input
+
+Steps: Enter an invalid command (e.g., talk to non_existing_npc or fly).
+Expected Outcome: The game should display an error message and prompt the user for a new command.
+Outcome: As expected.
+
+Test Case 5.3: Edge Case for Empty Inventory
+
+Steps: Check the player's inventory when no items are present.
+Expected Outcome: The inventory check should display an empty list without causing any errors.
+Outcome: Not implemented yet.
+Suggeested Plan: Implement Functionality and test it again.
+Outcome 2: As expected.
+

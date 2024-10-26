@@ -41,6 +41,14 @@ class Player:
             self.inventory.remove(item)
             print(f"{item} removed from inventory.")
 
+    def check_inventory(self):
+        if self.inventory:
+            print("Your inventory contains:")
+            for item in self.inventory:
+                print(f"- {item}")
+        else:
+            print("Your inventory is empty.")
+
     # Method to export player data for saving
     def to_dict(self):
         return {
