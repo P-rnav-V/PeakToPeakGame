@@ -5,20 +5,14 @@
     "experience": 0,
     "gold": 1200,
     "stats": {
-        "health": 100,
+        "health": 5,
         "mana": 50,
         "strength": 10
     },
     "inventory": [
-        "healroot",
-        "healroot",
-        "healroot",
-        "healroot",
-        "note",
-        "key"
     ],
     "equipment": [],
-    "location_id": "mist_zone_rocky_clearing",
+    "location_id": "mist_zone_ore_deposit",
     "current_map": "assets/maps/mistSouth.json",
     "quests": {
         "active_quests": [],

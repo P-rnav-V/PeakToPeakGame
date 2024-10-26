@@ -118,8 +118,8 @@ class MapManager:
     def display_mist_warning(self, player):
         """Display a warning when the player is in a mist zone."""
         if player.stats['health'] > 50:
-            print("⚠️  Warning: The mist is draining your strength. Be cautious!")
+            print("🟡  Warning: The mist is draining your strength. Be cautious!")
         elif player.stats['health'] > 20:
-            print("⚠️  Urgent: The mist feels heavier... your body weakens!")
+            print("🔴  Urgent: The mist feels heavier... your body weakens!")
         else:
-            print("⚠️  Critical: The mist is overwhelming! You must leave soon!")
+            print("💀  Critical: The mist is overwhelming! You must leave soon!")

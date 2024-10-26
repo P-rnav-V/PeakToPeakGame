@@ -1,4 +1,5 @@
 import json
+import sys
 
 from quest_manager import QuestManager
 
@@ -200,3 +201,4 @@ class Player:
     def handle_death(self):
         """Handle player's death."""
         print("You have succumbed to the mist...")
+        sys.exit()
