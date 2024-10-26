@@ -60,6 +60,10 @@ class MapManager:
         else:
             print("\nThere are no items here.")
 
+        if location.get('is_mist_zone', False):
+            print()
+            self.display_mist_warning(player)
+
         print()  # Add spacing after the description
 
     def get_npc_names(self, npc_ids, npc_list):
@@ -97,6 +101,9 @@ class MapManager:
                     if not player.has_condition_to_unhide(next_location['required_items']):
                         print(f"Cannot go {direction} from here.")
                         return  # Block movement to the hidden room
+                elif next_location.get('is_mist_zone', False):
+                    mist_damage = 5
+                    player.take_damage(mist_damage)
                 # Check if there are item requirements
                 required_items = next_location.get('required_items', [])
                 if required_items and not player.has_items(required_items):
@@ -107,3 +114,12 @@ class MapManager:
 
         else:
             print(f"Cannot go {direction} from here.")
+
+    def display_mist_warning(self, player):
+        """Display a warning when the player is in a mist zone."""
+        if player.stats['health'] > 50:
+            print("⚠️  Warning: The mist is draining your strength. Be cautious!")
+        elif player.stats['health'] > 20:
+            print("⚠️  Urgent: The mist feels heavier... your body weakens!")
+        else:
+            print("⚠️  Critical: The mist is overwhelming! You must leave soon!")

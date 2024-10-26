@@ -173,9 +173,11 @@ class Player:
                 # Show objective progress
                 for objective in quest['objectives']:
                     if objective['type'] == 'kill':
-                        print(f"  Objective: Kill {objective['amount']} {objective['target']} (Progress: {objective['progress']}/{objective['amount']})")
+                        print(
+                            f"  Objective: Kill {objective['amount']} {objective['target']} (Progress: {objective['progress']}/{objective['amount']})")
                     elif objective['type'] == 'fetch':
-                        print(f"  Objective: Collect {objective['amount']} {', '.join(objective['items'])} (Progress: {objective['progress']}/{objective['amount']})")
+                        print(
+                            f"  Objective: Collect {objective['amount']} {', '.join(objective['items'])} (Progress: {objective['progress']}/{objective['amount']})")
         else:
             print("No active quests.")
 
@@ -187,3 +189,14 @@ class Player:
                 print(f"- {quest['name']}: Completed")
         else:
             print("No completed quests.")
+
+    def take_damage(self, damage):
+        self.stats['health'] -= damage
+        print(f"Player took {damage} damage from the mist. Current health: {self.stats['health']}")
+
+        if self.stats['health'] <= 0:
+            self.handle_death()
+
+    def handle_death(self):
+        """Handle player's death."""
+        print("You have succumbed to the mist...")

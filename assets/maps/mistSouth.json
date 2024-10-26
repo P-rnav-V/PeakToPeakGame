@@ -14,7 +14,8 @@
         },
         "npcs": [],
         "items": [],
-        "enemies": []
+        "enemies": [],
+        "is_mist_zone": true
     },
     "mist_zone_twisting_path": {
         "id": "mist_zone_twisting_path",
@@ -27,7 +28,8 @@
         },
         "npcs": [],
         "items": [],
-        "enemies": []
+        "enemies": [],
+        "is_mist_zone": true
     },
     "mist_zone_rocky_clearing": {
         "id": "mist_zone_rocky_clearing",
@@ -40,7 +42,8 @@
         "items": [
             "whisperleaf"
         ],
-        "enemies": []
+        "enemies": [],
+        "is_mist_zone": true
     },
     "mist_zone_dense_fog": {
         "id": "mist_zone_dense_fog",
@@ -54,7 +57,8 @@
         "items": [],
         "enemies": [
             "mist_bandit"
-        ]
+        ],
+        "is_mist_zone": true
     },
     "mist_zone_ore_deposit": {
         "id": "mist_zone_ore_deposit",
@@ -67,7 +71,8 @@
         "items": [
             "ore"
         ],
-        "enemies": []
+        "enemies": [],
+        "is_mist_zone": true
     },
     "mist_zone_dark_passage": {
         "id": "mist_zone_dark_passage",
@@ -79,7 +84,8 @@
         },
         "npcs": [],
         "items": [],
-        "enemies": []
+        "enemies": [],
+        "is_mist_zone": true
     },
     "mist_zone_silent_pit": {
         "id": "mist_zone_silent_pit",
@@ -91,7 +97,8 @@
         },
         "npcs": [],
         "items": [],
-        "enemies": []
+        "enemies": [],
+        "is_mist_zone": true
     },
     "mist_zone_hidden_alcove": {
         "id": "mist_zone_hidden_alcove",
@@ -112,6 +119,7 @@
         },
         "npcs": [],
         "items": [],
-        "enemies": []
+        "enemies": [],
+        "is_mist_zone": true
     }
 }

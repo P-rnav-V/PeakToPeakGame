@@ -18,8 +18,8 @@
         "key"
     ],
     "equipment": [],
-    "location_id": "warehouse",
-    "current_map": "assets/maps/mapWest.json",
+    "location_id": "mist_zone_rocky_clearing",
+    "current_map": "assets/maps/mistSouth.json",
     "quests": {
         "active_quests": [],
         "completed_quests": [
