@@ -3,7 +3,7 @@
     "name": "Oskar",
     "level": 1,
     "experience": 0,
-    "gold": 100,
+    "gold": 500,
     "stats": {
         "health": 100,
         "mana": 50,
@@ -21,7 +21,7 @@
     "quests": {
         "active_quests": [],
         "completed_quests": [
-            "completed"
+            "quest_bounty_001"
         ]
     }
 }

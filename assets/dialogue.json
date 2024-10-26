@@ -37,6 +37,7 @@
                     },
                     {
                         "text": "Let's talk about something else. ",
+                        "response": "As you wish.",
                         "goback": true
                     }
                 ]
@@ -54,6 +55,7 @@
                     },
                     {
                         "text": "Let's talk about something else. ",
+                        "response": "As you wish.",
                         "goback": true
                     }
                 ]
@@ -74,6 +76,7 @@
                     },
                     {
                         "text": "Let's talk about something else. ",
+                        "response": "As you wish.",
                         "goback": true
                     }
                 ]

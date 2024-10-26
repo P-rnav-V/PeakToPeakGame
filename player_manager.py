@@ -1,0 +1,89 @@
+import json
+
+
+class Player:
+    def __init__(self, player_data, player_data_path):
+        self.id = player_data.get('id')
+        self.name = player_data.get('name')
+        self.level = player_data.get('level', 1)
+        self.experience = player_data.get('experience', 0)
+        self.gold = player_data.get('gold', 0)
+        self.stats = player_data.get('stats', {})
+        self.inventory = player_data.get('inventory', [])
+        self.equipment = player_data.get('equipment', {})
+        self.location_id = player_data.get('location_id', '')
+        self.current_map = player_data.get('current_map', '')
+        self.quests = player_data.get('quests', {
+            'active_quests': [],
+            'completed_quests': []
+        })
+        self.player_data_path = player_data_path
+
+    # Methods for managing quests
+    def add_quest(self, quest_id):
+        if quest_id not in self.quests['active_quests']:
+            self.quests['active_quests'].append(quest_id)
+            print(f"Quest {quest_id} added to active quests.")
+
+    def complete_quest(self, quest_id):
+        if quest_id in self.quests['active_quests']:
+            self.quests['active_quests'].remove(quest_id)
+            self.quests['completed_quests'].append(quest_id)
+            print(f"Quest {quest_id} completed.")
+
+    # Methods for inventory management
+    def add_item(self, item):
+        self.inventory.append(item)
+        print(f"{item} added to inventory.")
+
+    def remove_item(self, item):
+        if item in self.inventory:
+            self.inventory.remove(item)
+            print(f"{item} removed from inventory.")
+
+    # Method to export player data for saving
+    def to_dict(self):
+        return {
+            'id': self.id,
+            'name': self.name,
+            'level': self.level,
+            'experience': self.experience,
+            'gold': self.gold,
+            'stats': self.stats,
+            'inventory': self.inventory,
+            'equipment': self.equipment,
+            'location_id': self.location_id,
+            'current_map': self.current_map,
+            'quests': self.quests
+        }
+
+    def save(self):
+        """Save the player's data to the file."""
+        try:
+            with open(self.player_data_path, 'w') as file:
+                json.dump(self.to_dict(), file, indent=4)
+                print("Player data saved successfully.")
+        except Exception as e:
+            print(f"Failed to save player data: {e}")
+
+
+def load_player_data(player_data_path):
+    """Load player data from a JSON file and create a Player object."""
+    try:
+        with open(player_data_path, 'r') as file:
+            player_data = json.load(file)
+            print("Trying to load player_data")
+            return Player(player_data, player_data_path)
+    except FileNotFoundError:
+        print(f"Player data file not found at {player_data_path}")
+        return None
+
+
+def save_player_data(player_data_path, player):
+    """Save player data to a JSON file."""
+    try:
+        with open(player_data_path, 'w') as file:
+            json.dump(player.to_dict(), file, indent=4)
+            print("Player data saved successfully.")
+    except Exception as e:
+        print(f"Failed to save player data: {e}")

@@ -1,84 +1,64 @@
-import json
-from npc import NPC
+import json, os
 
 
-class Dialogue:
+class DialogueManager:
+    def __init__(self, dialogue_file):
+        with open(dialogue_file, 'r', encoding='utf-8') as file:
+            self.dialogue_data = json.load(file)
+        self.history = []  # To keep track of visited branches
 
-    def __init__(self, file):
-        with open(file, encoding="utf-8") as f:
-            self.data = json.load(f)
+    def start_conversation(self, npc, player, quest_manager):
+        # Get the dialogue for the specified NPC
+        self.history = []
+        dialogue_id = npc.dialogue_id
+        dialogue = self.dialogue_data[dialogue_id]
 
-    def load_dialogue(self, npc_dict, npc_id):
-        """
-        Loads the desired NPC's dialogue based on the dialogue_id and returns it into a dictionary.
+        # Display the greeting
+        print(dialogue['greeting'])
+        self.display_options(dialogue['options'], dialogue['branches'], player, npc, quest_manager)
 
-        Args:
-            npc_dict: dictionary of NPCs (data from npc_manager)
-            npc_id: string that contains the desired NPC's ID
+    def display_options(self, options, branches, player, npc, quest_manager):
+        # Display numbered dialogue options
+        for idx, option in enumerate(options):
+            print(f"{idx + 1}. {option['text']}")
 
-        Returns:
-            dictionary containing the relevant dialogue
-        """
+        # Wait for player input
+        choice = input("\nChoose an option by typing the corresponding number: ")
+
         try:
-            dialogue_id = npc_dict[npc_id]['dialogue_id']
-            return self.data[dialogue_id]
-        except KeyError:
-            print("No dialogue with that ID")
+            selected_option = options[int(choice) - 1]  # Get the option by index
+        except (IndexError, ValueError):
+            print("Invalid choice. Please select a valid option.")
+            return self.display_options(options, branches, player, npc, quest_manager)
 
-    def handle_npc_dialogue(self, dialogue, branch="greeting"):
-        if dialogue is None:
-            print("Invalid dialogue loaded")
-            return
+        # Print the response if it exists
+        if 'response' in selected_option:
+            print(f'{npc.name}: {selected_option["response"]}')
 
-        current_dialogue = dialogue
-        previous_dialogue_branch = None
+        # Handle quest activation if this option gives a quest
+        if 'give_quest' in selected_option:
+            quest_id = selected_option['give_quest']
+            print(f"Activating quest: {quest_manager.quests[quest_id]['name']}")
+            quest_manager.activate_quest(quest_id)
 
-        while True:
-            if branch == "greeting":
-                print(current_dialogue[branch])
-                print()
-                response = dict(enumerate(current_dialogue['options'], 1))
+        # Handle special cases (farewell, goback)
+        if 'farewell' in selected_option and selected_option['farewell']:
+            return  # End the conversation
+
+        if 'goback' in selected_option and selected_option['goback']:
+            if self.history:
+                previous_options, previous_branches = self.history.pop()
+                return self.display_options(previous_options, previous_branches, player, npc, quest_manager)
             else:
-                response = dict(enumerate(current_dialogue["branches"][branch]["options"], 1))
+                print("No previous options to go back to.")
+                return self.display_options(options, branches, player, npc, quest_manager)
 
-            for index, option in response.items():
-                print(f"\t{index} - {option['text']}")
-
-            print()
-
-            try:
-
-                user_choice = int(input("What would you like to say? "))
-
-                if user_choice in response:
-                    print(response[user_choice]['text'])
-
-                    if 'response' in response[user_choice]:
-                        print(response[user_choice]['response'])
-
-                    if 'next' in response[user_choice]:
-                        previous_dialogue_branch = branch
-                        branch = response[user_choice]['next']
-
-                    elif 'farewell' in response[user_choice]:
-                        return
-
-                    elif 'goback' in response[user_choice]:
-                        if previous_dialogue_branch:
-                            branch = previous_dialogue_branch
-                            previous_dialogue_branch = None
-                        else:
-                            print("You can't go back further")
-                else:
-                    print("Invalid choice, please try again.")
-            except ValueError:
-                print("Please enter a number.")
-
-
-
-if __name__ == '__main__':
-    npc_manager = NPC('assets/npcs.json')
-    dialogue_manager = Dialogue('assets/dialogue.json')
-
-    kirill_dialogue = dialogue_manager.load_dialogue(npc_manager.data, "npc_kirill_001")
-    dialogue_manager.handle_npc_dialogue(kirill_dialogue)
+        # If there's a 'next' branch, go to it
+        if 'next' in selected_option:
+            # Push the current options and branches to the history stack before moving forward
+            self.history.append((options, branches))
+            next_branch = branches[selected_option['next']]
+            self.display_options(next_branch['options'], branches, player, npc, quest_manager)
+        else:
+            # Continue the current branch unless 'farewell' or 'goback' were triggered
+            self.display_options(options, branches, player, npc, quest_manager)
