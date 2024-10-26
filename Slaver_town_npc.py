@@ -15,7 +15,7 @@ slaver_town_npc= [
         "title": "Elven Mage",
         "description": "A young elven mage with a heart of gold. She is a great friend of the towns elven slavers and has been known for her wisdom, she is one of the few elves left in the realm due to the Radovidian genocide launched against elf kind.",
         "dialogue_id": "dialogue_elven_mage",
-        "inventory": [],
+        "inventory": ["healing_potion", "healing_potion"],
         "quest_id": "quest_elven_herbs",
         "location_id": "room_elven_mage_tower"
     },
@@ -25,7 +25,7 @@ slaver_town_npc= [
         "title": "Blacksmith",
         "description": "A nomadic warrior turned blacksmith, Subutai can fill your ears with tales of his exploits in distant lands. This explains why hes one of the best traders in town possessing swords and armor from different parts of the world.",
         "dialogue_id": "dialogue_subutai",
-        "inventory": [],
+        "inventory": ["katana_sword", "iron_altegin_armor", "healing_potion"],
         "quest_id": "quest_father_sword",
         "location_id": "room_blacksmith"
     },
