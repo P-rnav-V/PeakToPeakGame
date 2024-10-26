@@ -1,0 +1,148 @@
+{
+    "lobby": {
+        "id": "lobby",
+        "name": "Lobby",
+        "description": "You are standing in a grand and luxurious lobby. The receptionist is busy at the front desk. There are several paths leading to different areas.",
+        "directions": {
+            "west": "hallway",
+            "north": "bar",
+            "east": "square",
+            "south": "courtyard"
+        },
+        "npcs": ["Receptionist", "lost_trash_can", "trash_can"],
+        "items": []
+    },
+    "hallway": {
+        "id": "hallway",
+        "name": "Hallway",
+        "description": "This is a hallway with several rooms. At the end of the hall, there is a locked chest that requires solving a puzzle to open.",
+        "directions": {
+            "west": "room",
+            "east": "lobby",
+            "north": "warehouse",
+            "south": "exhibition"
+        },
+        "npcs": ["riddle_can"],
+        "items": []
+    },
+    "room": {
+        "id": "room",
+        "name": "Room",
+        "description": "This is a private room, and inside you find an important task item.",
+        "directions": {
+            "east": "hallway",
+            "314159": "hidden_room"
+        },
+        "npcs": [],
+        "items": ["task_item"]
+    },
+    "bar": {
+        "id": "bar",
+        "name": "Bar",
+        "description": "You step into the bar, where the bartender is busy behind the counter.",
+        "directions": {
+            "south": "lobby",
+            "north": "lake"
+        },
+        "npcs": ["Bartender", "self_esteem_can"],
+        "items": []
+    },
+    "lake": {
+        "id": "lake",
+        "name": "Lake",
+        "description": "...",
+        "directions": {
+            "south": "bar"
+        },
+        "npcs": ["Trash_can"],
+        "items": ["Salted_fish_sea_Emperor"]
+    },
+    "square": {
+        "id": "square",
+        "name": "Square",
+        "description": "This is a lively square, and several people are wandering about.",
+        "directions": {
+            "west": "lobby",
+            "north": "theater",
+            "east": "mall"
+        },
+        "npcs": ["anxious_can", "Trash_can"],
+        "items": []
+    },
+    "theater": {
+        "id": "theater",
+        "name": "Theater",
+        "description": "This is a quiet theater. The stage is empty.",
+        "directions": {
+            "south": "square"
+        },
+        "npcs": ["strict_can"],
+        "items": []
+    },
+    "mall": {
+        "id": "mall",
+        "name": "Mall",
+        "description": "You've entered the mall, but its contents have yet to be decided.",
+        "directions": {
+            "west": "square"
+        },
+        "npcs": ["test_npc", "Trash_can", "jack_can", "greedy_can"],
+        "items": []
+    },
+    "warehouse": {
+        "id": "warehouse",
+        "name": "Warehouse",
+        "description": "You've entered the warehouse.",
+        "directions": {
+            "south": "hallway",
+            "north": "dungeon"
+        },
+        "npcs": ["gang_can"],
+        "items": []
+    },
+    "exhibition": {
+        "id": "exhibition",
+        "name": "Exhibition",
+        "description": "You've entered the exhibition.",
+        "directions": {
+            "north": "hallway"
+        },
+        "npcs": ["philosophy_can", "archimecan"],
+        "items": []
+    },
+    "dungeon": {
+        "id": "dungeon",
+        "name": "Dungeon",
+        "description": "You've entered the dungeon.",
+        "directions": {
+            "south": "warehouse"
+        },
+        "npcs": [],
+        "items": ["item1"]
+    },
+    "hidden_room": {
+        "id": "hidden_room",
+        "name": "Hidden Room",
+        "description": "You've entered the hidden room.",
+        "directions": {
+            "east": "room"
+        },
+        "npcs": [],
+        "items": ["golden_garbage", "item2"]
+    },
+    "courtyard": {
+        "id": "courtyard",
+        "name": "Courtyard",
+        "description": "You enter a serene courtyard with stone paths winding through flower beds and shaded trees. A gentle fountain trickles at the center, and benches invite you to rest. The peaceful atmosphere offers a quiet escape from the busy resort.",
+        "directions": {
+            "north": "lobby",
+            "east": {
+                "file": "assets/maps/mistSouth.json",
+                "name": "Resort Town Outskirts",
+                "entry_point": "mist_zone_hidden_alcove"
+            }
+        },
+        "npcs": [],
+        "items": []
+    }
+}
