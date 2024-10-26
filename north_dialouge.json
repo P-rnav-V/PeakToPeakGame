@@ -220,5 +220,15 @@
             }
         ]
 
+    },
+    "dialouge_steve":[
+        {
+        "greetings":"Get you potions for a reasonable price!",
+        "options":[
+            {
+            "text":""
+            }
+        ]
     }
+    ]
 }
