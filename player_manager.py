@@ -80,6 +80,12 @@ class Player:
         except Exception as e:
             print(f"Failed to save player data: {e}")
 
+    def has_items(self, required_items):
+        return all(item in self.inventory for item in required_items)
+
+    def has_condition_to_unhide(self):
+        return 'note' in self.inventory
+
 
 def load_player_data(player_data_path):
     """Load player data from a JSON file and create a Player object."""

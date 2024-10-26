@@ -11,14 +11,15 @@
     },
     "inventory": [
         "test item",
-        "iron_sword"
+        "iron_sword",
+        "note"
     ],
     "equipment": {
         "weapon": "",
         "armour": ""
     },
-    "location_id": "mist_zone_hidden_alcove",
-    "current_map": "assets/maps/mistSouth.json",
+    "location_id": "hidden_room",
+    "current_map": "assets/maps/mapWest.json",
     "quests": {
         "active_quests": [],
         "completed_quests": [

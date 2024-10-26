@@ -21,9 +21,10 @@ with open('assets/npcs.json', 'r') as npc_file:
 if player:
     game_manager = GameManager(npc_list, dialogue_manager, quest_manager, map_manager)
 
+    map_manager.describe_location(player, npc_list)
+
     # Main game loop
     while True:
-        map_manager.describe_location(player, npc_list)
         command = input("Enter command (e.g., 'go north', 'talk to NPC'): ")
         game_manager.process_command(player, command)
 else:

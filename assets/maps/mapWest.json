@@ -50,7 +50,7 @@
     "lake": {
         "id": "lake",
         "name": "Lake",
-        "description": "...",
+        "description": "This is a lake found upon  the mountain, offers stunning views of the mountain reflected on its calm waters\n",
         "directions": {
             "south": "bar"
         },
@@ -72,7 +72,7 @@
     "theater": {
         "id": "theater",
         "name": "Theater",
-        "description": "This is a quiet theater. The stage is empty.",
+        "description": "Reality and illusion, farce and tragedy play out equally here, perhaps just as the ancients said: 'The world is but a performance, and all beings are merely actors on the stage'",
         "directions": {
             "south": "square"
         },
@@ -82,7 +82,7 @@
     "mall": {
         "id": "mall",
         "name": "Mall",
-        "description": "You've entered the mall, but its contents have yet to be decided.",
+        "description": "A city of indulgence and excess, where songs of joy never cease, and the feasts never end.",
         "directions": {
             "west": "square"
         },
@@ -92,7 +92,7 @@
     "warehouse": {
         "id": "warehouse",
         "name": "Warehouse",
-        "description": "You've entered the warehouse.",
+        "description": "The warehouse if filled with piles of garbage, stacked high and spilling over.",
         "directions": {
             "south": "hallway",
             "north": "dungeon"
@@ -103,7 +103,7 @@
     "exhibition": {
         "id": "exhibition",
         "name": "Exhibition",
-        "description": "You've entered the exhibition.",
+        "description": "Walls covered with pictures, in the middle of the room, a statue of a golden trash can stands.",
         "directions": {
             "north": "hallway"
         },
@@ -113,20 +113,22 @@
     "dungeon": {
         "id": "dungeon",
         "name": "Dungeon",
-        "description": "You've entered the dungeon.",
+        "description": "A dungeon, cloaked in shadows and silence.",
         "directions": {
             "south": "warehouse"
         },
+        "required_items": ["key"],
         "npcs": [],
         "items": ["item1"]
     },
     "hidden_room": {
         "id": "hidden_room",
         "name": "Hidden Room",
-        "description": "You've entered the hidden room.",
+        "description": "A hidden room, perhaps a great place for a secret base",
         "directions": {
             "east": "room"
         },
+        "hidden": true,
         "npcs": [],
         "items": ["golden_garbage", "item2"]
     },
