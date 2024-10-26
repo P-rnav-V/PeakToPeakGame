@@ -744,6 +744,18 @@ def choose_sword_to_equip(player):
         print("No sword was equipped.")
     else:
         print("Invalid choice.")
+def use_healing_potion(player):
+    if "healing_potion" in player['inventory'] and player['inventory']['healing_potion'] > 0:
+        player['health'] += healing_potion["healing"]
+        player['inventory']['healing_potion'] -= 1
+
+        # Remove potion from inventory if the quantity is zero
+        if player['inventory']['healing_potion'] == 0:
+            del player['inventory']['healing_potion']
+
+        print(f"Health after using healing potion: {player['health']}")
+    else:
+        print("No healing potion left in inventory!")
 
 
 # Functions to handle room logic
@@ -799,8 +811,10 @@ def manage_inventory(player):
     while True:
         print_inventory_items(player["inventory"])
         equip_choice = input(
-            "Do you want to equip armor ('a') or sword ('s'), or press any other key to exit inventory: ").lower()
-        if equip_choice == 'a':
+            "Do you want to use a healing potion ('h'), equip armor ('a') or sword ('s'), or press any other key to exit inventory: ").lower()
+        if equip_choice == 'h':
+            use_healing_potion(player)
+        elif equip_choice == 'a':
             choose_armor_to_equip(player)
         elif equip_choice == 's':
             choose_sword_to_equip(player)

@@ -55,15 +55,17 @@ healing_potion= {
 
 
 
-bone_mingan_armor = {
-        "id": "bone_mingam_armor",
+armors =[
+    {"bone_mingan_armor":
+        {
+        "id": "bone_mingan_armor",
         "name": "Bone Mingan Armour",
         "type": "armor",
         "description": "A strong armor made from the bones of mythical creatures. Increases health by 2x.",
         "multiplier": 2,
         "value": 50
-    },
-iron_altegin_armor = {
+    }},
+    iron_altegin_armor = {
         "id": "iron_altegin_armor",
         "name": "Iron Altegin Armour",
         "type": "armor",
@@ -71,24 +73,25 @@ iron_altegin_armor = {
         "multiplier": 4,
         "value": 100
     },
-tengris_spirit = {
+    tengris_spirit = {
         "id": "tengris_spirit",
         "name": "Tengris Spirit",
         "type": "armor",
         "description": "A mystical armor imbued with the spirit of Tengris. Increases health by 6x.",
         "multiplier": 6,
         "value": 200
-    },
-
-knights_sword =  {
+    }
+]
+swords = [
+    {
         "id": "knights_sword",
         "name": "Knight's Sword",
         "type": "weapon",
         "description": "A sturdy sword used by knights. Increases base damage by 2x.",
         "multiplier": 2,
-        "value": 100  # Example value for trading
+        "value": 100  
     },
-katana_sword = {
+    "katana_sword" = {
         "id": "katana_sword",
         "name": "Katana",
         "type": "weapon",
@@ -96,7 +99,7 @@ katana_sword = {
         "multiplier": 3,
         "value": 150  # Example value for trading
     },
-chinese_hook_sword = {
+    "chinese_hook_sword" = {
         "id": "chinese_hook_sword",
         "name": "Chinese Hook Sword",
         "type": "weapon",
@@ -104,7 +107,7 @@ chinese_hook_sword = {
         "multiplier": 3.4,
         "value": 200  # Example value for trading
     },
-afghan_charay_sword = {
+    "afghan_charay_sword" = {
         "id": "afghan_charay_sword",
         "name": "Afghan Charay Sword",
         "type": "weapon",
@@ -113,6 +116,12 @@ afghan_charay_sword = {
         "value": 250  # Example value for trading
     }
 }
+
+
+armor=[
+    bone
+]
+
 #=======
 #item_004 = {
     #"id" : "item_004"
