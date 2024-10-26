@@ -1,56 +1,47 @@
-<<<<<<< HEAD
-#item_001 = {
-    #"id": "item_001",
-    #"name": "Iron Sword",
-    #"type": "weaponH",
-    #"description": "A sturdy iron sword.",
-    #"damage": 10,
-    #"value": 50
-#}
-
-#item_002 = {
-    #"id": "item_002",
-    #"name": "Steel Armor",
-    #"type": "armor",
-    #"description": "Strong steel armor.",
-    #"defense": 15,
-    #"value": 100
-#}
-=======
-north_village_items = {}
-east_village_items = {}
-west_village_items = {}
-south_village_items = {}
-
-item_001 = {
-    "id": "item_001",
-    "name": "Iron Sword",
-    "type": "weaponH",        
-    "description": "A sturdy iron sword.",
-    "damage": 10,            
-    "value": 50              
+#<<<<<<< HEAD
+heirloom_sword = {
+    "id": "heirloom_sword",
+    "name": "heirloom sword",
+    "type": "weapon",
+    "description": "A sturdy iron sword gifted to Subutai by his father.",
+    "damage": 10,
+    "value": 50
 }
 
-item_002 = {
-    "id": "item_002",
-    "name": "Steel Armour",
-    "type": "armor",         
-    "description": "Strong steel armor.",
-    "defense": 15,           
+elven_herbs = {
+    "id": "elven_herbs",
+    "name": "Batch of Elven Herbs",
+    "type": "herbs",
+    "description": "A batch of Elven herbs, probably stolen from an elven caravan coming south from the Northern Boreal forests.",
     "value": 100
-}
-#>>>>>>> 422ecab1d3c82018dcfea607fa5db729868ecd83
+},
+#=======
+#north_village_items = {}
+#east_village_items = {}
+#west_village_items = {}
+#south_village_items = {}
 
-item_003 = {
-    "id": "item_003",
+#cell_key = {
+    #"id": "cell_key",
+    #"name": "Cell key",
+    #"type": "tool",
+    #"description": "An old rusty key that can open Borte's cell.",
+    #"damage": 0,
+    #"value": 30
+#}
+
+
+#>>>>>>> 422ecab1d3c82018dcfea607fa5db729868ecd83
+healing_potion= {
+    "id": "healing_potion",
     "name": "Healing Potion",
     "type": "consumable",     
-    "description": "Restores 20 health when consumed.",
+    "description": "An elven healing potion with remarkable regeneration properties.",
     "healing": 20,
     "value": 10
-}
+},
 
-<<<<<<< HEAD
+#<<<<<<< HEAD
 #item_004 = {
     #"id" : "item_004"
     #"name": "Silver Sword"
@@ -63,61 +54,58 @@ item_003 = {
 
 
 
-    
-item_004 = {
-    "armor_001": {
-        "id": "armor_001",
+
+bone_mingan_armor = {
+        "id": "bone_mingam_armor",
         "name": "Bone Mingan Armour",
         "type": "armor",
         "description": "A strong armor made from the bones of mythical creatures. Increases health by 2x.",
         "multiplier": 2,
         "value": 50
     },
-    "armor_002": {
-        "id": "armor_002",
+iron_altegin_armor = {
+        "id": "iron_altegin_armor",
         "name": "Iron Altegin Armour",
         "type": "armor",
         "description": "A heavy iron armor forged by the Altegin blacksmiths. Increases health by 4x.",
         "multiplier": 4,
         "value": 100
     },
-    "armor_003": {
-        "id": "armor_003",
+tengris_spirit = {
+        "id": "tengris_spirit",
         "name": "Tengris Spirit",
         "type": "armor",
         "description": "A mystical armor imbued with the spirit of Tengris. Increases health by 6x.",
         "multiplier": 6,
         "value": 200
-    }
-}
+    },
 
-item_005 = {
-    "sword_001": {
-        "id": "sword_001",
+knights_sword =  {
+        "id": "knights_sword",
         "name": "Knight's Sword",
         "type": "weapon",
         "description": "A sturdy sword used by knights. Increases base damage by 2x.",
         "multiplier": 2,
         "value": 100  # Example value for trading
     },
-    "sword_002": {
-        "id": "sword_002",
+katana_sword = {
+        "id": "katana_sword",
         "name": "Katana",
         "type": "weapon",
         "description": "A sharp and agile sword. Increases base damage by 3x.",
         "multiplier": 3,
         "value": 150  # Example value for trading
     },
-    "sword_003": {
-        "id": "sword_003",
+chinese_hook_sword = {
+        "id": "chinese_hook_sword",
         "name": "Chinese Hook Sword",
         "type": "weapon",
         "description": "An exotic sword with a unique design. Increases base damage by 3.4x.",
         "multiplier": 3.4,
         "value": 200  # Example value for trading
     },
-    "sword_004": {
-        "id": "sword_004",
+afghan_charay_sword = {
+        "id": "afghan_charay_sword",
         "name": "Afghan Charay Sword",
         "type": "weapon",
         "description": "A renowned sword famous for its craftsmanship. Increases base damage by 4x.",

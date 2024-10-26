@@ -1,4 +1,4 @@
-locations = [
+location_id = [
     {
         "id": "room_slaver_market",
         "name": "Karakorum Central Slaver Market",
@@ -19,7 +19,8 @@ locations = [
             "south": "Karakorum Central Slaver Market",
             "east": "Blacksmith",
             "west": "Haunted Mansion"
-        }
+        },
+        items : {"healing_potion"}
     },
     {
         "id": "room_haunted_mansion",
@@ -49,7 +50,7 @@ locations = [
     {
         "id": "room_outer_courtyard",
         "name": "Town Outer Courtyard",
-        "description": "You enter the outer courtyard and witness the mighty walls, barracks, and see the soldiers train martial arts and classic sword fighting. In front of you, you see the large Northern gate fiercely guarded by two giants.",
+        "description": "You enter the outer courtyard and witness the mighty walls, and see the soldiers train martial arts and classic sword fighting. In front of you, you see the large Northern gate fiercely guarded by two giants.",
         "directions": {
             "north": "Mist zone 3",
             "south": "Nobles House",
@@ -63,7 +64,8 @@ locations = [
         "description": "You enter the thief's layer, you see a large group of thieves, they are surrounded by a fierce wall of guards.",
         "directions": {
             "west": "Town Outer Courtyard"
-        }
+        },
+        "items": {"elven_herbs"}
     },
     {
         "id": "room_elven_mage_tower",
@@ -71,7 +73,8 @@ locations = [
         "description": "You enter the large tower and after climbing the long spiral staircase, you enter the mysterious alchemist's room. The strange smells of mage magic and potions give you a headache, in front of you appears an elven mage, one of the last of her kind.",
         "directions": {
             "east": "Town Outer Courtyard"
-        }
+        },
+        "items": {"healing_potion"}
     },
     {
         "id": "room_dungeon",
@@ -79,19 +82,21 @@ locations = [
         "description": "You enter the Dungeon, a weird guard with a large mole on his nose approaches you. As you observe the surroundings you witness the horrifying torture of escaped slaves and prisoners at the hands of the guards.",
         "directions": {
             "east": "Karakorum Central Slaver Market"
-        }
+        },
+        "items": {armor_types["armor_bone_mingan"]}
     },
     {
         "id": "room_military_barracks",
         "name": "Town Military Barracks",
-        "description": "You enter the military barracks, you see a large group of soldiers gathering in the center for their daily exercise, you see their barracks and are amazed by the bad condition of the buildings especially since the soldiers of this settlement are known to be the best across these lands.",
+        "description": "You enter the military barracks, you see a large group of soldiers gathering in the center for their daily exercise, you see their barracks and are amazed by the bad condition of the buildings especially since the soldiers of this settlement are known to be the best across these lands. Infront you the head officer's quarters guarded by a ferocious beast.",
         "directions": {
             "west": "Karakorum Central Slaver Market"
-        }
+        },
+        "items": {"heirloom_sword"}
     }
 ]
 
-location_list = {
+location_id = {
     "Karakorum Central Slaver Market": "room_slaver_market",
     "Nobles House": "room_nobles_house",
     "Haunted Mansion": "room_haunted_mansion",

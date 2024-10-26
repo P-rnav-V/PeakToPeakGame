@@ -21,7 +21,7 @@ slaver_town_quests = {
         "objectives": [
             {
                 "type": "item",
-                "target_id": "Elven_Herbs",
+                "target_id": "elven_herbs",
                 "description": "Find and retrieve the stolen elven herbs.",
                 "completed": false
             }
@@ -37,14 +37,14 @@ slaver_town_quests = {
         "objectives": [
             {
                 "type": "weapon",
-                "target_id": "item_005[sword_001]",
+                "target_id": "heirloom_sword",
                 "description": "Bring back the stolen sword from the officer quarters.",
                 "completed": false
             }
         ],
         "rewards": {
             "gold": 50,
-            "items": ["Chinese Hook Sword"]
+            "items": {"chinese_hook_sword"}
         },
 "quest_elven_herbs": {
         "name": "Robbing the Robbers",
@@ -75,7 +75,7 @@ slaver_town_quests = {
         ],
         "rewards": {
             "gold": 100,
-            "items": ["item_004[armor_003]"]
+            "items": {"tengris_spirit"}
         }
     }
-    }
+}

@@ -349,17 +349,17 @@ def print_menu(exits, room_items, inv_items):
     What do you want to do?
 
     """
-    #print("You can:")
+    print("You can:")
     # Iterate over available exits
-    #for direction in exits:
-        #leads_to = exit_leads_to(exits, direction)
-        # Print the exit name and where it leads to
-        #print_exit(direction, leads_to)
-        #for item in room_items:
-            #print(f"TAKE {item['id'].upper()} to take {item['name'].lower()}.")
-        #for item in inv_items:
-           # print(f"DROP {item['id'].upper()} to drop {item['name']}.")
-    #print("What do you want to do?")
+    for direction in exits:
+        leads_to = exit_leads_to(exits, direction)
+         #Print the exit name and where it leads to
+         print_exit(direction, leads_to)
+        for item in room_items:
+            print(f"TAKE {item['id'].upper()} to take {item['name'].lower()}.")
+        for item in inv_items:
+            print(f"DROP {item['id'].upper()} to drop {item['name']}.")
+    print("What do you want to do?")
     #
     # COMPLETE ME!
     #
@@ -580,6 +580,325 @@ def move(exits, direction):
 
     # Next room to go to
     return rooms[exits[direction]]
+# Utility functions for managing items
+
+def list_of_items(items):
+    """
+    This function takes a list of items and returns a comma-separated list of item names (as a string).
+    """
+    return ', '.join(item['name'] for item in items)
+
+
+def print_room_items(room):
+    """
+    This function takes a room as input and displays a list of items found in this room.
+    """
+    if room.get("items"):
+        print(f"There is {list_of_items(room['items'])} here.")
+        print()
+    else:
+        return
+
+
+def print_inventory_items(items):
+    """
+    This function takes a list of inventory items and displays it nicely.
+    """
+    if len(items) == 0:
+        return
+    print(f"You have {list_of_items(items)}.")
+    print()
+
+
+# Functions to manage armor and swords
+
+def equip_armor(player, armor_name):
+    """
+    This function equips an armor to the player.
+    """
+    if armor_name in armors and armor_name in player["inventory"]:
+        player["equipped_armors"].append(armor_name)
+        player["inventory"].remove(armor_name)
+        print(f"{armors[armor_name]['name']} has been equipped.")
+    else:
+        print("Armor is not in inventory.")
+
+
+def remove_armor(player, armor_name):
+    """
+    This function removes an equipped armor from the player.
+    """
+    if armor_name in player["equipped_armors"]:
+        player["equipped_armors"].remove(armor_name)
+        player["inventory"].append(armor_name)
+        print(f"{armors[armor_name]['name']} has been removed and added to inventory.")
+    else:
+        print("Armor is not equipped.")
+
+
+def calculate_total_health(player):
+    """
+    This function calculates the total health of the player,
+    considering all equipped armors and their multipliers.
+    """
+    base_health = player["health"]
+    total_health = base_health
+    for armor_name in player["equipped_armors"]:
+        total_health *= armors[armor_name]["multiplier"]
+    return total_health
+
+
+def choose_armor_to_equip(player):
+    """
+    This function allows the player to choose whether to equip an armor from their inventory or not.
+    """
+    print("Available armors in inventory:")
+    available_armor_names = [armors[item]["name"] for item in player["inventory"] if item in armors]
+
+    if not available_armor_names:
+        print("No armor available in inventory.")
+        return
+
+    for idx, armor_name in enumerate(available_armor_names):
+        print(f"{idx + 1}. {armor_name} ({player['inventory'][player['inventory'].index(list(armors.keys())[idx])]})")
+
+    choice = int(input("Enter the number of the armor you want to interact with, or 0 to cancel: "))
+
+    if 0 < choice <= len(available_armor_names):
+        armor_key = list(armors.keys())[choice - 1]
+        action_choice = input(f"Do you want to equip '{armors[armor_key]['name']}'? (yes/no): ").strip().lower()
+
+        if action_choice == 'yes':
+            equip_armor(player, armor_key)
+        else:
+            print(f"'{armors[armor_key]['name']}' remains in the inventory.")
+    elif choice == 0:
+        print("No armor was equipped.")
+    else:
+        print("Invalid choice.")
+
+
+def equip_sword(player, sword_name):
+    """
+    This function equips a sword to the player.
+    """
+    if sword_name in swords and sword_name in player["inventory"]:
+        player["equipped_sword"] = sword_name
+        player["inventory"].remove(sword_name)
+        print(f"{swords[sword_name]['name']} has been equipped.")
+    else:
+        print("Sword is not in inventory.")
+
+
+def remove_sword(player):
+    """
+    This function removes the currently equipped sword from the player.
+    """
+    if player["equipped_sword"]:
+        player["inventory"].append(player["equipped_sword"])
+        print(f"{swords[player['equipped_sword']]['name']} has been removed and added to inventory.")
+        player["equipped_sword"] = None
+    else:
+        print("No sword is currently equipped.")
+
+
+def calculate_total_damage(player):
+    """
+    This function calculates the total damage of the player,
+    considering the equipped sword's multiplier.
+    """
+    base_damage = player["base_damage"]
+    if player["equipped_sword"]:
+        multiplier = swords[player["equipped_sword"]]["multiplier"]
+    else:
+        multiplier = 1
+    total_damage = base_damage * multiplier
+    return total_damage
+
+
+def choose_sword_to_equip(player):
+    """
+    This function allows the player to choose whether to equip a sword from their inventory or not.
+    """
+    print("Available swords in inventory:")
+    available_sword_names = [swords[item]["name"] for item in player["inventory"] if item in swords]
+
+    if not available_sword_names:
+        print("No sword available in inventory.")
+        return
+
+    for idx, sword_name in enumerate(available_sword_names):
+        print(f"{idx + 1}. {sword_name} ({player['inventory'][idx]})")
+
+    choice = int(input("Enter the number of the sword you want to interact with, or 0 to cancel: "))
+
+    if 0 < choice <= len(available_sword_names):
+        sword_key = player["inventory"][choice - 1]
+        action_choice = input(f"Do you want to equip '{swords[sword_key]['name']}'? (yes/no): ").strip().lower()
+
+        if action_choice == 'yes':
+            equip_sword(player, sword_key)
+        else:
+            print(f"'{swords[sword_key]['name']}' remains in the inventory.")
+    elif choice == 0:
+        print("No sword was equipped.")
+    else:
+        print("Invalid choice.")
+
+
+# Functions to handle room logic
+
+def create_room(room_name, enemy=None):
+    """
+    Create a room instance.
+    """
+    return {"room_name": room_name, "enemy": enemy, "entered": False, "items": []}
+
+
+def enter_room(player, room, previous_room=None):
+    """
+    Function to enter a room and handle the encounter.
+    """
+    print(f"To open your inventory, type 'i'.")
+    print(f"Entering '{room['room_name']}'...\n")
+
+    while True:
+        if not room["enemy"]:
+            room["entered"] = True
+            print(f"Room '{room['room_name']}' is safe. You have entered successfully.")
+            print_room_items(room)
+            prompt_for_inventory(player)
+            return True
+        else:
+            print(f"Room '{room['room_name']}' is guarded by {room['enemy']['name']}.")
+            combat_result = start_combat(player, room["enemy"])
+            if combat_result:
+                room["entered"] = True
+                print(f"You have successfully entered '{room['room_name']}' after defeating {room['enemy']['name']}.")
+                print_room_items(room)
+                prompt_for_inventory(player)
+                return True
+            else:
+                move_to_previous_room(player, previous_room)
+                return False
+
+
+def prompt_for_inventory(player):
+    """
+    Function to prompt the player for inventory interaction.
+    """
+    action = input("Do you want to open your inventory? (type 'i' to open, press any other key to continue): ").lower()
+    if action == 'i':
+        manage_inventory(player)
+
+
+def manage_inventory(player):
+    """
+    Function to manage the player's inventory.
+    """
+    while True:
+        print_inventory_items(player["inventory"])
+        equip_choice = input(
+            "Do you want to equip armor ('a') or sword ('s'), or press any other key to exit inventory: ").lower()
+        if equip_choice == 'a':
+            choose_armor_to_equip(player)
+        elif equip_choice == 's':
+            choose_sword_to_equip(player)
+        else:
+            break
+
+
+def start_combat(player, enemy):
+    """
+    Function to handle the combat between the player and the enemy.
+    """
+    print(f"You have encountered a {enemy['name']}.")
+    initial_choice = input("Do you want to engage the enemy? (yes/no): ").lower()
+
+    if initial_choice == 'no':
+        print("You chose to retreat to the previous room.")
+        return False
+
+    while True:
+        print("\n--- Combat Status ---")
+        print(f"{player['name']}'s Health: {calculate_total_health(player)}")
+        print(f"{enemy['name']}'s Health: {enemy['health']}\n")
+
+        action = input("Do you want to 'attack', 'retreat' or type 'i' to open inventory?: ").lower()
+
+        if action == 'retreat':
+            print("You chose to retreat to the previous room.")
+            return False
+
+        if action == 'i':
+            manage_inventory(player)
+            continue
+
+        if action == 'attack':
+            enemy["health"] -= calculate_total_damage(player)
+            print(f"You dealt {calculate_total_damage(player)} damage to {enemy['name']}!")
+
+            if enemy["health"] <= 0:
+                print("You have won against this foe.")
+                return True
+
+            player["health"] -= enemy["damage"]
+            print(f"The {enemy['name']} dealt {enemy['damage']} damage to you!")
+
+            if calculate_total_health(player) <= 0:
+                print("You have lost the battle but not the war.")
+                print("You have lost, you can retry now or return to fight later with a better sword and armor.")
+                return False
+
+def move_to_previous_room(player, rooms, previous_room_name):
+    """
+    Function to move the player to the previous room.
+    """
+    if previous_room_name:
+        previous_room = rooms[previous_room_name]
+        print(f"You retreated from the current room and returned to '{previous_room['room_name']}'.")
+        return previous_room_name
+    else:
+        print("There is no previous room to retreat to.")
+        return None
+
+
+# Example usage:
+
+# Helper dictionaries for items, armors, and swords
+#armors = {
+    #"armor1": {"name": "Leather Armor", "multiplier": 1.2},
+    #"armor2": {"name": "Iron Armor", "multiplier": 1.5}
+#}
+
+#swords = {
+    #"sword1": {"name": "Short Sword", "multiplier": 1.1},
+    #"sword2": {"name": "Long Sword", "multiplier": 1.3}
+#}
+
+# Sample player, inventory management functions
+#player = {
+    #"name": "Hero",
+    #"health": 100,
+    #"base_damage": 15,
+    #"inventory": ["armor1", "sword1"],
+    #"equipped_armors": [],
+    #"equipped_sword": None
+#}
+
+#enemy = {
+    #"name": "Goblin",
+    #"health": 50,
+    #"damage": 10
+#}
+
+# Sample room creation and combat simulation
+#initial_room = create_room("Initial Chamber", enemy)
+#previous_room = None  # No previous room initially
+
+# Entering the initial room
+#enter_room(player, initial_room, previous_room)
+
 
 
 def interact_with_npc(player, npc):

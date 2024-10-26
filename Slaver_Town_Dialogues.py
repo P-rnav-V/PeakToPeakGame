@@ -125,7 +125,7 @@ Slaver_Town_Dialogues ={
                 "options": [
                     {
                         "text": "I’ll do it.",
-                        "response": "Good. But be careful, they might have some guaards on active duty, even at night.",
+                        "response": "Good. But be careful, they might have some guards on active duty, even at night.",
                         "give_quest": "quest_elven_herbs"
                     },
                     {
