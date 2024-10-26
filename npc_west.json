@@ -1,0 +1,137 @@
+{
+  "npc_receptionist": {
+    "name": "Receptionist",
+    "title": "Receptionoist",
+    "description": "The busy receptionist at the Summer Hotel's front desk, always ready to help travelers find their way.",
+    "dialogue_id": "dialogue_receptionist",
+    "inventory": [],
+    "quest_id": null,
+    "location_id": "lobby"
+  },
+  "npc_lost_trash_can": {
+    "name": "Lost Trash Can",
+    "title": "Lost Trash Can",
+    "description": "This trash can seems unsure of its purpose, often pondering existential questions.",
+    "dialogue_id": "dialogue_lost_trash_can",
+    "inventory": [],
+    "quest_id": null,
+    "location_id": "lobby"
+  },
+  "npc_trash_can": {
+    "name": "Trash Can",
+    "title": "Trash can",
+    "description": "A simple trash can. Nothing special, yet it’s there, performing its duty silently.",
+    "dialogue_id": "dialogue_trash_can",
+    "inventory": [],
+    "quest_id": null,
+    "location_id": "lobby"
+  },
+  "npc_riddle_can": {
+    "name": "Riddle Can",
+    "title": "Riddle Can",
+    "description": "A trash can that loves riddles and offers small prizes for correct answers.",
+    "dialogue_id": "dialogue_riddle_can",
+    "inventory": [],
+    "quest_id": "quest_riddle",
+    "location_id": "hallway"
+  },
+  "npc_bartender": {
+    "name": "Bartender",
+    "title": "Bartender",
+    "description": "A charismatic bartender serving up drinks and local lore to those who stop by the bar.",
+    "dialogue_id": "dialogue_bartender",
+    "inventory": [],
+    "quest_id": null,
+    "location_id": "bar"
+  },
+  "npc_self_esteem_can": {
+    "name": "Self-Esteem Can",
+    "title": "Self-Esteem Can",
+    "description": "A trash can struggling with self-esteem, often needing reassurance.",
+    "dialogue_id": "dialogue_self_esteem_can",
+    "inventory": [],
+    "quest_id": null,
+    "location_id": "bar"
+  },
+  "npc_anxious_can": {
+    "name": "Anxious Can",
+    "title": "Anxious Can",
+    "description": "A trash can waiting for the prophecy to be fulfilled, constantly anxious.",
+    "dialogue_id": "dialogue_anxious_can",
+    "inventory": [],
+    "quest_id": "quest_prophecy",
+    "location_id": "square"
+  },
+  "npc_strict_can": {
+    "name": "Strict Can",
+    "title": "Strict Can",
+    "description": "A trash can with an impeccable sense of decorum, always enforcing manners.",
+    "dialogue_id": "dialogue_strict_can",
+    "inventory": [],
+    "quest_id": null,
+    "location_id": "theater"
+  },
+  "npc_test_npc": {
+    "name": "Test NPC",
+    "title": "Test NPC",
+    "description": "A test character that somehow made its way into the real game.",
+    "dialogue_id": "dialogue_test_npc",
+    "inventory": [],
+    "quest_id": null,
+    "location_id": "mall"
+  },
+  "npc_jack_can": {
+    "name": "Jack Can",
+    "title": "Jack Can",
+    "description": "Self-proclaimed Emperor of all trash cans, often requesting shiny items.",
+    "dialogue_id": "dialogue_jack_can",
+    "inventory": [],
+    "quest_id": null,
+    "location_id": "mall"
+  },
+  "npc_greedy_can": {
+    "name": "Greedy Can",
+    "title": "Greedy Can",
+    "description": "A trash can always asking for more credits but too lazy to earn them.",
+    "dialogue_id": "dialogue_greedy_can",
+    "inventory": [],
+    "quest_id": "quest_greedy_can",
+    "location_id": "mall"
+  },
+  "npc_gang_can": {
+    "name": "Gang Can",
+    "title": "Gang Can",
+    "description": "A fallen leader reminiscing about his glory days.",
+    "dialogue_id": "dialogue_gang_can",
+    "inventory": [],
+    "quest_id": "quest_rebuild_gang",
+    "location_id": "warehouse"
+  },
+  "npc_philosophy_can": {
+    "name": "Philosophy Can",
+    "title": "Philosophy Can",
+    "description": "A trash can with an interest in deep, philosophical questions.",
+    "dialogue_id": "dialogue_philosophy_can",
+    "inventory": [],
+    "quest_id": null,
+    "location_id": "exhibition"
+  },
+  "npc_archimecan": {
+    "name": "Archimecan",
+    "title": "Archimecan",
+    "description": "Once an ally of the Trash Can King, now banished to guide you on your quest.",
+    "dialogue_id": "dialogue_archimecan",
+    "inventory": [],
+    "quest_id": "quest_save_summer",
+    "location_id": "exhibition"
+  },
+  "npc_math_trash_can": {
+    "name": "math_trash_can",
+    "title": "math_trash_can",
+    "description": "hate math",
+    "dialogue_id": "dialogue_math_trash_can",
+    "inventory": [],
+    "quest_id": null,
+    "location_id": "lake"
+  }
+}
