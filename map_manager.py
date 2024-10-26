@@ -4,10 +4,18 @@ import json
 class MapManager:
     def __init__(self, map_file):
         self.map_data = self.load_map(map_file)
+        self.current_map_file = map_file
 
     def load_map(self, map_file):
-        with open(map_file, 'r') as file:
-            return json.load(file)
+        try:
+            with open(map_file, 'r') as file:
+                return json.load(file)
+        except FileNotFoundError:
+            print(f"Error: The map file '{map_file}' could not be found.")
+            return None  # Return None or handle this gracefully to prevent crashes
+        except Exception as e:
+            print(f"Error: Failed to load the map file '{map_file}': {e}")
+            return None
 
     def describe_location(self, player, npc_list):
         location = self.map_data[player.location_id]
@@ -39,8 +47,25 @@ class MapManager:
         """Move the player in a specified direction."""
         current_location = self.map_data[player.location_id]
         if direction in current_location['directions']:
-            new_location_id = current_location['directions'][direction]
-            player.move_to(new_location_id)
-            self.describe_location(player, npc_list)
+            next_location = current_location['directions'][direction]
+
+            if isinstance(next_location, str):
+                player.move_to(next_location)
+                self.describe_location(player, npc_list)
+            elif isinstance(next_location, dict):
+                new_map_file = next_location['file']
+                entry_point = next_location['entry_point']
+
+                new_map_data = self.load_map(new_map_file)
+                if new_map_data:
+                    self.map_data = new_map_data
+                    player.move_to(entry_point, new_map_file)
+                    self.current_map_file = new_map_file
+                    print(f"\nYou have entered {next_location['name']}.")
+                    self.describe_location(player, npc_list)
+                else:
+                    print("The map transition failed due to a missing map file.")
+            else:
+                print(f"Cannot go {direction} from here.")
         else:
             print(f"Cannot go {direction} from here.")

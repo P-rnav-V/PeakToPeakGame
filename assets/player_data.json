@@ -9,13 +9,15 @@
         "mana": 50,
         "strength": 10
     },
-    "inventory": [],
+    "inventory": [
+        "test item"
+    ],
     "equipment": {
         "weapon": "",
         "armour": ""
     },
-    "location_id": "village_entrance",
-    "current_map": "mapSouth.json",
+    "location_id": "village_exit_north",
+    "current_map": "assets/maps/mapSouth.json",
     "quests": {
         "active_quests": [
             "quest_bounty_001"

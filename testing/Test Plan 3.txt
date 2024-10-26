@@ -1,0 +1,49 @@
+Test Case 1: Moving Within a Single Map
+
+Steps: Start the game in a location on mapSouth.json (e.g., village_entrance), move within the map (e.g., go north).
+Expected Outcome: The player should move within mapSouth.json, and the new location should be displayed.
+Outcome: As expected
+
+Test Case 2: Moving from mapSouth.json to mistSouth.json
+
+Steps: Start the game at the southern exit of mapSouth.json, enter the command go south to move to mistSouth.json.
+Expected Outcome: The game should transition to mistSouth.json, and the player should appear at the correct entry point (e.g., mist_zone_entrance).
+Outcome: As expected
+
+Test Case 3: Moving from mistSouth.json to mapEast.json
+
+Steps: Start the game in mistSouth.json, enter the command go east to move to mapEast.json.
+Expected Outcome: The game should transition to mapEast.json, and the player should appear at the correct entry point.
+Outcome: As expected
+
+Test Case 4: Invalid Direction Within a Map
+
+Steps: Start the game in a specific location (e.g., mapSouth.json), enter an invalid direction (e.g., go west when there is no west exit).
+Expected Outcome: The game should show an error message, and the player should remain in the same location.
+Outcome: As expected
+
+Test Case 5: Moving Back to the Original Map
+
+Steps: Move from mapSouth.json to mistSouth.json, then go south to return to mapSouth.json.
+Expected Outcome: The game should transition back to mapSouth.json, and the player should appear at the correct entry point.
+Outcome: As expected
+
+Test Case 6: Player’s Data Persistence After Map Transitions
+
+Steps: Transition from mapSouth.json to mistSouth.json, then check the player's inventory, quests, and stats.
+Expected Outcome: The player's data should persist between map transitions.
+Outcome: As expected
+
+Test Case 7: Saving and Loading After Map Transitions
+
+Steps: Transition from mapSouth.json to mistSouth.json, save the game, restart the game, and load the saved data.
+Expected Outcome: The player should load into mistSouth.json at the correct location, and the player’s data should persist.
+Outcome: As expected
+
+Test Case 8: Map File Not Found (Edge Case)
+
+Steps: Simulate a missing map file (e.g., mistSouth.json), attempt to transition to that map.
+Expected Outcome: The game should display an error message, and the player should not transition.
+Outcome: The game crashes, no such file directory
+Solution Plan: Check if a matching map is found, if not, throw an error message and bring the player back to previous state.
+New Outcome: Works as planned

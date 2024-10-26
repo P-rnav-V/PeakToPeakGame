@@ -11,8 +11,8 @@ class Player:
         self.stats = player_data.get('stats', {})
         self.inventory = player_data.get('inventory', [])
         self.equipment = player_data.get('equipment', {})
-        self.location_id = player_data.get('location_id', '')
-        self.current_map = player_data.get('current_map', '')
+        self.location_id = player_data.get('location_id', 'village_entrance')
+        self.current_map = player_data.get('current_map', 'assets/maps/mapSouth.json')
         self.quests = player_data.get('quests', {
             'active_quests': [],
             'completed_quests': []
@@ -49,8 +49,10 @@ class Player:
         else:
             print("Your inventory is empty.")
 
-    def move_to(self, new_location_id):
+    def move_to(self, new_location_id, new_map_file=None):
         self.location_id = new_location_id
+        if new_map_file:
+            self.current_map = new_map_file  # Update current map if provided
         self.save()
 
     # Method to export player data for saving
