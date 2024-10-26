@@ -154,8 +154,12 @@ class Player:
     def has_items(self, required_items):
         return all(item in self.inventory for item in required_items)
 
-    def has_condition_to_unhide(self):
-        return 'note' in self.inventory
+    def has_condition_to_unhide(self, items):
+        if isinstance(items, str):
+            return items in self.inventory
+        elif isinstance(items, list):
+            return all(item in self.inventory for item in items)
+        return False
 
     def display_quest_log(self):
         print("\n=== Quest Log ===")

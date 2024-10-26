@@ -13,11 +13,13 @@
         "healroot",
         "healroot",
         "healroot",
-        "healroot"
+        "healroot",
+        "note",
+        "key"
     ],
     "equipment": [],
-    "location_id": "tavern_interior",
-    "current_map": "assets/maps/mapSouth.json",
+    "location_id": "warehouse",
+    "current_map": "assets/maps/mapWest.json",
     "quests": {
         "active_quests": [],
         "completed_quests": [

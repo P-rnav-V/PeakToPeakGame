@@ -129,6 +129,7 @@
             "east": "room"
         },
         "hidden": true,
+        "required_items": ["note"],
         "npcs": [],
         "items": ["golden_garbage", "item2"]
     },

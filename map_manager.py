@@ -17,44 +17,50 @@ class MapManager:
             print(f"Error: Failed to load the map file '{map_file}': {e}")
             return None
 
-    def describe_location(self, player):
-        """Print the description of the player's current location, possible directions, and NPCs."""
-        location = self.map_data[player.location_id]
+    def describe_location(self, player, npc_list):
+        location = self.map_data.get(player.location_id, {})
+        if not location:
+            print("You are in an unknown location.")
+            return
 
-        # Print location name and description
-        print(f"\n=== {location['name']} ===")
-        print(f"{location['description']}\n")
+        # Print a formatted header for the room
+        print(f"\n=== {location['name'].upper()} ===")
+        print(location['description'])
 
-        # Display available directions (check for hidden rooms and item requirements)
-        directions = location.get('directions', {})
-        available_directions = []
-        for direction, next_location_info in directions.items():
-            # Handle directions leading to another map (dict)
-            if isinstance(next_location_info, dict):
-                next_location_name = next_location_info.get('name')
-                available_directions.append(f"{direction.capitalize()} (to {next_location_name})")
-            # Handle directions within the same map (string)
-            elif isinstance(next_location_info, str):
-                next_location = self.map_data[next_location_info]
-
-                # Check if the room is hidden
-                if next_location.get('hidden', False):
-                    if not player.has_condition_to_unhide():  # Define your condition check here
-                        continue  # Skip showing this direction
-
-                # Check if the room has required items
-                required_items = next_location.get('required_items', [])
-                if required_items and not player.has_items(required_items):
-                    print(f"You need {', '.join(required_items)} to go {direction}.")
+        # Display available exits
+        if location['directions']:
+            print("\nYou can go:")
+            for direction, next_location_id in location['directions'].items():
+                if isinstance(next_location_id, dict):
+                    # Exits to another map
+                    print(f"{direction.capitalize()} --- {next_location_id['name']}")
                 else:
-                    available_directions.append(direction.capitalize())
-            else:
-                print(f"Error: Invalid room ID in direction '{direction}'.")
+                    next_location = self.map_data.get(next_location_id)
+                    if next_location and next_location.get("hidden") and "required_items" in next_location:
+                        # Check if the player has the required item to reveal the hidden room
+                        if any(item in player.inventory for item in next_location['required_items']):
+                            print(f"{direction.capitalize()} --- {next_location['name']}")
+                    elif not next_location.get("hidden"):  # Display normal exits
+                        print(f"{direction.capitalize()} --- {next_location['name']}")
 
-        if available_directions:
-            print(f"You can go: {', '.join(available_directions)}")
+        # Display NPCs in the room
+        npc_names = self.get_npc_names(location.get('npcs', []), npc_list)
+        if npc_names:
+            print("\nNPCs here:")
+            for npc in npc_names:
+                print(f"  - {npc}")
         else:
-            print("There are no obvious exits here.")
+            print("\nThere are no NPCs here.")
+
+        # Display items in the room
+        if location.get('items'):
+            print("\nItems here:")
+            for item in location['items']:
+                print(f"  - {item}")
+        else:
+            print("\nThere are no items here.")
+
+        print()  # Add spacing after the description
 
     def get_npc_names(self, npc_ids, npc_list):
         return [npc.name for id, npc in npc_list.items() if id in npc_ids]
@@ -88,7 +94,7 @@ class MapManager:
                 next_location = self.map_data[next_location_info]
 
                 if next_location.get('hidden', False):
-                    if not player.has_condition_to_unhide():
+                    if not player.has_condition_to_unhide(next_location['required_items']):
                         print(f"Cannot go {direction} from here.")
                         return  # Block movement to the hidden room
                 # Check if there are item requirements
