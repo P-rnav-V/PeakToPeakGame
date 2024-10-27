@@ -93,7 +93,7 @@
     },
     "status": "inactive"
   },
-  "quest_laserStone": {
+  "quest_laser_stone": {
     "name": "Mythical Laser Stone Retrieval",
     "description": "Jordith Grimmervale wants you to retrieve a rare but powerful mythical laser stone from the mist zone. This will help Jordith create weapons that harness the power of energy.",
     "giver_npc": "npc_jordith",

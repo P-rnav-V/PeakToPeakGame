@@ -192,57 +192,13 @@
       }
     }
   },
-  "dialogue_duckworth": {
-    "greeting": "Greetings, fine traveler. How do you go? Excuse me as I do not speak the venacular but I like to be spectacular!",
-    "options": [
-      {
-        "text": "What are you doing?",
-        "response": "I am reciting my poetry, as you can see."
-      },
-      {
-        "text": "Why do you do this?",
-        "response": "I say what the people are feeling in the streets. Spreading the complaints held in every ceiling and house seat."
-      },
-      {
-        "text": "Do you need help with anything?",
-        "response": "A liar, a goblin, and a thief stole my most recent poem. He also had an accomplice.",
-        "next": "offer_quest"
-      },
-      {
-        "text": "Goodbye.",
-        "response": "Farewell, farewell. Have a safe journey, lest no bad luck befell you!",
-        "farewell": true
-      }
-    ],
-    "branches": {
-      "offer_quest": {
-        "response": "I'll reward you if you can accomplish, will you retrieve what was stolen?",
-        "options": [
-          {
-            "text": "I'll do it.",
-            "response": "My next work will be dedicated to you! I hope you capture the man I was trying to pursue!",
-            "give_quest": "quest_poem_001"
-          },
-          {
-            "text": "I think I will pass.",
-            "response": "Fair enough fellow traveler, I hope you are granted more valour."
-          },
-          {
-            "text": "Goodbye.",
-            "response": "Farewell, farewell. Have a safe journey, lest no bad luck befell you!",
-            "farewell": true
-          }
-        ]
-      }
-    }
-  },
   "dialogue_jordith": {
     "greeting": "Another person? Oh well... What do you want?",
     "options": [
       {
         "text": "Who are you?",
         "response": "I am Jordith, this village's greatest blacksmith. I can give you weapons... or armor... for a price.",
-        "next": "who_is_Jordith"
+        "next": "who_is_jordith"
       },
       {
         "text": "I need a weapon.",
@@ -252,8 +208,20 @@
       {
         "text": "I've heard you have work for me.",
         "response": "*sighs* I do... however, I highly doubt you can handle it. But if you're up for it, I'll leave you to it.",
-        "next": "offer_quest",
-        "conditional": "quest_laserStone_inactive"
+        "conditional": "quest_laser_stone_inactive",
+        "next": "offer_quest"
+      },
+      {
+        "text": "About that job you gave me...",
+        "response": "Still haven't completed it? I thought you'd be quicker than this.",
+        "conditional": "quest_laser_stone_active",
+        "next": "in_progress"
+      },
+      {
+        "text": "I have completed the job.",
+        "response": "You've done it? I am... impressed. Here, take this reward.",
+        "conditional": "quest_laser_stone_complete",
+        "next": "complete_quest"
       },
       {
         "text": "Goodbye.",
@@ -262,7 +230,7 @@
       }
     ],
     "branches": {
-      "who_is_Jordith": {
+      "who_is_jordith": {
         "response": "One of the greatest blacksmiths in all of the peaks.",
         "options": [
           {
@@ -297,24 +265,33 @@
         ]
       },
       "offer_quest": {
-        "response": "Deep within the mist zone lies a great, GREAT mythical laser stone. If I get my hands on that stone, I can create weapons this world has never seen! Do you think you can get it for me?",
+        "response": "There is a powerful stone deep in the mists... The Laser Stone. If you’re foolish enough to chase after it, then by all means, be my guest. Retrieve it for me.",
         "options": [
           {
-            "text": "I'll get it.",
-            "response": "You may try, I will reward you greatly.",
-            "give_quest": "quest_laserStone",
-            "conditional": "quest_laserStone_inactive"
+            "text": "I’ll take on the job.",
+            "response": "Don’t come back until you've got it.",
+            "give_quest": "quest_laser_stone",
+            "farewell": true
           },
           {
-            "text": "I'm not sure if I can go so deep into the mist zone yet...",
-            "response": "It is a choice... your choice."
+            "text": "That sounds dangerous.",
+            "response": "Then perhaps you’re not as strong as you look."
           },
           {
             "text": "Goodbye.",
-            "response": "*sighs and waves back*",
+            "response": "Go now, before you change your mind.",
             "farewell": true
           }
         ]
+      },
+      "in_progress": {
+        "response": "That stone isn’t going to find itself! Keep searching.",
+        "farewell": true
+      },
+      "complete_quest": {
+        "response": "You've found the Laser Stone? I am... impressed. Here, take this as a reward for your effort.",
+        "complete_quest": "quest_laser_stone",
+        "farewell": true
       }
     }
   },
@@ -333,11 +310,23 @@
       {
         "text": "Do you need help with something?",
         "response": "There is always something to be done, if you know where to look.",
-        "next": "offer_quest",
-        "conditional": "quest_herb_002_inactive"
+        "conditional": "quest_herb_002_inactive",
+        "next": "offer_quest"
       },
       {
-        "text": "...",
+        "text": "About the herb...",
+        "response": "Have you found the herb I requested?",
+        "conditional": "quest_herb_002_active",
+        "next": "quest_in_progress"
+      },
+      {
+        "text": "I have the herb.",
+        "response": "Ah, you brought it! You are a rare and brave soul.",
+        "conditional": "quest_herb_002_complete",
+        "next": "complete_quest"
+      },
+      {
+        "text": "Goodbye.",
         "response": "...",
         "farewell": true
       }
@@ -363,16 +352,17 @@
       },
       "offer_quest": {
         "response": "I need a herb that grows in the mist zone, but no one who goes there returns the same. Will you bring it to me?",
-        "conditional": "quest_herb_002_inactive",
         "options": [
           {
             "text": "Yes, you can count on me.",
             "response": "Good. The herb grows in the deepest part of the mists. Be careful.",
-            "give_quest": "quest_herb_002"
+            "give_quest": "quest_herb_002",
+            "farewell": true
           },
           {
             "text": "That sounds too dangerous.",
-            "response": "Then perhaps it is not your time to learn."
+            "response": "Then perhaps it is not your time to learn.",
+            "farewell": true
           },
           {
             "text": "Goodbye.",
@@ -380,6 +370,15 @@
             "farewell": true
           }
         ]
+      },
+      "quest_in_progress": {
+        "response": "The herb is still out there, growing in the mists. I need it soon, traveler. Be careful and return when you have it.",
+        "farewell": true
+      },
+      "complete_quest": {
+        "response": "Thank you, brave traveler! This herb will help so many. Here is your reward as promised.",
+        "complete_quest": "quest_herb_002",
+        "farewell": true
       }
     }
   },
