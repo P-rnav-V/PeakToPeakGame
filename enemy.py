@@ -1,4 +1,3 @@
-from actions.py import enemy_attacks
 
 goblin ={
         "id" : "monster_000",

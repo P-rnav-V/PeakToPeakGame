@@ -131,7 +131,8 @@
         "description":"The northern half of the forest. The tall trees are covered in thick snow. You felt like something is watching you in the distance.",
         "directions":{
             "south":"snow_forest_south",
-            "east":"town_hall_exterior"
+            "east":"town_hall_exterior",
+            "north":"king_park"
         },
         "npcs":[],
         "actions": []
@@ -232,8 +233,19 @@
         "npcs":[],
         "actions": []
 
-    }
-    
+    },
+    {
+        "id": "king_park",
+        "name": "Great King Park",
+        "description":"A large empty park that has a weird gate locking it. It looks like a horn of some sort used to speak. Maybe it picks up a persons voice and opens the gate.",
+        "directions":{
+            "south":"snow_forest_north"
+        },
+        "required_item":["magic_flute"],
+        "npcs":[],
+        "actions": []
+
+    }    
 
 
 

@@ -125,6 +125,13 @@ item_005 = {
         "value": 250  # Example value for trading
     }
 }
+
+item_006 = {
+    "key":{
+        "id":"magic_flute",
+
+    }
+}
 #=======
 #item_004 = {
     #"id" : "item_004"
