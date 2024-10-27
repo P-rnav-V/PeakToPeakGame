@@ -252,7 +252,8 @@
       {
         "text": "I've heard you have work for me.",
         "response": "*sighs* I do... however, I highly doubt you can handle it. But if you're up for it, I'll leave you to it.",
-        "next": "offer_quest"
+        "next": "offer_quest",
+        "conditional": "quest_laserStone_inactive"
       },
       {
         "text": "Goodbye.",
@@ -280,11 +281,13 @@
         "options": [
           {
             "text": "Thank you!",
-            "response": "Use it carefully."
+            "response": "Use it carefully.",
+            "farewell": true
           },
           {
             "text": "Hmm... This looks weak.",
-            "response": "You ungrateful person! You won't find anything better in these peaks! Take it or go to the mist unarmed!"
+            "response": "You ungrateful person! You won't find anything better in these peaks! Take it or go to the mist unarmed!",
+            "farewell": true
           },
           {
             "text": "Goodbye.",
@@ -299,7 +302,8 @@
           {
             "text": "I'll get it.",
             "response": "You may try, I will reward you greatly.",
-            "give_quest": "quest_laserStone"
+            "give_quest": "quest_laserStone",
+            "conditional": "quest_laserStone_inactive"
           },
           {
             "text": "I'm not sure if I can go so deep into the mist zone yet...",
@@ -329,7 +333,8 @@
       {
         "text": "Do you need help with something?",
         "response": "There is always something to be done, if you know where to look.",
-        "next": "offer_quest"
+        "next": "offer_quest",
+        "conditional": "quest_herb_002_inactive"
       },
       {
         "text": "...",
@@ -358,6 +363,7 @@
       },
       "offer_quest": {
         "response": "I need a herb that grows in the mist zone, but no one who goes there returns the same. Will you bring it to me?",
+        "conditional": "quest_herb_002_inactive",
         "options": [
           {
             "text": "Yes, you can count on me.",
@@ -388,7 +394,20 @@
       {
         "text": "I've heard you have work for me.",
         "response": "Yes, I need you to kill a certain individual who lurks deep within the mist.",
+        "conditional": "quest_bounty_002_inactive",
         "next": "offer_quest"
+      },
+      {
+        "text": "Have you made any progress on the bounty?",
+        "response": "The red-scarfed man still roams, I see. Come back when the job is done.",
+        "conditional": "quest_bounty_002_active",
+        "next": "in_progress"
+      },
+      {
+        "text": "I’ve killed the man in the red scarf.",
+        "response": "You’ve done well. The mists have one less menace.",
+        "conditional": "quest_bounty_002_complete",
+        "next": "complete_quest"
       },
       {
         "text": "Goodbye.",
@@ -421,7 +440,8 @@
           {
             "text": "I'll kill him.",
             "response": "Easier said than done. Come back to me when you're done.",
-            "give_quest": "quest_bounty_002"
+            "give_quest": "quest_bounty_002",
+            "farewell": true
           },
           {
             "text": "That sounds dangerous.",
@@ -430,6 +450,20 @@
           {
             "text": "Goodbye.",
             "response": "...",
+            "farewell": true
+          }
+        ]
+      },
+      "in_progress": {
+        "response": "The mists have a way of hiding things, but you’ll find him. Don't return until the deed is done.",
+        "farewell": true
+      },
+      "complete_quest": {
+        "options": [
+          {
+            "text": "Do I get my reward?",
+            "response": "You’ve done what I asked. Here’s your payment. Now leave me.",
+            "complete_quest": "quest_bounty_002",
             "farewell": true
           }
         ]
@@ -446,7 +480,20 @@
       {
         "text": "I believe there may be something I can do for you, my lord?",
         "response": "Aye... I would like you to kill a certain person.",
+        "conditional": "quest_bounty_003_inactive",
         "next": "Jaehaerys_quest"
+      },
+      {
+        "text": "Any progress on dealing with Targaryen?",
+        "response": "The criminal is still alive. I trust you’ll take care of him soon enough.",
+        "conditional": "quest_bounty_003_active",
+        "next": "in_progress"
+      },
+      {
+        "text": "I have dealt with Targaryen.",
+        "response": "You have? Splendid! Justice is served.",
+        "conditional": "quest_bounty_003_complete",
+        "next": "complete_quest"
       },
       {
         "text": "Goodbye and thank you for your hospitality.",
@@ -461,7 +508,8 @@
           {
             "text": "I will try my best to eliminate him.",
             "response": "Splendid! You will bring justice to this village.",
-            "give_quest": "quest_bounty_003"
+            "give_quest": "quest_bounty_003",
+            "farewell": true
           },
           {
             "text": "Why not send your men?",
@@ -470,6 +518,384 @@
           {
             "text": "Goodbye.",
             "response": "Farewell.",
+            "farewell": true
+          }
+        ]
+      },
+      "in_progress": {
+        "response": "I know it's no easy task. But that villain must be dealt with. I trust you’ll take care of him soon.",
+        "farewell": true
+      },
+      "complete_quest": {
+        "response": "Ah, you’ve done it! The village is safer now, thanks to your bravery. Here is your well-earned reward.",
+        "options": [
+          {
+            "text": "Thank you, my lord.",
+            "response": "You’ve done a great service. Farewell for now.",
+            "complete_quest": "quest_bounty_003",
+            "farewell": true
+          }
+        ]
+      }
+    }
+  },
+  "dialogue_noble_slaver": {
+    "greeting": "Greetings, I have heard of tales of your exploits across the lands and I am aware of your background as a bounty hunter, we have a lot to talk about.",
+    "options": [
+      {
+        "text": "Who am I speaking to?",
+        "response": "Ah yes, apologies for not introducing myself properly, I am an Accadian noble, I am known far and wide as the slaver of the last of the elves of Mithlgaard."
+      },
+      {
+        "text": "You have quite a beautiful mansion.",
+        "response": "Thank you, this mansion was built by enslaved elven architects from all corners of the known world. It's a pity how their craft is dying out."
+      },
+      {
+        "text": "I am at your service, my lord.",
+        "response": "Good, I was not expecting you to be such a gentleman, considering you are a bounty hunter.",
+        "conditional": "quest_bounty_ghost_inactive",
+        "next": "offer_quest"
+      },
+      {
+        "text": "Why haven't you dealt with the ghost yourself?",
+        "response": "I have my own matters to attend to, but you seem more than capable. If you're serious about taking care of it, get on with the job.",
+        "conditional": "quest_bounty_ghost_active"
+      },
+      {
+        "text": "I have dealt with the ghost.",
+        "response": "You have? Excellent! The curse on the mansion should be lifted.",
+        "conditional": "quest_bounty_ghost_complete",
+        "next": "complete_quest"
+      },
+      {
+        "text": "We can continue our discussion later.",
+        "response": "Have a good day, bounty hunter.",
+        "farewell": true
+      }
+    ],
+    "branches": {
+      "offer_quest": {
+        "response": "There is an ancient ghost haunting one of the mansions. I suspect it might be due to an ancient elven curse. I shall reward you handsomely if you slay it, traveler.",
+        "options": [
+          {
+            "text": "I’ll take the bounty.",
+            "response": "Good. Return to me when the job’s done.",
+            "give_quest": "quest_bounty_ghost",
+            "farewell": true
+          },
+          {
+            "text": "I’m not ready yet.",
+            "response": "Then we have nothing more to discuss for now.",
+            "farewell": true
+          }
+        ]
+      },
+      "complete_quest": {
+        "options": [
+          {
+            "text": "I believe a compensation's in order?",
+            "response": "Ah, yes. Here’s your share. You’ve earned it. And if you ever need someone to share a fire and stories, you know where to find me.",
+            "complete_quest": "quest_bounty_ghost",
+            "farewell": true
+          }
+        ]
+      }
+    }
+  },
+  "dialogue_elven_mage": {
+    "greeting": "Welcome to my store, I have a large collection of potions crafted from elven magic if you're interested.",
+    "options": [
+      {
+        "text": "Could you tell me how you ended up here?",
+        "response": "I don’t even know you, but since you ask, I was adopted by a family here who initially bought me as a slave. I had learned the elven craft of potion making before my kingdom was attacked by the Radovidian army."
+      },
+      {
+        "text": "Your elven herbs seem to be running low.",
+        "response": "It's because the caravans coming from the remaining Elven hideouts in the northern boreal forests get attacked regularly by the nomads, who are getting more desperate.",
+        "next": "herb_info"
+      },
+      {
+        "text": "I’m willing to help you with supplies in exchange for rewards.",
+        "response": "I would actually love that. You may very well be a blessing in disguise.",
+        "conditional": "quest_elven_herbs_inactive",
+        "next": "offer_quest"
+      },
+      {
+        "text": "About those herbs...",
+        "response": "Have you found the elven herbs yet?",
+        "conditional": "quest_elven_herbs_active",
+        "next": "herbs_in_progress"
+      },
+      {
+        "text": "I’ve brought the herbs.",
+        "response": "Ah, excellent! The elven herbs will save many lives.",
+        "conditional": "quest_elven_herbs_complete",
+        "next": "complete_quest"
+      },
+      {
+        "text": "Goodbye.",
+        "response": "Until next time, traveler.",
+        "farewell": true
+      }
+    ],
+    "branches": {
+      "herb_info": {
+        "response": "Despite the disrupted trade routes, a good potion maker can use any local herb to make a useful potion.",
+        "options": [
+          {
+            "text": "Teach me more.",
+            "response": "You can find twinkle bushes in mist zones that can be useful for making potions for immunity to the toxic mist."
+          },
+          {
+            "text": "That is incredible, who would have thought that the salvation to the mist lay in the mist itself.",
+            "response": "Sometimes, the light can emerge from the darkest of places."
+          },
+          {
+            "text": "Goodbye.",
+            "response": "Until next time, traveler.",
+            "farewell": true
+          }
+        ]
+      },
+      "offer_quest": {
+        "response": "In the thief’s lair, they keep large stocks of stolen elven goods. I believe you will be able to find a large batch of fresh elven herbs.",
+        "options": [
+          {
+            "text": "I’ll do it.",
+            "response": "Good. But be careful, they might have some guards on active duty, even at night.",
+            "give_quest": "quest_elven_herbs",
+            "farewell": true
+          },
+          {
+            "text": "That sounds too dangerous.",
+            "response": "Then perhaps it is not the task for you."
+          },
+          {
+            "text": "Goodbye.",
+            "response": "Until next time, traveler.",
+            "farewell": true
+          }
+        ]
+      },
+      "herbs_in_progress": {
+        "response": "The herbs are vital. Please, don’t delay for too long.",
+        "farewell": true
+      },
+      "complete_quest": {
+        "response": "Thank you so much! Here’s your reward, traveler. I will start brewing immediately.",
+        "complete_quest": "quest_elven_herbs",
+        "farewell": true
+      }
+    }
+  },
+  "dialogue_subutai": {
+    "greeting": "Greetings traveler, you have just arrived at the workshop of the finest blacksmith across the mistlands. If you want, I can show you my vast collection of armor and weapons.",
+    "options": [
+      {
+        "text": "I need a weapon.",
+        "response": "A weapon? Worry not, for you are at the right place, friend.",
+        "next": "get_weapon"
+      },
+      {
+        "text": "How did you become a blacksmith?",
+        "response": "I was a nomad living on the steppe, but I lost one of my legs during a raid on my camp by rivals. I was forced to leave that lifestyle. Here I am now.",
+        "next": "blacksmith_life"
+      },
+      {
+        "text": "I’ve seen one of your posters in the settlement and I'm willing to do the job in exchange for a reward.",
+        "response": "A sword that was given to me by my father was forcefully taken from me by one of the high-ranking officers in the military barracks.",
+        "conditional": "quest_father_sword_inactive",
+        "next": "offer_quest"
+      },
+      {
+        "text": "About the sword...",
+        "response": "Have you managed to retrieve my father’s sword yet?",
+        "conditional": "quest_father_sword_active",
+        "next": "sword_in_progress"
+      },
+      {
+        "text": "I’ve got the sword.",
+        "response": "You did? Amazing! This sword means everything to me.",
+        "conditional": "quest_father_sword_complete",
+        "next": "complete_quest"
+      },
+      {
+        "text": "Goodbye.",
+        "response": "May the spirit of Tengri be with you.",
+        "farewell": true
+      }
+    ],
+    "branches": {
+      "get_weapon": {
+        "response": "Here, take this sword. It has been forged by the finest craftsmen in the far eastern lands.",
+        "options": [
+          {
+            "text": "Thank you.",
+            "response": "Just don’t bring it back dull, or I’ll have words with you."
+          },
+          {
+            "text": "I was hoping for something stronger.",
+            "response": "Stronger? Ha! You won’t last long enough to need anything stronger if you can’t handle this."
+          },
+          {
+            "text": "Goodbye.",
+            "response": "Until next time.",
+            "farewell": true
+          }
+        ]
+      },
+      "blacksmith_life": {
+        "response": "I was the chief blacksmith for the Tangut empire, but political turmoil and power struggles forced me to take my skills elsewhere.",
+        "options": [
+          {
+            "text": "What type of political turmoil?",
+            "response": "Because of my disability, I was no longer as respected. When the king died, his brothers started fighting for the throne, and they saw me as a threat."
+          },
+          {
+            "text": "You seem proud of your craft.",
+            "response": "Of course I am. I used to travel to distant lands and learned different sword and armor designs from various peoples."
+          },
+          {
+            "text": "Goodbye.",
+            "response": "Until next time.",
+            "farewell": true
+          }
+        ]
+      },
+      "offer_quest": {
+        "response": "The senior officer’s quarters are always guarded by a beast which he raised himself. You might have to fight it to retrieve the sword. Your lucky break is that the officer has recently left for negotiations with a rival settlement.",
+        "options": [
+          {
+            "text": "I’ll get it.",
+            "response": "Good. Don’t come back until you’ve got what I need.",
+            "give_quest": "quest_father_sword",
+            "farewell": true
+          },
+          {
+            "text": "That sounds dangerous.",
+            "response": "Then it seems you are not as hardy as you appear."
+          },
+          {
+            "text": "Goodbye.",
+            "response": "Farewell.",
+            "farewell": true
+          }
+        ]
+      },
+      "sword_in_progress": {
+        "response": "That sword is invaluable to me. Return once you have it.",
+        "farewell": true
+      },
+      "complete_quest": {
+        "response": "Thank you, traveler. This sword is worth more than gold. Here’s your reward.",
+        "complete_quest": "quest_father_sword",
+        "farewell": true
+      }
+    }
+  },
+  "dialogue_temujin": {
+    "greeting": "Thank you for freeing me from these Merkit robbers.",
+    "options": [
+      {
+        "text": "How did you end up here?",
+        "response": "I was enslaved by a rival and sent here to rot in a cage.",
+        "next": "temujin_background"
+      },
+      {
+        "text": "Do you need help? Or can you manage on your own from here?",
+        "response": "My wife, Borte, she is the love of my life. She was brought here in chains as well. I will repay you if you rescue her.",
+        "conditional": "quest_borte_rescue_inactive",
+        "next": "offer_quest"
+      },
+      {
+        "text": "Have you found Borte?",
+        "response": "I cannot rest until she is safe. Please, tell me you’ve found her.",
+        "conditional": "quest_borte_rescue_active",
+        "next": "borte_in_progress"
+      },
+      {
+        "text": "Borte is safe.",
+        "response": "You have my eternal gratitude! I will never forget this.",
+        "conditional": "quest_borte_rescue_complete",
+        "next": "complete_quest"
+      },
+      {
+        "text": "I have to leave now. Stay hidden and find a way out of town.",
+        "response": "May the spirit of Tengri be with you.",
+        "farewell": true
+      }
+    ],
+    "branches": {
+      "temujin_background": {
+        "response": "I was the chief of a powerful nomadic confederation, but my former blood brother, Jamukha, turned rival and raised an army against me. Most of my men and family are dead. I only have my wife Borte left.",
+        "options": [
+          {
+            "text": "Do you plan on one day getting your revenge?",
+            "response": "Most of the tribes of the Northern Steppe are loyal to me. I just need to escape here with Borte, and the steppe tribes will be unified."
+          },
+          {
+            "text": "Have a safe journey to your homeland.",
+            "response": "I will, and I will remember your help, traveler.",
+            "farewell": true
+          }
+        ]
+      },
+      "offer_quest": {
+        "response": "I heard one of the Merkit guards mention that she was being held in the settlement's dungeon. I am too weak to fight, but be careful—you might have to fight a guard or two.",
+        "options": [
+          {
+            "text": "I’ll do my best.",
+            "response": "Thank you, traveler. If you manage to save her, I will summon an old shaman spell and grant you spirit armor called Tengri's Spirit.",
+            "give_quest": "quest_borte_rescue",
+            "farewell": true
+          },
+          {
+            "text": "I am afraid I cannot help you.",
+            "response": "That’s a pity, but as a nomad, I cannot beg. You have made your decision, and I respect it."
+          },
+          {
+            "text": "Farewell, Temujin. I hope you find a way to save her.",
+            "response": "I will. I'll fight entire kingdoms single-handedly if I have to to rescue her.",
+            "farewell": true
+          }
+        ]
+      },
+      "borte_in_progress": {
+        "response": "Please, don’t delay. My heart cannot rest until Borte is safe.",
+        "farewell": true
+      },
+      "complete_quest": {
+        "response": "Thank you, traveler. You have done more for me than I can express. Here is your reward.",
+        "complete_quest": "quest_borte_rescue",
+        "farewell": true
+      }
+    }
+  },
+  "dialogue_borte": {
+    "greeting": "Thank you for freeing me. Who sent you, stranger?",
+    "options": [
+      {
+        "text": "Temujin.",
+        "response": "I knew he would send help. He vowed to me on the day of our marriage that he would always keep me safe.",
+        "next": "temujin_condition"
+      },
+      {
+        "text": "Temujin did. I have to leave now, stay hidden and find a way out of town.",
+        "response": "May the spirit of Tengri be with you.",
+        "farewell": true
+      }
+    ],
+    "branches": {
+      "temujin_condition": {
+        "response": "Was Temujin alright? How was his health?",
+        "options": [
+          {
+            "text": "He looked malnourished, and it appears they regularly beat him.",
+            "response": "I swear once I escape, I won’t spare a single one of those Merkits."
+          },
+          {
+            "text": "He is alive and that’s all that matters. Now escape before it’s too late!",
+            "response": "I will, and I will remember your help, traveler.",
             "farewell": true
           }
         ]

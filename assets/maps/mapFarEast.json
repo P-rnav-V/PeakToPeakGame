@@ -52,7 +52,12 @@
     "directions": {
       "south": "mag_citadel",
       "west": "warriors_armoury",
-      "east": "all_buy_market"
+      "east": "all_buy_market",
+      "north": {
+        "file": "assets/maps/mistEast.json",
+        "name": "Village of the Far East Outskirts",
+        "entry_point": "mist_entrance"
+      }
     },
     "npcs": [],
     "items": [],
@@ -104,7 +109,7 @@
     "name": "Quest Centre",
     "description": "The Quest Centre, located just to the right of the Magnus Citadel and below the All-Buy Market, is where players come to find new adventures. It’s the hub for all quests, offering a range of challenges and missions for those seeking excitement or reward. Whether you're a seasoned warrior or a novice, this is the go-to spot for embarking on your next journey.",
     "directions": {
-      "west": "magnus_citadel",
+      "west": "mag_citadel",
       "south": "training_arena",
       "north": "all_buy_market"
     },

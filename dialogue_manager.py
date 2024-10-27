@@ -71,11 +71,27 @@ class DialogueManager:
 
             # Handle the 'next' field if it exists (move to a new branch)
             if 'next' in selected_option:
-                next_branch = branches[selected_option['next']]
-                if "response" in next_branch:
-                    print(f"\n{next_branch['response']}")
-                options = next_branch['options']  # Update options to the new branch
-                continue  # Continue the loop with new options
+                next_branch = branches.get(selected_option['next'])
+
+                if next_branch:
+                    # Check if 'options' exists in the next branch
+                    options = next_branch.get('options')
+                    if options:
+                        # Print any response in the branch before showing options
+                        if "response" in next_branch:
+                            print(f"\n{next_branch['response']}")
+                        continue  # Continue the loop with new options
+                    else:
+                        # No options in the next branch, print a final message and break
+                        if 'complete_quest' in next_branch:
+                            quest_id = next_branch['complete_quest']
+                            self.complete_quest(quest_id, player, quest_manager)
+                        print(f"\n{next_branch.get('response', 'No further dialogue options.')}")
+
+                        break
+                else:
+                    print("Dialogue branch not found.")
+                    break
 
             # Handle 'farewell' if present
             if selected_option.get('farewell', False):

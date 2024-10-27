@@ -1,0 +1,56 @@
+{
+  "mist_entrance": {
+    "id": "mist_entrance",
+    "name": "Mist Zone Entrance",
+    "description": "There is fog everywhere; you can barely see your surroundings. The trees don't seem to have any leaves, except for a few with Whisperleafs. You have now entered the Mist Zone.",
+    "directions": {
+      "north": "mist_house",
+      "east": "mist_brokenTrees",
+      "south": {
+        "file": "assets/maps/mapFarEast.json",
+        "name": "Village of the Far East",
+        "entry_point": "lumina_library"
+      }
+    },
+    "npcs": [],
+    "items": [
+      "whisperleaf"
+    ],
+    "enemies": []
+  },
+  "mist_house": {
+    "id": "mist_house",
+    "name": "Mist House",
+    "description": "As you keep wandering, you suddenly stumble upon a house. You find it odd that there's a single house in the mist. It looks old, broken, and gives off unsettling vibes.",
+    "directions": {
+      "east": "mist_brokenTrees",
+      "south": "mist_entrance",
+      "west": {
+        "file": "assets/maps/mapEast.json",
+        "name": "Slaver's Village",
+        "entry_point": "blacksmith"
+      }
+    },
+    "npcs": [],
+    "items": [
+      "laser_stone"
+    ],
+    "enemies": [
+      "Targaryen"
+    ]
+  },
+  "mist_brokenTrees": {
+    "id": "mist_brokenTrees",
+    "name": "Broken Trees",
+    "description": "This area of the Mist Zone is full of creepy, broken trees.",
+    "directions": {
+      "north": "mist_house",
+      "west": "mist_entrance"
+    },
+    "npcs": [],
+    "items": [],
+    "enemies": [
+      "mist_bandit"
+    ]
+  }
+}

@@ -6,7 +6,6 @@ class QuestManager:
         try:
             with open(quest_data_file, 'r', encoding='utf-8') as file:
                 self.quests = json.load(file)
-                print(self.quests)
         except FileNotFoundError:
             print(f"Error: Quest file not found at {quest_data_file}")
         except json.JSONDecodeError:

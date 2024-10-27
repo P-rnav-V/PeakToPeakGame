@@ -1,0 +1,230 @@
+{
+  "town_hall": {
+    "id": "town_hall",
+    "name": "Grand Town Hall",
+    "description": "",
+    "directions": {
+      "out": "town_hall_exterior",
+      "east": "office",
+      "west": "meeting_room"
+    },
+    "npcs": [],
+    "items": []
+  },
+  "town_hall_exterior": {
+    "id": "town_hall_exterior",
+    "name": "Grand Town Hall (Exterior)",
+    "description": "Its center is made out of white stone, with wings of ice extending from the building.",
+    "directions": {
+      "south": "pub_exterior",
+      "east": "library_exterior",
+      "west": "snow_forest_north",
+      "in": "town_hall"
+    },
+    "npcs": [],
+    "items": []
+  },
+  "pub_exterior": {
+    "id": "pub_exterior",
+    "name": "Simon's Frozen Pub (Exterior)",
+    "description": "A decently sized pub with a large thatched roof, painted red.",
+    "directions": {
+      "north": "town_hall_exterior",
+      "south": "square",
+      "west": "snow_forest_north",
+      "in": "pub"
+    },
+    "npcs": [],
+    "items": []
+  },
+  "pub": {
+    "id": "pub",
+    "name": "Simon's Frozen Pub",
+    "description": "The inside is warm. You smell beer, cider, and rhubarb liqueur. Ice is present in the drinks.",
+    "directions": {
+      "out": "pub_exterior"
+    },
+    "npcs": [],
+    "items": []
+  },
+  "square": {
+    "id": "square",
+    "name": "Town Square",
+    "description": "The square has a frozen fountain in the center, and people in thick winter coats sit around talking.",
+    "directions": {
+      "north": "pub_exterior",
+      "east": "guild_exterior",
+      "west": "snow_forest_south"
+    },
+    "npcs": [],
+    "items": []
+  },
+  "temple_exterior": {
+    "id": "temple_exterior",
+    "name": "Old Temple (Exterior)",
+    "description": "An old temple with a spiral roof made from ancient greenish-grey cement, with two golden bells.",
+    "directions": {
+      "in": "temple",
+      "north": "snow_forest_south",
+      "west": "stalk_farm"
+    },
+    "npcs": [],
+    "items": []
+  },
+  "temple": {
+    "id": "temple",
+    "name": "Old Temple",
+    "description": "Inside, there are paintings of the local deity and a strange ceiling painting of a dragon.",
+    "directions": {
+      "out": "temple_exterior"
+    },
+    "npcs": [],
+    "items": []
+  },
+  "stalk_farm": {
+    "id": "stalk_farm",
+    "name": "Night Stalk Farm",
+    "description": "A farm where plants grow well in the dark. It's the area's main food source.",
+    "directions": {
+      "east": "temple_exterior",
+      "north": "snow_forest_south"
+    },
+    "npcs": [],
+    "items": []
+  },
+  "guild_exterior": {
+    "id": "guild_exterior",
+    "name": "Guild (Exterior)",
+    "description": "This is the town guild, filled with bounties for the mountain areas.",
+    "directions": {
+      "in": "guild",
+      "west": "square",
+      "east": "market",
+      "north": "library_exterior"
+    },
+    "npcs": [],
+    "items": []
+  },
+  "guild": {
+    "id": "guild",
+    "name": "Guild",
+    "description": "The place looks rundown and abandoned. Weapons and equipment are left on tables, with dust everywhere.",
+    "directions": {
+      "out": "guild_exterior"
+    },
+    "npcs": [],
+    "items": []
+  },
+  "snow_forest_north": {
+    "id": "snow_forest_north",
+    "name": "Snow Forest North",
+    "description": "The northern half of the forest has tall trees covered in thick snow. Something feels like it's watching you.",
+    "directions": {
+      "south": "snow_forest_south",
+      "east": "town_hall_exterior",
+      "north": "king_park"
+    },
+    "npcs": [],
+    "items": []
+  },
+  "snow_forest_south": {
+    "id": "snow_forest_south",
+    "name": "Snow Forest South",
+    "description": "The southern half of the forest has shorter trees, and your feet sink deep into the snow.",
+    "directions": {
+      "south": "stalk_farm",
+      "north": "snow_forest_north",
+      "east": "square"
+    },
+    "npcs": [],
+    "items": []
+  },
+  "library_exterior": {
+    "id": "library_exterior",
+    "name": "Library (Exterior)",
+    "description": "The quaint library looks small, almost like a cottage.",
+    "directions": {
+      "east": "ice_farm",
+      "south": "guild_exterior",
+      "west": "town_hall",
+      "in": "library"
+    },
+    "npcs": [],
+    "items": []
+  },
+  "library": {
+    "id": "library",
+    "name": "Library",
+    "description": "Inside, the library is small, with shelves and piles of books filling the space.",
+    "directions": {
+      "out": "library_exterior"
+    },
+    "npcs": [],
+    "items": []
+  },
+  "ice_farm": {
+    "id": "ice_farm",
+    "name": "Ice Farm",
+    "description": "A frozen lake where square holes are cut into the ice. People carry the blocks on sleds.",
+    "directions": {
+      "south": "north_village_exit",
+      "west": "library_exterior"
+    },
+    "npcs": [],
+    "items": []
+  },
+  "market": {
+    "id": "market",
+    "name": "Town Market",
+    "description": "The town market is bustling, with vendors shouting out prices of food.",
+    "directions": {
+      "east": "north_village_exit",
+      "north": "ice_farm",
+      "west": "guild_exterior"
+    },
+    "npcs": [],
+    "items": []
+  },
+  "north_village_exit": {
+    "id": "north_village_exit",
+    "name": "Town Exit",
+    "description": "The path down the mountain leads from here.",
+    "directions": {
+      "north": "ice_farm",
+      "west": "market"
+    },
+    "npcs": [],
+    "items": []
+  },
+  "meeting_room": {
+    "id": "meeting_room",
+    "name": "Meeting Room",
+    "description": "A big room with a leather couch and a purple velvet chair. The mayor sits with a pot of tea on the table.",
+    "directions": {
+      "out": "town_hall"
+    },
+    "npcs": [],
+    "items": []
+  },
+  "office": {
+    "id": "office",
+    "name": "Mayor's Office",
+    "description": "A room with a large wooden desk resembling a coffin. The walls are covered in photographs of the mayor.",
+    "directions": {
+      "out": "town_hall"
+    },
+    "npcs": [],
+    "items": []
+  },
+  "king_park": {
+    "id": "king_park",
+    "name": "Great King Park",
+    "description": "A large, empty park with a locked gate. It looks like a horn is used to open the gate by voice.",
+    "directions": {
+      "south": "snow_forest_north"
+    },
+    "required_items": ["magic_flute"],
+    "npcs": [],
+    "items": []
+  }
+}

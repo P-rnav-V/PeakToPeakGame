@@ -62,8 +62,8 @@
     "description": "Ashmyr the secretive has given you a very dangerous task! It is to find and hunt a dangerous individual in the mist. Ensure you complete this bounty because who knows what Ashmyr may do if you don't...",
     "objectives": [
       {
-        "type": "enemy",
-        "target_id": "mist_bandit_farEast",
+        "type": "kill",
+        "target": "mist_bandit_far_east",
         "amount": 1,
         "progress": 0
       }
@@ -130,6 +130,90 @@
       "gold": 90,
       "items": [
         "sword"
+      ]
+    },
+    "status": "inactive"
+  },
+  "quest_bounty_ghost": {
+    "name": "Ghost Hunt",
+    "description": "The Accadian Noble has asked you to clear one of his mansions of an ancient ghost that was summoned there by an elven curse.",
+    "giver_npc": "accadian_noble",
+    "objectives": [
+      {
+        "type": "kill",
+        "target": "ancient_ghost",
+        "amount": 1,
+        "progress": 0,
+        "description": "Track down and defeat the ancient ghost terrorizing the old mansion."
+      }
+    ],
+    "rewards": {
+      "gold": 100,
+      "items": []
+    },
+    "status": "inactive"
+  },
+  "quest_elven_herbs": {
+    "name": "Robbing the Robbers",
+    "description": "Sneak into the thief's lair and steal a large batch of their stolen elven herbs.",
+    "giver_npc": "thief_lord",
+    "objectives": [
+      {
+        "type": "fetch",
+        "items": [
+          "elven_herbs"
+        ],
+        "amount": 1,
+        "progress": 0,
+        "description": "Find and retrieve the stolen elven herbs."
+      }
+    ],
+    "rewards": {
+      "gold": 50,
+      "items": []
+    },
+    "status": "inactive"
+  },
+  "quest_father_sword": {
+    "name": "Sword Retrieval",
+    "description": "Sneak into the military barracks and confront the officer's beast, then bring back the stolen sword from his living quarters.",
+    "giver_npc": "officer",
+    "objectives": [
+      {
+        "type": "fetch",
+        "items": [
+          "heirloom_sword"
+        ],
+        "amount": 1,
+        "progress": 0,
+        "description": "Bring back the stolen sword from the officer's quarters."
+      }
+    ],
+    "rewards": {
+      "gold": 50,
+      "items": [
+        "chinese_hook_sword"
+      ]
+    },
+    "status": "inactive"
+  },
+  "quest_dungeon": {
+    "name": "Rescuing Borte",
+    "description": "You have to enter the dungeon and fight the guard stationed there in order to rescue Temujin's wife Borte.",
+    "giver_npc": "temujin",
+    "objectives": [
+      {
+        "type": "talk",
+        "target": "npc_borte",
+        "amount": 1,
+        "progress": 0,
+        "description": "Reach and free Borte after defeating the guard stationed at the dungeon."
+      }
+    ],
+    "rewards": {
+      "gold": 100,
+      "items": [
+        "tengris_spirit"
       ]
     },
     "status": "inactive"

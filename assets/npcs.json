@@ -80,6 +80,63 @@
     "dialogue_id": "dialogue_jaehaerys",
     "inventory": [],
     "quest_id": "",
-    "location_id": "magnus_citadel"
+    "location_id": "mag_citadel"
+  },
+  "npc_noble_slaver": {
+    "id": "npc_noble_slaver",
+    "name": "Accadian Noble",
+    "title": "Wealthy Slaver",
+    "description": "A wealthy noble whose family has accumulated a large fortune through human trafficking. He is a well-respected figure among the town's nomadic slavers.",
+    "dialogue_id": "dialogue_noble_slaver",
+    "inventory": [],
+    "quest_id": "quest_bounty_ghost",
+    "location_id": "nobles_house"
+  },
+  "npc_elven_mage": {
+    "id": "npc_elven_mage",
+    "name": "Greta Northheart",
+    "title": "Elven Mage",
+    "description": "A young elven mage with a heart of gold. She is a great friend of the town's elven slavers and is known for her wisdom. Greta is one of the few elves left in the realm due to the Radovidian genocide launched against elf-kind.",
+    "dialogue_id": "dialogue_elven_mage",
+    "inventory": [
+      "healing_potion",
+      "healing_potion"
+    ],
+    "quest_id": "quest_elven_herbs",
+    "location_id": "elven_mage_tower"
+  },
+  "npc_subutai": {
+    "id": "npc_subutai",
+    "name": "Subutai Sibir",
+    "title": "Blacksmith",
+    "description": "A nomadic warrior turned blacksmith, Subutai can fill your ears with tales of his exploits in distant lands. His expertise in trading comes from his access to rare swords and armor from across the world.",
+    "dialogue_id": "dialogue_subutai",
+    "inventory": [
+      "katana_sword",
+      "iron_altegin_armor",
+      "healing_potion"
+    ],
+    "quest_id": "quest_father_sword",
+    "location_id": "blacksmith"
+  },
+  "npc_captured_slave": {
+    "id": "npc_captured_slave",
+    "name": "Temujin",
+    "title": "Captured Slave",
+    "description": "A former warlord, Temujin was enslaved by his rival after being defeated in battle. Most of his men were killed, and his wife Borte was enslaved too. He longs for the day when he can rescue her.",
+    "dialogue_id": "dialogue_temujin",
+    "inventory": [],
+    "quest_id": "quest_dungeon",
+    "location_id": "thiefs_layer"
+  },
+  "npc_borte": {
+    "id": "npc_borte",
+    "name": "Borte Khatun",
+    "title": "Ongirrat Clan Princess",
+    "description": "Borte is a beautiful princess of the nomadic Ongirrat clan. She has endured a great deal of torture at the hands of the sadistic dungeon guards but remains confident that her husband Temujin will rescue her.",
+    "dialogue_id": "dialogue_borte",
+    "inventory": [],
+    "quest_id": "",
+    "location_id": "dungeon"
   }
 }

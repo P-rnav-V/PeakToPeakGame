@@ -78,7 +78,6 @@ class MapManager:
         """Move the player in a specified direction and handle inter-map transitions."""
         current_location = self.map_data[player.location_id]
         directions = current_location.get('directions', {})
-        print(f"Current location: {player.get_current_location()}")  # Print before moving
 
 
         if direction in directions:
