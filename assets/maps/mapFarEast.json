@@ -4,7 +4,7 @@
     "name": "Entrance",
     "description": "Welcome to the Village of the East! The entrance to the village looms like a titan against the horizon. A grand gate soaring 400 meters into the sky. Forged from Astrium, a rare and precious metal known to shimmer with a thousand colours under any light, it is as impenetrable as it is breathtaking.",
     "directions": {
-      "north": "magnus_citadel",
+      "north": "mag_citadel",
       "east": "training_arena",
       "west": "guard_tower",
       "south": {
@@ -17,8 +17,8 @@
     "items": [],
     "enemies": []
   },
-  "magnus_citadel": {
-    "id": "magnus_citadel",
+  "mag_citadel": {
+    "id": "mag_citadel",
     "name": "Magnus Citadel",
     "description": "At the heart of the village stands the Magnus Citadel, a sprawling palace that commands the center of all life. Its towering spires, crafted from gleaming Aetherstone, rise far above the surrounding buildings, casting an ever-shifting light across the village square. This magnificent structure is the home of the village's minister, a leader both wise and respected, who governs from within its hallowed halls. The palace isn't just a seat of power—it's a hub for the people. Villagers regularly visit the Quest Centre, where new adventures and tasks are issued; the Quick Health Hospital, renowned for its fusion of magical healing and advanced medical tech; and the Lumina Library, a vast archive filled with ancient tomes and digital records alike. The grand corridors of the Citadel bustle with life, offering both the villagers and travelers a place to gather, seek aid, and discover the village's deeper secrets.",
     "directions": {
@@ -27,7 +27,9 @@
       "east": "quest_centre",
       "south": "entrance"
     },
-    "npcs": ["npc_jaehaerys"],
+    "npcs": [
+      "npc_jaehaerys"
+    ],
     "items": [],
     "enemies": []
   },
@@ -43,12 +45,12 @@
     "items": [],
     "enemies": []
   },
-  "lumina_libary": {
+  "lumina_library": {
     "id": "lumina_library",
     "name": "Lumina Library",
     "description": "The Lumina Library holds over 900,000 books, its shelves stretching far into the distance. Soft lights cast a gentle glow, creating a quiet, focused atmosphere. At its center is a large reading hall where visitors can study or explore the library's vast collection. From here, the library also serves as a crossroads, with pathways leading directly to the All Buy Market, the Magnus Citadel, and the Warrior’s Armory, connecting it to other important parts of the village.",
     "directions": {
-      "south": "magnus_citadel",
+      "south": "mag_citadel",
       "west": "warriors_armoury",
       "east": "all_buy_market"
     },
@@ -75,9 +77,11 @@
     "directions": {
       "north": "warriors_armoury",
       "south": "guard_tower",
-      "east": "magnus_citadel"
+      "east": "mag_citadel"
     },
-    "npcs": ["npc_vytrisa"],
+    "npcs": [
+      "npc_vytrisa"
+    ],
     "items": [],
     "enemies": []
   },
@@ -89,7 +93,9 @@
       "south": "herbalist_emporium",
       "east": "lumina_library"
     },
-    "npcs": ["npc_jordith"],
+    "npcs": [
+      "npc_jordith"
+    ],
     "items": [],
     "enemies": []
   },
@@ -102,7 +108,9 @@
       "south": "training_arena",
       "north": "all_buy_market"
     },
-    "npcs": ["npc_ashmyr"],
+    "npcs": [
+      "npc_ashmyr"
+    ],
     "items": [],
     "enemies": []
   },

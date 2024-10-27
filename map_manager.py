@@ -36,12 +36,15 @@ class MapManager:
                     print(f"{direction.capitalize()} --- {next_location_id['name']}")
                 else:
                     next_location = self.map_data.get(next_location_id)
-                    if next_location and next_location.get("hidden") and "required_items" in next_location:
-                        # Check if the player has the required item to reveal the hidden room
-                        if any(item in player.inventory for item in next_location['required_items']):
+                    if next_location:
+                        if next_location and next_location.get("hidden") and "required_items" in next_location:
+                            # Check if the player has the required item to reveal the hidden room
+                            if any(item in player.inventory for item in next_location['required_items']):
+                                print(f"{direction.capitalize()} --- {next_location['name']}")
+                        elif not next_location.get("hidden"):  # Display normal exits
                             print(f"{direction.capitalize()} --- {next_location['name']}")
-                    elif not next_location.get("hidden"):  # Display normal exits
-                        print(f"{direction.capitalize()} --- {next_location['name']}")
+                    else:
+                        print(f"Warning: No location data found for {next_location_id}")
 
         npc_ids = location.get('npcs', [])
 
@@ -75,6 +78,8 @@ class MapManager:
         """Move the player in a specified direction and handle inter-map transitions."""
         current_location = self.map_data[player.location_id]
         directions = current_location.get('directions', {})
+        print(f"Current location: {player.get_current_location()}")  # Print before moving
+
 
         if direction in directions:
             next_location_info = directions[direction]
@@ -97,6 +102,7 @@ class MapManager:
 
             # Handle normal movement within the same map (string)
             elif isinstance(next_location_info, str):
+                print(next_location_info)
                 next_location = self.map_data[next_location_info]
 
                 if next_location.get('hidden', False):

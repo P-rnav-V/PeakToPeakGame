@@ -59,7 +59,7 @@
   },
   "quest_bounty_002": {
     "name": "First Bounty",
-    "description": "Ashmyr the secretive has given you a very dangerous task!!. It is to find and hunt a dangerous individual in the mist. Ensure you complete this bounty because who knows what Ashmyr may do if you dont...",
+    "description": "Ashmyr the secretive has given you a very dangerous task! It is to find and hunt a dangerous individual in the mist. Ensure you complete this bounty because who knows what Ashmyr may do if you don't...",
     "objectives": [
       {
         "type": "enemy",
@@ -78,7 +78,7 @@
   },
   "quest_herb_002": {
     "name": "Whisperleaf Retrieval",
-    "description": "The Great herbalist Vytrisa Qrtiz wants you to retrieve the rare Whisperleaf herb from the mist zone.",
+    "description": "The great herbalist Vytrisa Qrtiz wants you to retrieve the rare Whisperleaf herb from the mist zone.",
     "objectives": [
       {
         "type": "fetch",
@@ -95,7 +95,7 @@
   },
   "quest_laserStone": {
     "name": "Mythical Laser Stone Retrieval",
-    "description": "Jordith Grimmervale wants you to get a rare but powerful mythic laser stone from the mist zone, this will help Jordith create weapons which harness the power of energy",
+    "description": "Jordith Grimmervale wants you to retrieve a rare but powerful mythical laser stone from the mist zone. This will help Jordith create weapons that harness the power of energy.",
     "giver_npc": "npc_jordith",
     "objectives": [
       {
@@ -117,7 +117,7 @@
   },
   "quest_bounty_003": {
     "name": "Second Bounty",
-    "description": "The Great Warlord Jaehaerys II Baratheon the Mighty has given you a royal task to find and eleminate a person called 'Targaryen' Who is responsible for killing two elder villagers. Targaryen apparently resides in the mist zone which is where you will likley find him. Be warned! he is said to be extremely efficient in combat.",
+    "description": "The great warlord Jaehaerys II Baratheon the Mighty has given you a royal task: to find and eliminate a person called 'Targaryen,' who is responsible for killing two elder villagers. Targaryen apparently resides in the mist zone, where you will likely find him. Be warned! He is said to be extremely skilled in combat.",
     "objectives": [
       {
         "type": "kill",
