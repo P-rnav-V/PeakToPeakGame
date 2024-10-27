@@ -6,18 +6,20 @@ class QuestManager:
         try:
             with open(quest_data_file, 'r', encoding='utf-8') as file:
                 self.quests = json.load(file)
+                print(self.quests)
         except FileNotFoundError:
             print(f"Error: Quest file not found at {quest_data_file}")
         except json.JSONDecodeError:
             print(f"Error: Failed to decode quests from {quest_data_file}")
 
     def get_quest_by_id(self, quest_id):
-        """Retrieve a quest by its ID."""
-        # Iterate over the values (quests) instead of keys (quest IDs)
-        for quest_key, quest in self.quests.items():
-            if quest_key == quest_id:
-                return quest
-        return None  # Return None if the quest is not found
+        """Retrieve a quest by its ID from available or completed quests."""
+
+        for quest in self.quests:
+            if quest == quest_id:
+                return self.quests[quest]
+        print(f"Quest with ID {quest_id} not found.")
+        return None
 
     def activate_quest(self, quest_id, player):
         """Activate a quest and add it to the player's active quests."""

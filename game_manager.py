@@ -8,7 +8,7 @@ class GameManager:
         self.quest_manager = quest_manager
         self.map_manager = map_manager
 
-    def process_command(self, player, command):
+    def process_command(self, player, quest_manager, command):
         """Process player commands and route to appropriate handlers."""
         command = command.lower()
         if command.startswith('go '):
@@ -17,7 +17,7 @@ class GameManager:
 
         elif command.startswith('talk to'):
             npc_name = command.replace('talk to', '').strip()
-            self.talk_to_npc(npc_name, player)
+            self.talk_to_npc(npc_name, player, quest_manager)
 
         elif command.startswith("kill"):
             enemy_type = command[len("kill "):].strip()
@@ -46,30 +46,28 @@ class GameManager:
             print("Unrecognized command.")
 
     def kill_enemy(self, player, enemy_type):
-        """Simulate killing an enemy and update quest progress."""
+        """Handles enemy defeat and updates quest progress."""
         print(f"Player defeated a {enemy_type}!")
-        print(f"Loaded quests: {player.quests}")
 
-        # Check if any active quest requires this enemy type to be killed
-        for quest_id in player.quests['active_quests']:
-            quest = self.quest_manager.get_quest_by_id(quest_id)
-            print(f"Checking quest: {quest}")
-
-            # Loop through the objectives of the quest to check for kill type objectives
+        # Check if any active quest involves killing this type of enemy
+        for quest in player.quests['active_quests']:
             for objective in quest.get('objectives', []):
                 if objective['type'] == 'kill' and objective['target'] == enemy_type:
+                    # Increment the progress for this quest objective
                     objective['progress'] += 1
                     print(
-                        f"Progress for '{quest['name']}': {objective['progress']}/{objective['amount']} {enemy_type} killed.")
+                        f"Updated quest '{quest['name']}': Killed {objective['progress']} / {objective['amount']} {enemy_type}(s).")
 
-                    # Check if the quest is ready for completion
-                    if self.quest_manager.check_quest_objectives_met(quest_id):
-                        print(f"Quest '{quest['name']}' is ready to be handed in.")
-                    player.save()
-                    return  # Exit after updating the quest
+                    # Check if the objective is completed
+                    if objective['progress'] >= objective['amount']:
+                        print(f"Objective for quest '{quest['name']}' completed!")
+                    else:
+                        print(f"Objective still in progress for quest '{quest['name']}'.")
+                    player.save()  # Save progress after updating the quest
+                    return
 
-        # If no quest was updated, it's just a regular enemy kill
-        print(f"{enemy_type} defeated, but no quest requires it.")
+        # If no quest is found that matches the enemy type, print a message
+        print(f"No active quest requires killing a {enemy_type}.")
 
     def get_closest_npc_name(self, npc_name, npc_list):
         """Return the NPC name that most closely matches the player's input."""
@@ -90,7 +88,9 @@ class GameManager:
 
         return None
 
-    def talk_to_npc(self, npc_name, player):
+    def talk_to_npc(self, npc_name, player, quest_manager):
+        """Initiates dialogue with an NPC based on the player's current location."""
+
         # Filter NPCs based on the player's current location
         available_npcs = [npc for npc in self.npc_list if npc.location_id == player.location_id]
 
@@ -98,8 +98,14 @@ class GameManager:
         closest_npc_name = self.get_closest_npc_name(npc_name, available_npcs)
 
         if closest_npc_name:
+            # Find the NPC object that matches the closest name
             matched_npc = next(npc for npc in available_npcs if closest_npc_name.lower() == npc.name.lower())
-            self.dialogue_manager.start_conversation(matched_npc, player, self.quest_manager)
+
+            # Get the dialogue ID for the matched NPC
+            dialogue_id = matched_npc.dialogue_id
+
+            # Start conversation by passing the dialogue_id instead of the NPC name
+            self.dialogue_manager.start_conversation(dialogue_id, player, quest_manager)
         else:
             print(f"No NPC named '{npc_name}' found here.")
 

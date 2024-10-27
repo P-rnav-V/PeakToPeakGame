@@ -10,9 +10,6 @@ import json
 dialogue_manager = DialogueManager('assets/dialogue.json')
 player = Player()
 quest_manager = QuestManager()
-
-
-player.quest_manager = quest_manager
 map_manager = MapManager(player.current_map)
 
 with open('assets/npcs.json', 'r') as npc_file:
@@ -32,6 +29,6 @@ if player:
     while True:
         command = input("Enter command (e.g., 'go north', 'talk to NPC'): ")
         print()
-        game_manager.process_command(player, command)
+        game_manager.process_command(player, quest_manager, command, )
 else:
     print("Error: Player data could not be loaded.")

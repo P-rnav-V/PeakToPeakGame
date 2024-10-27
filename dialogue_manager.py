@@ -1,102 +1,116 @@
-import json, os
+import json
 
 
 class DialogueManager:
     def __init__(self, dialogue_file):
+        # Load the dialogue data from the provided JSON file
         with open(dialogue_file, 'r', encoding='utf-8') as file:
             self.dialogue_data = json.load(file)
-        self.history = []  # To keep track of visited branches
 
-    def start_conversation(self, npc, player, quest_manager):
-        # Get the dialogue for the specified NPC
-        self.history = []
-        dialogue_id = npc.dialogue_id
-        dialogue = self.dialogue_data[dialogue_id]
+    def get_npc_dialogue(self, npc_name):
+        """Fetch the dialogue for a given NPC by name."""
+        return self.dialogue_data.get(f"dialogue_{npc_name}", None)
 
-        # Display the greeting
-        print(f'{npc.name}: {dialogue['greeting']}')
-        self.display_options(dialogue['options'], dialogue['branches'], player, npc, quest_manager)
+    def start_conversation(self, dialogue_id, player, quest_manager):
+        """Starts a conversation based on the given dialogue ID and stays in the loop until farewell."""
+        npc_dialogue = self.dialogue_data.get(dialogue_id)
 
-    def display_options(self, options, branches, player, npc, quest_manager):
-        visible_options = []
-        visible_idx = 1
+        if not npc_dialogue:
+            print(f"No dialogue found for '{dialogue_id}'.")
+            return
 
-        # Loop through each dialogue option
-        for option in options:
-            if 'conditional' in option:
-                # Extract the quest ID and the required state (inactive, active, complete)
-                quest_id = option['conditional'].replace('_inactive', '').replace('_active', '').replace('_complete',
-                                                                                                         '')
-                quest_status = player.get_quest_status(
-                    quest_id)  # Get the quest status using the method from player_manager
+        # Print the NPC greeting and start the conversation loop
+        print(f"{npc_dialogue['greeting']}")
 
-                # Debugging the conditionals
-                print(f"Checking status for quest: {quest_id}")
-                print(f"Quest status: {quest_status}")
+        # Stay in dialogue loop until farewell option is chosen
+        self.dialogue_loop(npc_dialogue['options'], npc_dialogue.get('branches', {}), player, quest_manager)
 
-                # Handle quest offer (inactive), quest in progress (active), and quest completion (complete)
-                if 'inactive' in option['conditional'] and quest_status == 'inactive':
-                    print(f"{visible_idx}. {option['text']}")
-                    visible_options.append(option)
-                    visible_idx += 1
+    def dialogue_loop(self, options, branches, player, quest_manager):
+        """Keep showing dialogue options until a farewell option is chosen."""
+        while True:
+            visible_options = []
+            visible_idx = 1
 
-                elif 'active' in option['conditional'] and quest_status == 'active':
-                    print(f"{visible_idx}. {option['text']}")
-                    visible_options.append(option)
-                    visible_idx += 1
+            # Loop through each dialogue option
+            for option in options:
+                if 'conditional' in option:
+                    quest_id, status = self.parse_conditional(option['conditional'])
+                    quest_status = player.get_quest_status(quest_id)
 
-                elif 'complete' in option['conditional'] and quest_status == 'complete':
-                    print(f"{visible_idx}. {option['text']}")
-                    visible_options.append(option)
-                    visible_idx += 1
+                    # If the player's quest status doesn't match the condition, skip the option
+                    if quest_status != status:
+                        continue
 
-            else:
-                # Display the option if no condition is present
+                # Display the option
                 print(f"{visible_idx}. {option['text']}")
                 visible_options.append(option)
                 visible_idx += 1
 
-        # Wait for player input
-        print()
-        choice = input("\nChoose an option by typing the corresponding number: ")
-        print()
+            # Wait for player input
+            choice = input("\nChoose an option by typing the corresponding number: ")
 
-        try:
-            selected_option = visible_options[int(choice) - 1]  # Get the option by index
-        except (IndexError, ValueError):
-            print("Invalid choice. Please select a valid option.")
-            return self.display_options(options, branches, player, npc, quest_manager)
+            try:
+                selected_option = visible_options[int(choice) - 1]  # Get the selected option by index
+            except (IndexError, ValueError):
+                print("Invalid choice. Please select a valid option.")
+                continue  # Re-display options if input is invalid
 
-        # Handle quest-related options
-        if 'give_quest' in selected_option:
-            quest_id = selected_option['give_quest']
-            print(f"Activating quest with ID: {quest_id}")  # Now it’s safe to print quest_id
-            quest_manager.activate_quest(quest_id, player)
+            # Handle give_quest if the option has it
+            if 'give_quest' in selected_option:
+                quest_id = selected_option['give_quest']
+                self.give_quest(quest_id, player, quest_manager)
 
-        if 'complete_quest' in selected_option:
-            quest_id = selected_option['complete_quest']
-            print(f"Completing quest with ID: {quest_id}")  # Print the quest_id safely
+            # Handle complete_quest if the option has it
+            if 'complete_quest' in selected_option:
+                quest_id = selected_option['complete_quest']
+                self.complete_quest(quest_id, player, quest_manager)
 
-            # Check if the quest is complete
-            quest_complete = quest_manager.check_quest_objectives_met(quest_id)
+            # Print the response if it exists
+            if 'response' in selected_option:
+                print(f"\n{selected_option['response']}")
 
-            if quest_complete:
-                quest_manager.complete_quest(quest_id, player)
-                try:
-                    print(f"{npc.name}: {selected_option['response']}")  # Print completion response
-                except KeyError:
-                    pass
-                # Handle the 'next' branch transition if it exists
-                if 'next' in selected_option:
-                    next_branch = branches[selected_option['next']]
-                    print(f"{npc.name}: {next_branch['response']}")  # Print the response from the next branch
-                    return self.display_options(next_branch['options'], branches, player, npc,
-                                                quest_manager)  # Proceed to next options
+            # Handle the 'next' field if it exists (move to a new branch)
+            if 'next' in selected_option:
+                next_branch = branches[selected_option['next']]
+                if "response" in next_branch:
+                    print(f"\n{next_branch['response']}")
+                options = next_branch['options']  # Update options to the new branch
+                continue  # Continue the loop with new options
+
+            # Handle 'farewell' if present
+            if selected_option.get('farewell', False):
+                print("--- END DIALOG ---")
+                break  # Exit the loop and end the conversation
+
+    def parse_conditional(self, conditional):
+        """Parse the conditional into quest_id and status ('inactive', 'active', 'complete')."""
+        if '_inactive' in conditional:
+            return conditional.replace('_inactive', ''), 'inactive'
+        elif '_active' in conditional:
+            return conditional.replace('_active', ''), 'active'
+        elif '_complete' in conditional:
+            return conditional.replace('_complete', ''), 'complete'
+        return None, None  # If no conditional is found
+
+    def give_quest(self, quest_id, player, quest_manager):
+        """Gives a quest to the player."""
+        # Check if the player already has the quest
+        if player.has_active_quest(quest_id, quest_manager):
+            print(f"Quest '{quest_id}' is already active.")
+        else:
+            # Activate the quest for the player
+            player.activate_quest(quest_id, quest_manager)
+            print(f"Quest '{quest_id}' has been added to your quest log.")
+
+    def complete_quest(self, quest_id, player, quest_manager):
+        """Completes a quest for the player if they meet the requirements."""
+        # Check if the player has the quest and meets the requirements
+        if player.has_active_quest(quest_id, quest_manager):
+            if player.check_quest_completion(quest_id):
+                # Complete the quest and move it to completed quests
+                player.complete_quest(quest_id)
+                print(f"Quest '{quest_id}' has been completed!")
             else:
-                print(f"{npc.name}: You haven't completed the objectives yet.")
-            return
-
-        # Print the response if it exists
-        if 'response' in selected_option:
-            print(f'{npc.name}: {selected_option["response"]}')
-
+                print(f"You haven't completed the objectives for quest '{quest_id}' yet.")
+        else:
+            print(f"Quest '{quest_id}' is not active.")

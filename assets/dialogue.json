@@ -12,7 +12,7 @@
       },
       {
         "text": "Got a job for me?",
-        "response": "Yes actually, let me offer you a job.",
+        "response": "The mists hide many dangers, but none so troubling as the bandits lurking just beyond the village.",
         "conditional": "quest_bounty_001_inactive",
         "next": "offer_quest"
       },
@@ -23,7 +23,7 @@
       },
       {
         "text": "I have returned with the bounty.",
-        "response": "Ah, so you've completed the job. Let's see what you've got.",
+        "response": "Back already? Good. You’ve got the look of someone who’s been through a fight. The bandits won’t be troubling anyone for a while, then. Well done.",
         "conditional": "quest_bounty_001_complete",
         "next": "complete_quest"
       },
@@ -35,27 +35,26 @@
     ],
     "branches": {
       "offer_quest": {
-        "response": "There’s a bounty on a real nasty character hiding in the mists. You want it?",
+        "response": "They’ve become a plague on travelers, and it's time someone put an end to it. I could do it, but my fighting days are behind me. If you’ve got the courage, take them down. Two bandits—nothing more, nothing less.",
         "options": [
           {
             "text": "I’ll take the bounty.",
-            "response": "Good. Return to me when the job’s done.",
+            "response": "Good. The mists will cloud your vision, but keep your senses sharp. These bandits are cunning and dangerous. When it’s done, return to me. We’ll talk rewards.",
             "give_quest": "quest_bounty_001",
             "farewell": true
           },
           {
             "text": "I’m not ready yet.",
-            "response": "Then we have nothing more to discuss for now.",
+            "response": "Heh, not everyone’s made for hunting bandits. Keep your head low if you plan to wander the mists, though. Those bandits are still out there.",
             "farewell": true
           }
         ]
       },
       "complete_quest": {
-        "response": "Excellent work, you've earned your reward.",
         "options": [
           {
-            "text": "Thank you.",
-            "response": "Good luck on your next journey.",
+            "text": "I believe a compensation's in order?",
+            "response": "Ah, yes. Here’s your share. You’ve earned it. And if you ever need someone to share a fire and stories, you know where to find me.",
             "complete_quest": "quest_bounty_001",
             "farewell": true
           }
@@ -76,7 +75,7 @@
       },
       {
         "text": "Do you need help with anything?",
-        "response": "There’s a rare herb out there in the mists, called a healroot. The core ingredient of any potent healing potion. Not many make it back after looking for it. You want to try?",
+        "response": "I’m running low on healroot, a vital herb I need to brew my healing potions. The problem is, it only grows deep within the mist—dangerous territory.",
         "conditional": "quest_herb_001_inactive",
         "next": "offer_quest"
       },
@@ -100,27 +99,27 @@
     ],
     "branches": {
       "offer_quest": {
-        "response": "The herb grows in the deepest part of the mists. Be careful.",
+        "response": "Without it, many will go untreated. Could you retrieve some for me? It won’t be easy, but the village needs it.",
         "options": [
           {
             "text": "I’ll find it.",
-            "response": "Good luck, traveler.",
+            "response": "Oh, thank you! You don’t know how much this means to me, and to the villagers. Please, be careful. The mists can play tricks on you, but the healroot should be easy to spot. Return quickly, and I’ll prepare a potion for you.",
             "give_quest": "quest_herb_001",
             "farewell": true
           },
           {
             "text": "That sounds too dangerous.",
-            "response": "Then perhaps it’s not your time to learn.",
+            "response": "I understand. The mists aren’t for everyone. But if you change your mind, the village could really use your help.",
             "farewell": true
           }
         ]
       },
       "complete_quest": {
-        "response": "You’ve done well. This will help more than you know.",
+        "response": "You’re back! And you’ve brought the healroot! Oh, thank you—this will make all the difference. The villagers will be relieved.",
         "options": [
           {
-            "text": "Thank you.",
-            "response": "Take this as a token of my gratitude.",
+            "text": "About that reward you've mentioned...",
+            "response": "Of course, here’s what I promised. A little gold and a healing potion, crafted fresh from the root you brought. Stay safe out there, and know that you’ve done a great service for the village.",
             "complete_quest": "quest_herb_001",
             "farewell": true
           }
@@ -141,7 +140,7 @@
       },
       {
         "text": "Got any jobs for me?",
-        "response": "There is an ore deposit just on the outskirts of the village, in the mist zone, but the last crew didn’t come back.",
+        "response": "I need fresh ore if I’m going to keep this forge running, but the only source is out in the mist zone.",
         "conditional": "quest_ore_001_inactive",
         "next": "offer_quest"
       },
@@ -165,17 +164,17 @@
     ],
     "branches": {
       "offer_quest": {
-        "response": "The mist is dangerous, but the reward is worth it. You in?",
+        "response": "Dangerous place, that. The last crew didn’t return. I could use someone willing to take the risk and fetch me some ore. What do you say?",
         "options": [
           {
             "text": "I’ll get the ore.",
-            "response": "Good. Don’t come back empty-handed.",
+            "response": "Good. Don’t keep me waiting. The sooner you return with the ore, the sooner I can get back to work. Watch your back out there—this task is no small thing.",
             "give_quest": "quest_ore_001",
             "farewell": true
           },
           {
             "text": "That sounds dangerous.",
-            "response": "Then get out of my forge.",
+            "response": "Hmph, I don’t blame you. The mist isn’t a place for the faint of heart. But without ore, this forge will fall silent soon enough.",
             "farewell": true
           }
         ]

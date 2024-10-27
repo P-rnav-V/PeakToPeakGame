@@ -4,16 +4,20 @@ import sys
 
 class Player:
     def __init__(self, player_data_path='assets/player_data.json'):
-        self.id = None
-        self.name = ""
+        self.id = "player"
+        self.name = "Oskar"
         self.level = 1
         self.experience = 0
-        self.gold = 0
-        self.stats = {}
+        self.gold = 50
+        self.stats = {
+            "health": 100,
+            "mana": 50,
+            "strength": 10
+        }
         self.inventory = []
         self.equipment = {}
-        self.location_id = None
-        self.current_map = ""
+        self.location_id = "village_entrance"
+        self.current_map = "assets/maps/mapSouth.json"
 
         # Initialize quests as an empty dictionary before loading player data
         self.quests = {
@@ -93,27 +97,17 @@ class Player:
             print(f"Quest {quest_id} added to active quests.")
 
     def get_quest_status(self, quest_id):
-        """Returns the quest status (inactive, active, complete, handed in) for the given quest ID."""
-        print(f"Checking status for quest: {quest_id}")
+        """Returns the quest status (inactive, active, complete) for the given quest ID."""
         for quest in self.quests['active_quests']:
             if quest['id'] == quest_id:
+                # Check if the quest is fully completed but not handed in yet
                 if all(obj['progress'] >= obj['amount'] for obj in quest['objectives']):
-                    print(f"Quest {quest_id} is complete")
-                    return 'complete'  # Quest is complete
-                print(f"Quest {quest_id} is active")
-                return 'active'  # Quest is still in progress
+                    return 'complete'
+                return 'active'
         for quest in self.quests['completed_quests']:
             if quest['id'] == quest_id:
-                print(f"Quest {quest_id} is handed in (completed)")
-                return 'handed_in'  # Quest was completed and handed in
-        print(f"Quest {quest_id} is inactive")
+                return 'handed_in'  # Optional state if you want to distinguish between completed and handed in quests
         return 'inactive'  # Quest not started yet
-
-    def complete_quest(self, quest_id):
-        if quest_id in self.quests['active_quests']:
-            self.quests['active_quests'].remove(quest_id)
-            self.quests['completed_quests'].append(quest_id)
-            print(f"Quest {quest_id} completed.")
 
     # Methods for inventory management
     def add_item_to_inventory(self, item):
@@ -209,3 +203,53 @@ class Player:
         """Handle player's death."""
         print("You have succumbed to the mist...")
         sys.exit()
+
+    def has_active_quest(self, quest_id, quest_manager):
+        """Check if the player has a given quest in their active quests."""
+        return any(quest['id'] == quest_id for quest in self.quests['active_quests'])
+
+    def activate_quest(self, quest_id, quest_manager):
+        """Activate a quest and add it to the player's active quests using the QuestManager."""
+        # Retrieve the quest from the quest manager
+        quest = quest_manager.get_quest_by_id(quest_id)
+
+        if quest is None:
+            print(f"Quest with ID {quest_id} not found in QuestManager.")
+            return  # Exit early if the quest doesn't exist
+
+        # Ensure the quest has an 'id' field
+        quest['id'] = quest_id  # Explicitly set the quest ID
+
+        # Add the quest to active quests
+        quest['status'] = 'active'
+        self.quests['active_quests'].append(quest)
+        self.save()  # Save the player state
+        print(f"Quest '{quest['name']}' activated for the player.")
+
+    def check_quest_completion(self, quest_id):
+        """Check if the player has completed the objectives for a given quest."""
+        for quest in self.quests['active_quests']:
+            if quest['id'] == quest_id:
+                # Check if all objectives are completed
+                return all(obj['progress'] >= obj['amount'] for obj in quest['objectives'])
+        return False
+
+    def get_quest_by_id(self, quest_id, quest_manager):
+        """Retrieve a quest by its ID from the global quest pool (or quest manager)."""
+        quest = quest_manager.get_quest_by_id(quest_id)
+
+        if quest:
+            return quest
+        else:
+            print(f"Quest with ID {quest_id} not found.")
+            return None
+
+    def complete_quest(self, quest_id):
+        """Mark a quest as complete and move it to completed quests."""
+        for quest in self.quests['active_quests']:
+            if quest['id'] == quest_id:
+                quest['status'] = 'complete'
+                self.quests['completed_quests'].append(quest)
+                self.quests['active_quests'].remove(quest)
+                self.save()  # Save the player state
+                break

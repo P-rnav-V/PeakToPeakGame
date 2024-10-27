@@ -1,26 +1,27 @@
 {
-    "id": "player_001",
+    "id": "player",
     "name": "Oskar",
     "level": 1,
     "experience": 0,
-    "gold": 1200,
+    "gold": 50,
     "stats": {
         "health": 100,
         "mana": 50,
         "strength": 10
     },
     "inventory": [
+        "healroot",
         "ore"
     ],
-    "equipment": [],
-    "location_id": "blacksmith_forge_interior",
+    "equipment": {},
+    "location_id": "tavern_interior",
     "current_map": "assets/maps/mapSouth.json",
     "quests": {
         "active_quests": [
             {
                 "id": "quest_ore_001",
                 "name": "Ore Retrieval",
-                "description": "Retrieve some ore for Garron",
+                "description": "Garron, the village blacksmith, needs a fresh supply of ore to continue his work. There\u2019s an ore deposit on the outskirts of the village, but the mist is dangerous, and the last crew sent to gather it never returned. Garron is trusting you to retrieve the ore and return safely so he can continue forging weapons and tools for the villagers.",
                 "giver_npc": "npc_garron",
                 "objectives": [
                     {
@@ -35,6 +36,22 @@
                 "status": "active"
             }
         ],
-        "completed_quests": []
+        "completed_quests": [
+            {
+                "id": "quest_bounty_001",
+                "name": "Bandit Hunt",
+                "description": "Kirill, a man with a mysterious past as a wanderer, mercenary, and hunter, has taken an interest in the bandits lurking in the mists. He\u2019s tasked you with tracking down and eliminating two of these dangerous criminals, a task he might have done himself in years past. The mist is treacherous, and the bandits are cunning, but with Kirill\u2019s experience guiding you, success could mean a well-earned reward.\n\n",
+                "giver_npc": "npc_kirill",
+                "objectives": [
+                    {
+                        "type": "kill",
+                        "target": "bandit",
+                        "amount": 2,
+                        "progress": 2
+                    }
+                ],
+                "status": "complete"
+            }
+        ]
     }
 }

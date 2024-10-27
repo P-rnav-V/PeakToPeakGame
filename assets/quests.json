@@ -1,7 +1,7 @@
 {
   "quest_bounty_001": {
     "name": "Bandit Hunt",
-    "description": "Track down and defeat the bandit lurking in the mist.",
+    "description": "Kirill, a man with a mysterious past as a wanderer, mercenary, and hunter, has taken an interest in the bandits lurking in the mists. He’s tasked you with tracking down and eliminating two of these dangerous criminals, a task he might have done himself in years past. The mist is treacherous, and the bandits are cunning, but with Kirill’s experience guiding you, success could mean a well-earned reward.\n\n",
     "giver_npc": "npc_kirill",
     "objectives": [
       {
@@ -21,7 +21,7 @@
   },
   "quest_herb_001": {
     "name": "Medicinal Worries",
-    "description": "Placeholder for now",
+    "description": "Reina, the village healer, is in desperate need of a rare herb known as healroot, found deep in the mists. Without this vital herb, she won’t be able to create the potions needed to heal the sick. Venture into the mist and retrieve the healroot to ensure the village’s supply of healing potions is restored.\n\n",
     "giver_npc": "npc_reina",
     "objectives": [
       {
@@ -39,7 +39,7 @@
   },
   "quest_ore_001": {
     "name": "Ore Retrieval",
-    "description": "Retrieve some ore for Garron",
+    "description": "Garron, the village blacksmith, needs a fresh supply of ore to continue his work. There’s an ore deposit on the outskirts of the village, but the mist is dangerous, and the last crew sent to gather it never returned. Garron is trusting you to retrieve the ore and return safely so he can continue forging weapons and tools for the villagers.",
     "giver_npc": "npc_garron",
     "objectives": [
       {
