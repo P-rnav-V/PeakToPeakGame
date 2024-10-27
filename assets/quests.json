@@ -36,5 +36,19 @@
       "items": ["health_potion"]
     },
     "status": "inactive"
+  },
+  "quest_ore_001": {
+    "name": "Ore Retrieval",
+    "description": "Retrieve some ore for Garron",
+    "giver_npc": "npc_garron",
+    "objectives": [
+      {
+        "type": "fetch",
+        "items": ["ore"],
+        "amount": 1,
+        "progress": 0
+      }
+    ],
+    "status": "inactive"
   }
 }

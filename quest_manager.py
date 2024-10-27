@@ -1,23 +1,63 @@
 import json
 
+
 class QuestManager:
     def __init__(self, quest_data_file='assets/quests.json'):
-        with open(quest_data_file, 'r', encoding='utf-8') as file:
-            self.quests = json.load(file)
+        try:
+            with open(quest_data_file, 'r', encoding='utf-8') as file:
+                self.quests = json.load(file)
+        except FileNotFoundError:
+            print(f"Error: Quest file not found at {quest_data_file}")
+        except json.JSONDecodeError:
+            print(f"Error: Failed to decode quests from {quest_data_file}")
 
     def get_quest_by_id(self, quest_id):
-        """Retrieve quest details by quest_id."""
-        if quest_id in self.quests:
-            return self.quests[quest_id]
-        print(f"Quest with id {quest_id} not found.")
-        return None
+        """Retrieve a quest by its ID."""
+        # Iterate over the values (quests) instead of keys (quest IDs)
+        for quest_key, quest in self.quests.items():
+            if quest_key == quest_id:
+                return quest
+        return None  # Return None if the quest is not found
 
     def activate_quest(self, quest_id, player):
         """Activate a quest and add it to the player's active quests."""
-        if quest_id not in player.quests['active_quests'] and quest_id not in player.quests['completed_quests']:
-            player.quests['active_quests'].append(quest_id)
-            print(f"Quest '{quest_id}' activated!")
-            player.save()
+
+        # Retrieve the quest by its ID from the quest manager
+        quest = self.get_quest_by_id(quest_id)
+
+        # Ensure the quest is found
+        if quest is None:
+            print(f"Quest with ID {quest_id} not found.")
+            return  # Exit early if the quest doesn't exist
+
+        # Ensure the quest has an id before activating it
+        quest['id'] = quest_id  # Explicitly assign the quest_id to the quest
+
+        # Debugging: Print current active quests before adding the new one
+        print(f"Before adding: Current active quests: {[q['id'] for q in player.quests['active_quests']]}")
+
+        # Check if the quest is already active in the player's active quests
+        for q in player.quests['active_quests']:
+            if q['id'] == quest_id:
+                print(f"Quest '{quest_id}' is already active. Skipping activation.")
+                return  # Prevent duplicate quest activation
+
+        # Check if the quest is already completed
+        for q in player.quests['completed_quests']:
+            if q['id'] == quest_id:
+                print(f"Quest '{quest_id}' has already been completed. Skipping activation.")
+                return  # Prevent reactivating a completed quest
+
+        # Set the quest status to 'active' and add it to the player's active quests
+        quest['status'] = "active"
+        player.quests['active_quests'].append(quest)
+
+        # Debugging: Print active quests after adding the new one
+        print(f"After adding: Current active quests: {[q['id'] for q in player.quests['active_quests']]}")
+
+        # Save the player's data after updating quests
+        player.save()
+        print(f"Quest '{quest['name']}' activated successfully for the player.")
 
     def check_quest_objectives_met(self, quest_id):
         """Check if the player has met all the objectives of a quest."""
@@ -40,5 +80,4 @@ class QuestManager:
         if quest_id in player.quests['active_quests']:
             player.quests['active_quests'].remove(quest_id)
             player.quests['completed_quests'].append(quest_id)
-            print(f"Quest '{quest_id}' marked as complete.")
             player.save()

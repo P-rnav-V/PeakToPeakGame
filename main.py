@@ -9,14 +9,20 @@ import json
 # Initialize DialogueManager and QuestManager
 dialogue_manager = DialogueManager('assets/dialogue.json')
 player = Player()
-quest_manager = QuestManager('assets/quests.json')
+quest_manager = QuestManager()
+
 
 player.quest_manager = quest_manager
 map_manager = MapManager(player.current_map)
 
 with open('assets/npcs.json', 'r') as npc_file:
     npc_data = json.load(npc_file)
-    npc_list = {npc_id: NPC(npc) for npc_id, npc in npc_data.items()}
+
+npc_list = []
+for npc_id, npc_info in npc_data.items():
+    npc_list.append(NPC(npc_info))
+
+
 
 if player:
     game_manager = GameManager(npc_list, dialogue_manager, quest_manager, map_manager)
@@ -25,6 +31,7 @@ if player:
     # Main game loop
     while True:
         command = input("Enter command (e.g., 'go north', 'talk to NPC'): ")
+        print()
         game_manager.process_command(player, command)
 else:
     print("Error: Player data could not be loaded.")

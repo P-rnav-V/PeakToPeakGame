@@ -1,29 +1,28 @@
 import json
 import sys
 
-from quest_manager import QuestManager
-
 
 class Player:
     def __init__(self, player_data_path='assets/player_data.json'):
-        self.load(player_data_path)
-        self.player_data_path = player_data_path
+        self.id = None
+        self.name = ""
+        self.level = 1
+        self.experience = 0
+        self.gold = 0
+        self.stats = {}
+        self.inventory = []
+        self.equipment = {}
+        self.location_id = None
+        self.current_map = ""
 
-    # Method to export player data for saving
-    def to_dict(self):
-        return {
-            'id': self.id,
-            'name': self.name,
-            'level': self.level,
-            'experience': self.experience,
-            'gold': self.gold,
-            'stats': self.stats,
-            'inventory': self.inventory,
-            'equipment': self.equipment,
-            'location_id': self.location_id,
-            'current_map': self.current_map,
-            'quests': self.quests
+        # Initialize quests as an empty dictionary before loading player data
+        self.quests = {
+            "active_quests": [],
+            "completed_quests": []
         }
+
+        self.player_data_path = player_data_path
+        self.load(player_data_path)  # Load player data
 
     def save(self):
         """Save the player's data to the file."""
@@ -39,71 +38,76 @@ class Player:
             "location_id": self.location_id,
             "current_map": self.current_map,
             "quests": {
-                "active_quests": [],
+                "active_quests": [self.format_quest_for_save(q) for q in self.quests['active_quests']],
                 "completed_quests": self.quests['completed_quests']
             }
         }
 
-        # Save quest progress
-        for quest_id in self.quests['active_quests']:
-            quest = self.quest_manager.get_quest_by_id(quest_id)
-            quest_data = {
-                "id": quest_id,
-                "name": quest["name"],
-                "objectives": quest["objectives"],  # Saving objectives and progress
-                "status": quest["status"]
-            }
-            player_data['quests']['active_quests'].append(quest_data)
-            print(f"Saving progress for quest '{quest_id}': {quest['objectives']}")
-
-        try:
-            with open(self.player_data_path, 'w') as file:
-                json.dump(player_data, file, indent=4)  # Save player_data here
-                print("Player data saved successfully.")
-        except Exception as e:
-            print(f"Failed to save player data: {e}")
+        with open(self.player_data_path, 'w') as file:
+            json.dump(player_data, file, indent=4)
+        print("Player data saved successfully.")
 
     def load(self, player_data_path):
-        with open(player_data_path, 'r') as file:
-            player_data = json.load(file)
+        """Loads the player's data from a JSON file."""
+        try:
+            with open(player_data_path, 'r') as file:
+                data = json.load(file)
 
-        self.id = player_data['id']
-        self.name = player_data['name']
-        self.level = player_data['level']
-        self.experience = player_data['experience']
-        self.gold = player_data['gold']
-        self.stats = player_data['stats']
-        self.inventory = player_data['inventory']
-        self.equipment = player_data['equipment']
-        self.location_id = player_data['location_id']
-        self.current_map = player_data['current_map']
+            # Load the basic player data
+            self.id = data.get('id', self.id)
+            self.name = data.get('name', self.name)
+            self.level = data.get('level', self.level)
+            self.experience = data.get('experience', self.experience)
+            self.gold = data.get('gold', self.gold)
+            self.stats = data.get('stats', self.stats)
+            self.inventory = data.get('inventory', [])
+            self.equipment = data.get('equipment', {})
+            self.location_id = data.get('location_id', self.location_id)
+            self.current_map = data.get('current_map', self.current_map)
 
-        # Load quest data
-        self.quests = {
-            "active_quests": [],
-            "completed_quests": player_data['quests']['completed_quests']
+            # Ensure quests are not duplicated when loaded
+            self.quests = {
+                "active_quests": data.get('quests', {}).get('active_quests', []),
+                "completed_quests": data.get('quests', {}).get('completed_quests', [])
+            }
+
+            print("Player data loaded successfully.")
+        except (FileNotFoundError, json.JSONDecodeError):
+            print(f"Error loading player data from {player_data_path}. Initializing with default values.")
+
+    def format_quest_for_save(self, quest):
+        """Prepare quest data for saving, ensuring the quest id is included."""
+        return {
+            "id": quest.get("id"),  # Ensure the quest id is saved
+            "name": quest["name"],
+            "description": quest["description"],
+            "giver_npc": quest.get("giver_npc", ""),
+            "objectives": quest["objectives"],
+            "status": quest["status"]
         }
-
-        self.quest_manager = QuestManager()
-
-        # Restore active quests and progress
-        for saved_quest in player_data['quests']['active_quests']:
-            quest_id = saved_quest['id']
-            quest = self.quest_manager.get_quest_by_id(quest_id)
-
-            # Restore quest objectives and progress from the saved data
-            quest['objectives'] = saved_quest['objectives']  # Restore objectives with progress
-            quest['status'] = saved_quest['status']
-            self.quests['active_quests'].append(quest_id)
-            print(f"Restoring progress for quest '{quest_id}': {quest['objectives']}")
-
-        print("Player data loaded successfully.")
 
     # Methods for managing quests
     def add_quest(self, quest_id):
         if quest_id not in self.quests['active_quests']:
             self.quests['active_quests'].append(quest_id)
             print(f"Quest {quest_id} added to active quests.")
+
+    def get_quest_status(self, quest_id):
+        """Returns the quest status (inactive, active, complete, handed in) for the given quest ID."""
+        print(f"Checking status for quest: {quest_id}")
+        for quest in self.quests['active_quests']:
+            if quest['id'] == quest_id:
+                if all(obj['progress'] >= obj['amount'] for obj in quest['objectives']):
+                    print(f"Quest {quest_id} is complete")
+                    return 'complete'  # Quest is complete
+                print(f"Quest {quest_id} is active")
+                return 'active'  # Quest is still in progress
+        for quest in self.quests['completed_quests']:
+            if quest['id'] == quest_id:
+                print(f"Quest {quest_id} is handed in (completed)")
+                return 'handed_in'  # Quest was completed and handed in
+        print(f"Quest {quest_id} is inactive")
+        return 'inactive'  # Quest not started yet
 
     def complete_quest(self, quest_id):
         if quest_id in self.quests['active_quests']:
@@ -117,21 +121,25 @@ class Player:
         self.inventory.append(item)
         print(f"{item} added to inventory.")
 
-        for quest_id in self.quests['active_quests']:
-            quest = self.quest_manager.get_quest_by_id(quest_id)
+        # Loop through active quests to check for fetch objectives
+        for quest in self.quests['active_quests']:
+            if quest is None:
+                print("Warning: Encountered None quest in active quests.")
+                continue  # Skip if the quest is None
 
-            for objective in quest['objectives']:
+            for objective in quest.get('objectives', []):
                 if objective['type'] == 'fetch' and item in objective['items']:
                     objective['progress'] += 1
                     print(
-                        f"Progress for quest '{quest['name']}': {objective['progress']}/{objective['amount']} {item} collected.")
-                    # Save player progress after quest is updated
-                    self.save()
+                        f"Progress for quest '{quest['name']}': {objective['progress']}/{objective['amount']} items collected.")
 
-                    # Check if the quest is ready to be completed
+                    # Check if the objective is complete
                     if objective['progress'] >= objective['amount']:
-                        print(f"Quest '{quest['name']}' is ready to be handed in.")
-                    return  # Exit after updating the first relevant quest
+                        print(f"Objective for '{quest['name']}' completed!")
+                        # You can add additional logic here to mark the quest as completed
+
+        # After updating quest progress, save the player data
+        self.save()
 
     def remove_item(self, item):
         if item in self.inventory:
@@ -168,26 +176,25 @@ class Player:
         # Display active quests
         if self.quests['active_quests']:
             print("\nActive Quests:")
-            for quest_id in self.quests['active_quests']:
-                quest = self.quest_manager.get_quest_by_id(quest_id)
+            for quest in self.quests['active_quests']:
+                # Ensure we print the quest only once
                 print(f"- {quest['name']}: {quest['description']}")
-                # Show objective progress
                 for objective in quest['objectives']:
-                    if objective['type'] == 'kill':
-                        print(
-                            f"  Objective: Kill {objective['amount']} {objective['target']} (Progress: {objective['progress']}/{objective['amount']})")
-                    elif objective['type'] == 'fetch':
+                    obj_type = objective['type']
+                    if obj_type == 'fetch':
                         print(
                             f"  Objective: Collect {objective['amount']} {', '.join(objective['items'])} (Progress: {objective['progress']}/{objective['amount']})")
+                    elif obj_type == 'kill':
+                        print(
+                            f"  Objective: Kill {objective['amount']} {objective['target']} (Progress: {objective['progress']}/{objective['amount']})")
         else:
             print("No active quests.")
 
-        # Display completed quests
+            # Display completed quests
         if self.quests['completed_quests']:
             print("\nCompleted Quests:")
-            for quest_id in self.quests['completed_quests']:
-                quest = self.quest_manager.get_quest_by_id(quest_id)
-                print(f"- {quest['name']}: Completed")
+            for quest in self.quests['completed_quests']:
+                print(f"- {quest['name']}: {quest['description']}")
         else:
             print("No completed quests.")
 

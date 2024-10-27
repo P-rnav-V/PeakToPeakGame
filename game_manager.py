@@ -1,4 +1,4 @@
-import difflib, json
+import difflib
 
 
 class GameManager:
@@ -10,6 +10,7 @@ class GameManager:
 
     def process_command(self, player, command):
         """Process player commands and route to appropriate handlers."""
+        command = command.lower()
         if command.startswith('go '):
             direction = command.split()[1]
             self.map_manager.move_player(player, direction, self.npc_list)
@@ -25,10 +26,12 @@ class GameManager:
         elif command in ['inventory', 'inv'] or command.startswith('check inv'):
             player.check_inventory()
 
-        elif command in ['quest log', 'quests', 'ql'] or command.startswith('quest') or command.startswith(
-                'log'):
+        elif command in ['quest log', 'quests', 'ql'] or command.startswith('quest') or command.startswith('log'):
             player.display_quest_log()
-            return
+
+        elif command.startswith('look at'):
+            npc_name = command.replace('look at', '').strip()
+            self.look_at_npc(npc_name, player)
 
         elif command.startswith('add'):
             item_name = command[len("add "):].strip()
@@ -42,44 +45,15 @@ class GameManager:
         else:
             print("Unrecognized command.")
 
-    def talk_to_npc(self, npc_name, player):
-        current_location = self.map_manager.map_data[player.location_id]
-        npcs_in_location = current_location.get('npcs', [])
-
-        available_npcs = {npc_id: self.npc_list[npc_id].name
-                          for npc_id in npcs_in_location if npc_id in self.npc_list}
-
-        npc_names = list(available_npcs.values())
-        close_match = difflib.get_close_matches(npc_name, npc_names, n=1,
-                                                cutoff=0.6)
-
-        if not close_match:
-            for name in npc_names:
-                name_parts = name.split()  # Split the NPC's name into parts (e.g., first and last name)
-                partial_match = difflib.get_close_matches(npc_name, name_parts, n=1, cutoff=0.6)
-                if partial_match:
-                    close_match.append(name)
-                    break
-
-        if close_match:
-            # Find the matching NPC ID
-            matched_npc_name = close_match[0]
-            matched_npc_id = next(npc_id for npc_id, name in
-                                  available_npcs.items() if name == matched_npc_name)
-
-            matched_npc = self.npc_list[matched_npc_id]
-            print(f"Talking to {matched_npc.name}.")
-            self.dialogue_manager.start_conversation(matched_npc, player, self.quest_manager)
-        else:
-            print(f"There is no NPC named '{npc_name}' here.")
-
     def kill_enemy(self, player, enemy_type):
         """Simulate killing an enemy and update quest progress."""
         print(f"Player defeated a {enemy_type}!")
+        print(f"Loaded quests: {player.quests}")
 
         # Check if any active quest requires this enemy type to be killed
         for quest_id in player.quests['active_quests']:
             quest = self.quest_manager.get_quest_by_id(quest_id)
+            print(f"Checking quest: {quest}")
 
             # Loop through the objectives of the quest to check for kill type objectives
             for objective in quest.get('objectives', []):
@@ -96,3 +70,46 @@ class GameManager:
 
         # If no quest was updated, it's just a regular enemy kill
         print(f"{enemy_type} defeated, but no quest requires it.")
+
+    def get_closest_npc_name(self, npc_name, npc_list):
+        """Return the NPC name that most closely matches the player's input."""
+        npc_names = [npc.name.lower() for npc in npc_list]
+
+        # Split NPC names into individual words for partial matching
+        npc_words = []
+        for name in npc_names:
+            npc_words.extend(name.split())  # Split full name into words
+
+        closest_matches = difflib.get_close_matches(npc_name.lower(), npc_words, n=1, cutoff=0.6)
+
+        # Find the full NPC name containing the matched word
+        if closest_matches:
+            for npc in npc_list:
+                if closest_matches[0] in npc.name.lower():
+                    return npc.name  # Return the full NPC name
+
+        return None
+
+    def talk_to_npc(self, npc_name, player):
+        # Filter NPCs based on the player's current location
+        available_npcs = [npc for npc in self.npc_list if npc.location_id == player.location_id]
+
+        # Check if any NPC in the current location matches the name (using fuzzy matching or exact matching)
+        closest_npc_name = self.get_closest_npc_name(npc_name, available_npcs)
+
+        if closest_npc_name:
+            matched_npc = next(npc for npc in available_npcs if closest_npc_name.lower() == npc.name.lower())
+            self.dialogue_manager.start_conversation(matched_npc, player, self.quest_manager)
+        else:
+            print(f"No NPC named '{npc_name}' found here.")
+
+    def look_at_npc(self, npc_name, player):
+        available_npcs = [npc for npc in self.npc_list if npc.location_id == player.location_id]
+
+        closest_npc_name = self.get_closest_npc_name(npc_name, available_npcs)
+
+        if closest_npc_name:
+            matched_npc = next(npc for npc in available_npcs if closest_npc_name.lower() == npc.name.lower())
+            print(f"{matched_npc.name}: {matched_npc.description}")
+        else:
+            print(f"Could not find an NPC named '{npc_name}' here.")

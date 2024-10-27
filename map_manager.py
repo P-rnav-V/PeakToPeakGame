@@ -43,8 +43,10 @@ class MapManager:
                     elif not next_location.get("hidden"):  # Display normal exits
                         print(f"{direction.capitalize()} --- {next_location['name']}")
 
+        npc_ids = location.get('npcs', [])
+
         # Display NPCs in the room
-        npc_names = self.get_npc_names(location.get('npcs', []), npc_list)
+        npc_names = self.get_npc_names(location.get('npcs'), npc_list)
         if npc_names:
             print("\nNPCs here:")
             for npc in npc_names:
@@ -67,7 +69,7 @@ class MapManager:
         print()  # Add spacing after the description
 
     def get_npc_names(self, npc_ids, npc_list):
-        return [npc.name for id, npc in npc_list.items() if id in npc_ids]
+        return [npc.name for npc in npc_list if npc.id in npc_ids]
 
     def move_player(self, player, direction, npc_list):
         """Move the player in a specified direction and handle inter-map transitions."""

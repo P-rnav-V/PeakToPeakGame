@@ -5,20 +5,36 @@
     "experience": 0,
     "gold": 1200,
     "stats": {
-        "health": 5,
+        "health": 100,
         "mana": 50,
         "strength": 10
     },
     "inventory": [
+        "ore"
     ],
     "equipment": [],
-    "location_id": "mist_zone_ore_deposit",
-    "current_map": "assets/maps/mistSouth.json",
+    "location_id": "blacksmith_forge_interior",
+    "current_map": "assets/maps/mapSouth.json",
     "quests": {
-        "active_quests": [],
-        "completed_quests": [
-            "quest_herb_001",
-            "quest_bounty_001"
-        ]
+        "active_quests": [
+            {
+                "id": "quest_ore_001",
+                "name": "Ore Retrieval",
+                "description": "Retrieve some ore for Garron",
+                "giver_npc": "npc_garron",
+                "objectives": [
+                    {
+                        "type": "fetch",
+                        "items": [
+                            "ore"
+                        ],
+                        "amount": 1,
+                        "progress": 0
+                    }
+                ],
+                "status": "active"
+            }
+        ],
+        "completed_quests": []
     }
 }
