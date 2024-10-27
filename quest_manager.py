@@ -20,6 +20,20 @@ class QuestManager:
         print(f"Quest with ID {quest_id} not found.")
         return None
 
+    def update_quest_on_talk(self, npc_id, player):
+        """Update talk objectives when the player talks to an NPC."""
+        for quest in player.quests['active_quests']:
+            for objective in quest['objectives']:
+                if objective['type'] == 'talk' and objective['target'] == npc_id:
+                    # Update quest progress
+                    if objective['progress'] < objective['amount']:
+                        objective['progress'] += 1
+                        print(f"Progress updated: {objective['description']}")
+                        # Check if quest is now complete
+                        if objective['progress'] == objective['amount']:
+                            print(f"Objective complete: {objective['description']}")
+                    return
+
     def activate_quest(self, quest_id, player):
         """Activate a quest and add it to the player's active quests."""
 
@@ -68,13 +82,27 @@ class QuestManager:
 
         objectives = quest.get('objectives', [])
         for objective in objectives:
+            # Check "kill" objective
             if objective['type'] == 'kill' and objective['progress'] < objective['amount']:
                 return False
+            # Check "fetch" objective
             if objective['type'] == 'fetch' and objective['progress'] < objective['amount']:
+                return False
+            # Check "talk" objective
+            if objective['type'] == 'talk' and objective['progress'] < objective['amount']:
                 return False
 
         # All objectives met
         return True
+
+    def update_quest_on_talk(self, npc_id, player):
+        """Update quest progress when the player talks to a specific NPC."""
+        for quest in player.quests['active_quests']:
+            for objective in quest['objectives']:
+                if objective['type'] == 'talk' and objective['target'] == npc_id:
+                    # Update progress for the 'talk' objective
+                    if objective['progress'] < objective['amount']:
+                        objective['progress'] += 1
 
     def complete_quest(self, quest_id, player):
         """Complete a quest and move it to the player's completed quests."""
