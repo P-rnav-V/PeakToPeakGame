@@ -1,5 +1,44 @@
 {
     "dialouge_kirill04":{
+        "greetings":"It's good to see you again.",
+        "options":[
+            {
+                "text":"What am I doing this time?",
+                "response":"This time you need to go talk to the towns people and try find a way to help this place out.",
+                "give_quest": "quest_kill"
+            },
+            {
+                "text":"Im guessing your not able to complete this task.",
+                "response":"I might be able to, but I feel you are more equipped to finish this task",
+                "conditional":"quest_kill_complete"
+            },
+            {
+                "text":"Well, I gotta go.",
+                "response":"Stay safe on your journey",
+                "farewell":true
+            }
+        ],
+        "branches":[
+            {
+                "complete_quest":{
+                    "response":"You've done it. You have saved this town! You truly are a hero!",
+                    "options":[
+                        {
+                            "text":"Thank you.",
+                            "response":"No, thank you. I grant you the title of oversear of the peaks. Let more mountain tops be protected by you and many more!",
+                            "farewell":true
+                        },
+                        {
+                            "text":"It's no big deal",
+                            "response":"No need to be so humble. You did something great. I grant you the title of oversear of the peaks. Let more mountain tops be protected by you and many more!",
+                            "farewell":true
+                        }
+
+                    ]
+                }
+            }
+        ]
+
 
     },
 
@@ -16,9 +55,9 @@
                 "response":"I say what the people are feeling in the streets. Spreading the complaints held in every ceiling and house seats."
             },
             {
-                "text":"You need any help with anything?",
-                "response":"A liar, a goblin and a theif stole my most recent poem. He also had an accomplice.",
-                "next":"offer_quest"
+                "text":"Goodbye",
+                "response":"Farewell, farwell. Have asafe journey. Let no bad luck befell you!",
+                "farewell":true
             }
         ],
         "offer_quest":{

@@ -32,6 +32,7 @@ quest_001 = {
         }
       ]
 }
+
 quest_list = {
     "Quest 1": quest_001
 }

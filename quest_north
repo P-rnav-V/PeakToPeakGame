@@ -1,0 +1,15 @@
+{
+    "quest_talk":{
+        "name":"Kill the Ice Giant",
+        "description":"Talk to villagers and get more info",
+        "giver_npc":"npc_kirll",
+        "objectives":[
+            {
+                "type":"kill",
+                "target":"Ice Crow",
+                "amount":1,
+                "progress":0
+            }
+        ]
+    }
+}

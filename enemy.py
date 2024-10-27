@@ -15,12 +15,9 @@ ghoul ={
              enter your suit. The last thing about them terrifies you. This person or foul creature is
              as transparent as the thinnest fog, as if they were almost a part of it. By god! Why did you
              not recoginze it by now? It's a ghoul and it's coming in to attack!""",
-    "attacks": [enemy_attacks[0], enemy_attacks[1]],
-    "actions":[],
-    "hp": 40,
-    "mana":45,
-    "xp": 34,
-    "gold": 37
+
+    "health": 40,
+    "damage":45
     }
 
 vampire ={
@@ -33,12 +30,8 @@ vampire ={
             more. He was wearing a well tailored suit that suffered no damage and was cleaner than anything
             in the world. His pitch black cloak was levitating. He smiled with you and his snow white teeth
             showed his long fangs. A vampire, and he appears to be hungry!""",
-    "attacks": [enemy_attacks[2], enemy_attacks[3]],
-    "actions":[],
-    "hp": 45,
-    "mana": 67,
-    "xp" : 54,
-    "gold": 56
+    "health": 45,
+    "damage": 67
 }
 
 shadow_mimic ={
@@ -129,6 +122,15 @@ anciet_ghost = {
             looked like it had been spoken in well over a century and had particles flowing around them.""",
     "health": 34,
     "damage":42
+}
+
+witch ={
+    "id":"witch",
+    "name":"Witch",
+    "desc":"""You hear a cackle ahead of you. It scratched your ears in an uncomfortable way. You see a wizz go past you.
+            The laughing gets louder and you hear a loud wooden thud. From the mist emarges a woman with large broom.
+            The strands on the broom looked exactly the same as her hair as thet both grew out in a wild pattern and were standing up straight.
+            Her frizzy white hair and long nose that had pimples and boils covering it was what made you recognize the witch."""
 }
 
 encounter = {
