@@ -495,7 +495,7 @@ def execute_take(item_id):
             print(f"Taken {item['name']}.")
     else:
         print("You cannot take that.")
-    
+
 
 def execute_drop(item_id):
     """This function takes an item_id as an argument and moves this item from the
@@ -510,7 +510,7 @@ def execute_drop(item_id):
         print(f"Dropped {item['name']}.")
     else:
         print("You cannot drop that.")
-    
+
 
 def execute_command(command):
     """This function takes a command (a list of words as returned by
@@ -616,7 +616,7 @@ def equip_armor(player, armor_name):
     """
     This function equips an armor to the player.
     """
-    if armor_name in armors and armor_name in player["inventory"]:
+    if armor_id in armors and armor_id in player["inventory"]:
         player["equipped_armors"].append(armor_name)
         player["inventory"].remove(armor_name)
         print(f"{armors[armor_name]['name']} has been equipped.")
@@ -648,46 +648,217 @@ def calculate_total_health(player):
     return total_health
 
 
+# def choose_armor_to_equip(player):
+#     """
+#     This function allows the player to choose whether to equip an armor from their inventory or not.
+#     """
+#     print("Available armors in inventory:")
+#     available_armor_names = [armors["id"] for item in player["inventory"] if item in armors]
+#
+#     if not available_armor_names:
+#         print("No armor available in inventory.")
+#         return
+#
+#     for idx, armor_name in enumerate(available_armor_names):
+#         print(f"{idx + 1}. {armor["name"]} ({player['inventory'][player['inventory'].index(list(armors.keys())[idx])]})")
+#
+#     choice = int(input("Enter the number of the armor you want to interact with, or 0 to cancel: "))
+#
+#     if 0 < choice <= len(available_armor_names):
+#         armor_key = list(armors.keys())[choice - 1]
+#         action_choice = input(f"Do you want to equip '{armors[armor_key]['name']}'? (yes/no): ").strip().lower()
+#
+#         if action_choice == 'yes':
+#             equip_armor(player, armor_key)
+#         else:
+#             print(f"'{armors[armor_key]['name']}' remains in the inventory.")
+#     elif choice == 0:
+#         print("No armor was equipped.")
+#     else:
+#         print("Invalid choice.")
+
+
+# def equip_sword(player, sword_name):
+#     """
+#     This function equips a sword to the player.
+#     """
+#     if sword_name in swords and sword_name in player["inventory"]:
+#         player["equipped_sword"] = sword_name
+#         player["inventory"].remove(sword_name)
+#         print(f"{swords[sword_name]['name']} has been equipped.")
+#     else:
+#         print("Sword is not in inventory.")
+# armors = [
+#     {
+#         "id": "bone_mingan_armor",
+#         "name": "Bone Mingan Armour",
+#         "type": "armor",
+#         "description": "A strong armor made from the bones of mythical creatures. Increases health by 2x.",
+#         "multiplier": 2,
+#         "value": 50
+#     },
+#     {
+#         "id": "iron_altegin_armor",
+#         "name": "Iron Altegin Armour",
+#         "type": "armor",
+#         "description": "A heavy iron armor forged by the Altegin blacksmiths. Increases health by 4x.",
+#         "multiplier": 4,
+#         "value": 100
+#     },
+#     {
+#         "id": "tengris_spirit",
+#         "name": "Tengris Spirit",
+#         "type": "armor",
+#         "description": "A mystical armor imbued with the spirit of Tengris. Increases health by 6x.",
+#         "multiplier": 6,
+#         "value": 200
+#     }
+# ]
+#
+
+# def choose_armor_to_equip(player):
+#     """
+#     This function allows the player to choose whether to equip an armor from their inventory or not.
+#     """
+#     print("Available armors in inventory:")
+#
+#     # Extracting the names and availability of armors in the player's inventory
+#     available_armors = [
+#         (idx, armor) for idx, armor in enumerate(armors)
+#         if armor["id"] in player["inventory"]
+#     ]
+#     available_armor_names = [armor["name"] for _, armor in available_armors]
+#
+#     if not available_armor_names:
+#         print("No armor available in inventory.")
+#         return
+#
+#     for idx, armor_name in enumerate(available_armor_names):
+#         print(f"{idx + 1}. {armor_name} ({player['inventory'][available_armors[idx][1]['id']]})")
+#
+#     choice = int(input("Enter the number of the armor you want to interact with, or 0 to cancel: "))
+#
+#     if 0 < choice <= len(available_armor_names):
+#         armor_idx = available_armors[choice - 1][0]
+#         armor_item = armors[armor_idx]
+#         action_choice = input(f"Do you want to equip '{armor_item['name']}'? (yes/no): ").strip().lower()
+#
+#         if action_choice == 'yes':
+#             equip_armor(player, armor_item["id"])
+#         else:
+#             print(f"'{armor_item['name']}' remains in the inventory.")
+#     elif choice == 0:
+#         print("No armor was equipped.")
+#     else:
+#         print("Invalid choice.")
+#
+#
+# def equip_armor(player, armor_id):
+#     player["equipped_armor"] = armor_id
+#     armor_item = next((item for item in armors if item["id"] == armor_id), None)
+#     print(f"You have equipped the {armor_item['name']}.")
+# armors = [
+#     {
+#         "id": "bone_mingan_armor",
+#         "name": "Bone Mingan Armour",
+#         "type": "armor",
+#         "description": "A strong armor made from the bones of mythical creatures. Increases health by 2x.",
+#         "multiplier": 2,
+#         "value": 50
+#     },
+#     {
+#         "id": "iron_altegin_armor",
+#         "name": "Iron Altegin Armour",
+#         "type": "armor",
+#         "description": "A heavy iron armor forged by the Altegin blacksmiths. Increases health by 4x.",
+#         "multiplier": 4,
+#         "value": 100
+#     },
+#     {
+#         "id": "tengris_spirit",
+#         "name": "Tengris Spirit",
+#         "type": "armor",
+#         "description": "A mystical armor imbued with the spirit of Tengris. Increases health by 6x.",
+#         "multiplier": 6,
+#         "value": 200
+#     }
+# ]
+#
+
 def choose_armor_to_equip(player):
     """
     This function allows the player to choose whether to equip an armor from their inventory or not.
     """
     print("Available armors in inventory:")
-    available_armor_names = [armors[item]["name"] for item in player["inventory"] if item in armors]
+
+    # Extracting the names and availability of armors in the player's inventory
+    available_armors = [
+        (idx, armor) for idx, armor in enumerate(armors)
+        if armor["id"] in player["inventory"]
+    ]
+    available_armor_names = [armor["name"] for _, armor in available_armors]
 
     if not available_armor_names:
         print("No armor available in inventory.")
         return
 
     for idx, armor_name in enumerate(available_armor_names):
-        print(f"{idx + 1}. {armor_name} ({player['inventory'][player['inventory'].index(list(armors.keys())[idx])]})")
+        print(f"{idx + 1}. {armor_name} ({player['inventory'][available_armors[idx][1]['id']]})")
 
     choice = int(input("Enter the number of the armor you want to interact with, or 0 to cancel: "))
 
     if 0 < choice <= len(available_armor_names):
-        armor_key = list(armors.keys())[choice - 1]
-        action_choice = input(f"Do you want to equip '{armors[armor_key]['name']}'? (yes/no): ").strip().lower()
+        armor_idx = available_armors[choice - 1][0]
+        armor_item = armors[armor_idx]
+        action_choice = input(f"Do you want to equip '{armor_item['name']}'? (yes/no): ").strip().lower()
 
         if action_choice == 'yes':
-            equip_armor(player, armor_key)
+            equip_armor(player, armor_item["id"])
         else:
-            print(f"'{armors[armor_key]['name']}' remains in the inventory.")
+            print(f"'{armor_item['name']}' remains in the inventory.")
     elif choice == 0:
         print("No armor was equipped.")
     else:
         print("Invalid choice.")
 
 
-def equip_sword(player, sword_name):
-    """
-    This function equips a sword to the player.
-    """
-    if sword_name in swords and sword_name in player["inventory"]:
-        player["equipped_sword"] = sword_name
-        player["inventory"].remove(sword_name)
-        print(f"{swords[sword_name]['name']} has been equipped.")
-    else:
-        print("Sword is not in inventory.")
+def equip_armor(player, armor_id):
+    player["equipped_armor"] = armor_id
+    armor_item = next((item for item in armors if item["id"] == armor_id), None)
+    print(f"You have equipped the {armor_item['name']}.")
+
+
+# Example usage of player inventory
+# player = {
+#     "name": "Player1",
+#     "health": 80,
+#     "inventory": {
+#         "bone_mingan_armor": 1,
+#         "healing_potion": 3,
+#         "gold": 100
+#     },
+#     "equipped_armor": None
+# }
+#
+# # Test the function
+# choose_armor_to_equip(player)
+
+
+
+# Example usage of player inventory
+# player = {
+#     "name": "Player1",
+#     "health": 80,
+#     "inventory": {
+#         "bone_mingan_armor": 1,
+#         "healing_potion": 3,
+#         "gold": 100
+#     },
+#     "equipped_armor": None
+# }
+#
+# # Test the function
+# choose_armor_to_equip(player)
 
 
 def remove_sword(player):
@@ -715,35 +886,49 @@ def calculate_total_damage(player):
     total_damage = base_damage * multiplier
     return total_damage
 
-
 def choose_sword_to_equip(player):
     """
     This function allows the player to choose whether to equip a sword from their inventory or not.
     """
     print("Available swords in inventory:")
-    available_sword_names = [swords[item]["name"] for item in player["inventory"] if item in swords]
+
+    # Extracting the names and availability of swords in the player's inventory
+    available_swords = [
+        (idx, sword) for idx, sword in enumerate(swords)
+        if sword["id"] in player["inventory"]
+    ]
+    available_sword_names = [sword["name"] for _, sword in available_swords]
 
     if not available_sword_names:
         print("No sword available in inventory.")
         return
 
     for idx, sword_name in enumerate(available_sword_names):
-        print(f"{idx + 1}. {sword_name} ({player['inventory'][idx]})")
+        print(f"{idx + 1}. {sword_name} ({player['inventory'][available_swords[idx][1]['id']]})")
 
     choice = int(input("Enter the number of the sword you want to interact with, or 0 to cancel: "))
 
     if 0 < choice <= len(available_sword_names):
-        sword_key = player["inventory"][choice - 1]
-        action_choice = input(f"Do you want to equip '{swords[sword_key]['name']}'? (yes/no): ").strip().lower()
+        sword_idx = available_swords[choice - 1][0]
+        sword_item = swords[sword_idx]
+        action_choice = input(f"Do you want to equip '{sword_item['name']}'? (yes/no): ").strip().lower()
 
         if action_choice == 'yes':
-            equip_sword(player, sword_key)
+            equip_sword(player, sword_item["id"])
         else:
-            print(f"'{swords[sword_key]['name']}' remains in the inventory.")
+            print(f"'{sword_item['name']}' remains in the inventory.")
     elif choice == 0:
         print("No sword was equipped.")
     else:
         print("Invalid choice.")
+
+
+def equip_sword(player, sword_id):
+    player["equipped_sword"] = sword_id
+    sword_item = next((item for item in swords if item["id"] == sword_id), None)
+    print(f"You have equipped the {sword_item['name']}.")
+
+
 def use_healing_potion(player):
     if "healing_potion" in player['inventory'] and player['inventory']['healing_potion'] > 0:
         player['health'] += healing_potion["healing"]
@@ -802,6 +987,13 @@ def prompt_for_inventory(player):
     action = input("Do you want to open your inventory? (type 'i' to open, press any other key to continue): ").lower()
     if action == 'i':
         manage_inventory(player)
+        break
+    elif action:
+        break
+    else:
+        print("That is not a valid input.")
+
+
 
 
 def manage_inventory(player):

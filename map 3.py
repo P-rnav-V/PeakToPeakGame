@@ -1,4 +1,4 @@
-location_id = [
+locations= [
     {
         "id": "room_slaver_market",
         "name": "Karakorum Central Slaver Market",
@@ -83,7 +83,7 @@ location_id = [
         "directions": {
             "east": "Karakorum Central Slaver Market"
         },
-        "items": {armor_types["armor_bone_mingan"]}
+        "items": {armors["bone_mingan_armor"]}
     },
     {
         "id": "room_military_barracks",

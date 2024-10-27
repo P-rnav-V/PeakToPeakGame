@@ -15,6 +15,34 @@ elven_herbs = {
     "description": "A batch of Elven herbs, probably stolen from an elven caravan coming south from the Northern Boreal forests.",
     "value": 100
 },
+laser_stone = {
+    "id": "laser_stone",
+    "name": "Laser Stone",
+    "type": "stones",
+    "description": "A mythical laser to create stronger weapons.",
+    "value": 100
+},
+whisper_leaf = {
+    "id": "whisper_leaf",
+    "name": "Whisper Leaf",
+    "type": "herbs",
+    "description": "Strange Leaves that have mythical properties.",
+    "value": 30
+},
+heelroot = {
+    "id": "heelroot",
+    "name": "heelroot",
+    "type": "herbs",
+    "description": "A wild herb used for making healing potions.",
+    "value": 30
+},
+ore = {
+    "id": "ore",
+    "name": "ore",
+    "type": "rocks",
+    "description": "A type of rock that gives rare metals when processed.",
+    "value": 40
+}
 #=======
 #north_village_items = {}
 #east_village_items = {}
@@ -56,7 +84,6 @@ healing_potion= {
 
 
 armors =[
-    {"bone_mingan_armor":
         {
         "id": "bone_mingan_armor",
         "name": "Bone Mingan Armour",
@@ -64,8 +91,8 @@ armors =[
         "description": "A strong armor made from the bones of mythical creatures. Increases health by 2x.",
         "multiplier": 2,
         "value": 50
-    }},
-    iron_altegin_armor = {
+    },
+        {
         "id": "iron_altegin_armor",
         "name": "Iron Altegin Armour",
         "type": "armor",
@@ -73,7 +100,7 @@ armors =[
         "multiplier": 4,
         "value": 100
     },
-    tengris_spirit = {
+        {
         "id": "tengris_spirit",
         "name": "Tengris Spirit",
         "type": "armor",
@@ -89,17 +116,17 @@ swords = [
         "type": "weapon",
         "description": "A sturdy sword used by knights. Increases base damage by 2x.",
         "multiplier": 2,
-        "value": 100  
+        "value": 100  # Example value for trading
     },
-    "katana_sword" = {
+    {
         "id": "katana_sword",
         "name": "Katana",
         "type": "weapon",
         "description": "A sharp and agile sword. Increases base damage by 3x.",
         "multiplier": 3,
-        "value": 150  # Example value for trading
+      "value": 150  # Example value for trading
     },
-    "chinese_hook_sword" = {
+    {
         "id": "chinese_hook_sword",
         "name": "Chinese Hook Sword",
         "type": "weapon",
@@ -107,7 +134,7 @@ swords = [
         "multiplier": 3.4,
         "value": 200  # Example value for trading
     },
-    "afghan_charay_sword" = {
+    {
         "id": "afghan_charay_sword",
         "name": "Afghan Charay Sword",
         "type": "weapon",
@@ -115,12 +142,8 @@ swords = [
         "multiplier": 4,
         "value": 250  # Example value for trading
     }
-}
-
-
-armor=[
-    bone
 ]
+
 
 #=======
 #item_004 = {
@@ -139,3 +162,4 @@ armor=[
     #"Silver Sword": item_004
 #}
 #>>>>>>> 422ecab1d3c82018dcfea607fa5db729868ecd83
+

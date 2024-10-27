@@ -20,7 +20,7 @@ Slaver_Town_Dialogues ={
             {
                 "text": "We can continue our discussion later.",
                 "response": "Have a good day, bounty hunter.",
-                "farewell": true
+                "farewell": True
 
             }
         ],
@@ -35,7 +35,7 @@ Slaver_Town_Dialogues ={
                     {
                         "text": "I better be on my way now.",
                         "response": "Farewell, traveler.",
-                        "farewell": true
+                        "farewell": True
                     }
                 ]
             },
@@ -53,7 +53,7 @@ Slaver_Town_Dialogues ={
                     {
                         "text": "Goodbye.",
                         "response": "Until next time, traveler.",
-                        "farewell": true
+                        "farewell": True
                     }
                 ]
             },
@@ -72,7 +72,7 @@ Slaver_Town_Dialogues ={
                     {
                         "text": "Goodbye.",
                         "response": "Until next time, traveler.",
-                        "farewell": true
+                        "farewell": True
                     }
                 ]
             }
@@ -98,7 +98,7 @@ Slaver_Town_Dialogues ={
             {
                 "text": "Goodbye.",
                 "response": "Until next time, traveler.",
-                "farewell": true
+                "farewell": True
             }
         ],
         "branches": {
@@ -116,7 +116,7 @@ Slaver_Town_Dialogues ={
                     {
                         "text": "Goodbye.",
                         "response": "Until next time, traveler.",
-                        "farewell": true
+                        "farewell": True
                     }
                 ]
             },
@@ -135,7 +135,7 @@ Slaver_Town_Dialogues ={
                     {
                         "text": "Goodbye.",
                         "response": "Until next time, traveler.",
-                        "farewell": true
+                        "farewell": True
                     }
                 ]
             }
@@ -162,7 +162,7 @@ Slaver_Town_Dialogues ={
             {
                 "text": "Goodbye.",
                 "response": "May the spirit of Tengri be with you.",
-                "farewell": true
+                "farewell": True
             }
         ],
         "branches": {
@@ -180,7 +180,7 @@ Slaver_Town_Dialogues ={
                     {
                         "text": "Goodbye.",
                         "response": "Until next time.",
-                        "farewell": true
+                        "farewell": True
                     }
                 ]
             },
@@ -198,7 +198,7 @@ Slaver_Town_Dialogues ={
                     {
                         "text": "Goodbye.",
                         "response": "Until next time.",
-                        "farewell": true
+                        "farewell": True
                     }
                 ]
             },
@@ -217,7 +217,7 @@ Slaver_Town_Dialogues ={
                     {
                         "text": "Goodbye.",
                         "response": "Farewell.",
-                        "farewell": true
+                        "farewell": True
                     },
                 ]
             }
@@ -239,7 +239,7 @@ Slaver_Town_Dialogues ={
             {
                 "text": "I have to leave now, stay hidden and find a way out of town.",
                 "response": "May the spirit of Tengri be with you.",
-                "farewell": true
+                "farewell": True
             }
         ],
         "branches": {
@@ -253,7 +253,7 @@ Slaver_Town_Dialogues ={
                     {
                         "text": "Have a safe journey to your homeland.",
                         "response": "I will, and I will remember your help traveller.",
-                        "farewell": true
+                        "farewell": True
                     }
                 ]
             },
@@ -272,7 +272,7 @@ Slaver_Town_Dialogues ={
                     {
                         "text": "Farewell Temujin, I hope you find a way to save her.",
                         "response": "I will. I'll fight entire kingdoms single handedly if I have to to rescue her.",
-                        "farewell": true
+                        "farewell": True
                     },
                 ]
             }
@@ -289,7 +289,7 @@ Slaver_Town_Dialogues ={
             {
                 "text": "Temujin did, I have to leave now, stay hidden and find a way out of town.",
                 "response": "May the spirit of Tengri be with you.",
-                "farewell": true
+                "farewell": True
             }
         ],
         "branches": {
@@ -303,9 +303,10 @@ Slaver_Town_Dialogues ={
                     {
                         "text": "He is alive and thats all that matters, now escape before its too late!",
                         "response": "I will, and I will remember your help traveller.",
-                        "farewell": true
+                        "farewell": True
                     }
                 ]
             }
         }
     }}
+

@@ -16,8 +16,8 @@
 
 # Start game at the reception
 #current_room = rooms[""]
-player = {"name": "Altan", "health": 100, "equipped_armors": [], "Base_Damage": 10, "equiped_swords": None}
-inventory = []
+player = {"name": "Altan", "health": 100, "equipped_armors": [], "Base_Damage": 10, "equiped_swords": None, "inventory" = {"tengris_spirit"}}
+#inventory = [{"tengris_spirit}]
 
 #<<<<<<< HEAD
 
