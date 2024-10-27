@@ -6,8 +6,8 @@
     "objectives": [
       {
         "type": "kill",
-        "target": "bandit",
-        "amount": 2,
+        "target": "mist_bandit_south",
+        "amount": 1,
         "progress": 0
       }
     ],
@@ -26,14 +26,18 @@
     "objectives": [
       {
         "type": "fetch",
-        "items": ["healroot"],
+        "items": [
+          "healroot"
+        ],
         "amount": 1,
         "progress": 0
       }
     ],
     "rewards": {
       "gold": 50,
-      "items": ["health_potion"]
+      "items": [
+        "health_potion"
+      ]
     },
     "status": "inactive"
   },
@@ -44,11 +48,90 @@
     "objectives": [
       {
         "type": "fetch",
-        "items": ["ore"],
+        "items": [
+          "ore"
+        ],
         "amount": 1,
         "progress": 0
       }
     ],
+    "status": "inactive"
+  },
+  "quest_bounty_002": {
+    "name": "First Bounty",
+    "description": "Ashmyr the secretive has given you a very dangerous task!!. It is to find and hunt a dangerous individual in the mist. Ensure you complete this bounty because who knows what Ashmyr may do if you dont...",
+    "objectives": [
+      {
+        "type": "enemy",
+        "target_id": "mist_bandit_farEast",
+        "amount": 1,
+        "progress": 0
+      }
+    ],
+    "rewards": {
+      "gold": 100,
+      "items": [
+        "bandit_sword"
+      ]
+    },
+    "status": "inactive"
+  },
+  "quest_herb_002": {
+    "name": "Whisperleaf Retrieval",
+    "description": "The Great herbalist Vytrisa Qrtiz wants you to retrieve the rare Whisperleaf herb from the mist zone.",
+    "objectives": [
+      {
+        "type": "fetch",
+        "target": "whisperleaf",
+        "amount": 1,
+        "progress": 0
+      }
+    ],
+    "rewards": {
+      "gold": 50,
+      "items": []
+    },
+    "status": "inactive"
+  },
+  "quest_laserStone": {
+    "name": "Mythical Laser Stone Retrieval",
+    "description": "Jordith Grimmervale wants you to get a rare but powerful mythic laser stone from the mist zone, this will help Jordith create weapons which harness the power of energy",
+    "giver_npc": "npc_jordith",
+    "objectives": [
+      {
+        "type": "fetch",
+        "items": [
+          "laser_stone"
+        ],
+        "amount": 1,
+        "progress": 0
+      }
+    ],
+    "rewards": {
+      "gold": 70,
+      "items": [
+        "sword"
+      ]
+    },
+    "status": "inactive"
+  },
+  "quest_bounty_003": {
+    "name": "Second Bounty",
+    "description": "The Great Warlord Jaehaerys II Baratheon the Mighty has given you a royal task to find and eleminate a person called 'Targaryen' Who is responsible for killing two elder villagers. Targaryen apparently resides in the mist zone which is where you will likley find him. Be warned! he is said to be extremely efficient in combat.",
+    "objectives": [
+      {
+        "type": "kill",
+        "target": "targaryen",
+        "amount": 1,
+        "progress": 0
+      }
+    ],
+    "rewards": {
+      "gold": 90,
+      "items": [
+        "sword"
+      ]
+    },
     "status": "inactive"
   }
 }

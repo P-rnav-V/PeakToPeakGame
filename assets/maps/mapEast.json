@@ -59,7 +59,12 @@
         "name": "Blacksmith",
         "description": "You enter the local blacksmith's shop. He has his own collection of silver and iron swords scavenged from old battlefields.",
         "directions": {
-            "west": "nobles_house"
+            "west": "nobles_house",
+            "east": {
+                "file": "assets/maps/mapFarEast.json",
+                "name": "Village of the (far) East",
+                "entry_point": "entrance"
+            }
         },
         "npcs": [],
         "items": [],

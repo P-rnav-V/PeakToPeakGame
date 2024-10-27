@@ -235,5 +235,244 @@
         ]
       }
     }
+  },
+  "dialogue_jordith": {
+    "greeting": "Another person? Oh well.... What do you want?",
+    "options": [
+      {
+        "text": "Who are you?",
+        "response": "I am Jordith, this village's greatest blacksmith. I can give you weapons.. or armour.... for but a price",
+        "next": "who_is_Jordith"
+      },
+      {
+        "text": "I need a weapon",
+        "response": "Just a weapon? You'd be a fool to think that's enough!. The mist is a dangerous place... I reckon you need more than just a weapon. *sighs* Nevertheless, i have the weapons you need.",
+        "next": "get_weapon"
+      },
+      {
+        "text": "I've heard you have work for me.",
+        "response": "*sighs* I do.... however i highly doubt you can handle it. But if you are up for it i will leave you to it.",
+        "next": "offer_quest"
+      },
+      {
+        "text": "Goodbye.",
+        "response": "*nods head and sighs*",
+        "farewell": true
+      }
+    ],
+    "branches": {
+      "who_is_Jordith": {
+        "response": "One of the greatest blacksmiths in all of the peaks",
+        "options": [
+          {
+            "text": "How well do you know these peaks?",
+            "response": "I dont care to know much... I have explored the mist once and refuse to go again... I simply cant be bothered."
+          },
+          {
+            "text": "Goodbye.",
+            "response": "Until next time",
+            "farewell": true
+          }
+        ]
+      },
+      "get_weapon": {
+        "response": "Here is a powerful steel sword",
+        "options": [
+          {
+            "text": "Thank you!",
+            "response": "Use it carefully"
+          },
+          {
+            "text": "hmmm.... This looks weak",
+            "response": "You ungratefull person! you will not find anything better in these peaks! Take it or go to the mist unarmed!"
+          },
+          {
+            "text": "Goodbye.",
+            "response": "Go now! fight with honor!!",
+            "farewell": true
+          }
+        ]
+      },
+      "offer_quest": {
+        "response": "Deep within the mist zone lies a great GREAT Mythic laser stone. If i get my hands on that stone i can create weapons this world has never seen!. Do you think you can get it for me",
+        "options": [
+          {
+            "text": "Ill get it.",
+            "response": "You may try, i will reward you greatly. ",
+            "give_quest": "quest_laserStone"
+          },
+          {
+            "text": "I'm not sure if i can go so deep into the mist zone yet...",
+            "response": "It is a choice.... Your choice."
+          },
+          {
+            "text": "Goodbye.",
+            "response": "*sighs and waves back*",
+            "farewell": true
+          }
+        ]
+      }
+    }
+  },
+  "dialogue_vytrisa": {
+    "greeting": "The mountain speaks to those who listen, but its secrets are not for the faint of heart. What do you seek, traveler?",
+    "options": [
+      {
+        "text": "Hi there! are you a herbalist?",
+        "response": "Greetings traveller! yes i am indeed a herbalist! Can i help you in anyway?"
+      },
+      {
+        "text": "You seem a bit tired, having a busy day? ",
+        "response": "Ha.... I get that a lot, not really tired i just usually have a lot on my mind",
+        "next": "Vytrisa_past"
+      },
+      {
+        "text": "Do you need help with something?",
+        "response": "There is always something to be done, if you know where to look.",
+        "next": "offer_quest"
+      },
+      {
+        "text": "...",
+        "response": "...",
+        "farewell": true
+      }
+    ],
+    "branches": {
+      "Vytrisa_past": {
+        "response": "When i was very young, i was also a wanderer, i travelled far with my family and really enjoyed travelling but....",
+        "options": [
+          {
+            "text": "but what?",
+            "response": "when i returned back to my village, it was burnt... completly destroyed... i as so sad"
+          },
+          {
+            "text": "What happend to your family?",
+            "response": "they live with me here in this village"
+          },
+          {
+            "text": "Goodbye.",
+            "response": "Until next time, traveler.",
+            "farewell": true
+          }
+        ]
+      },
+      "offer_quest": {
+        "response": "I need a herb that grows in the mist zone, but no one who goes there returns the same. Will you bring it to me?",
+        "options": [
+          {
+            "text": "yes, you can count on me",
+            "response": "Good. The herb grows in the deepest part of the mists. Be careful.",
+            "give_quest": "quest_herb_002"
+          },
+          {
+            "text": "That sounds too dangerous.",
+            "response": "Then perhaps it is not your time to learn."
+          },
+          {
+            "text": "Goodbye.",
+            "response": "Until next time, traveler.",
+            "farewell": true
+          }
+        ]
+      }
+    }
+  },
+  "dialogue_Ashmyr": {
+    "greeting": "Who?....",
+    "options": [
+      {
+        "text": "Who are you?",
+        "response": "i am Ashmyr....",
+        "next": "ashmyr_past"
+      },
+      {
+        "text": "I've heard you have work for me.",
+        "response": "yes, i need you to kill a certain individual who lurks deep within the mist",
+        "next": "quest_bounty_1"
+      },
+      {
+        "text": "Goodbye.",
+        "response": "...",
+        "farewell": true
+      }
+    ],
+    "branches": {
+      "ashmyr_past": {
+        "response": "I am Ashmyr... you do not need to know more",
+        "options": [
+          {
+            "text": "Everybody i have met in this village seem so open, execept you. Why?",
+            "response": "...."
+          },
+          {
+            "text": "Do you have any family in this village?",
+            "response": "no."
+          },
+          {
+            "text": "Goodbye.",
+            "response": "...",
+            "farewell": true
+          }
+        ]
+      },
+      "offer_quest": {
+        "response": "The individual wears a red scarf and is about 210cm tall, be warned, this person is quite powerful.",
+        "options": [
+          {
+            "text": "I'll kill him",
+            "response": "easier said than done, come back to me when you're done",
+            "give_quest": "quest_bounty_1"
+          },
+          {
+            "text": "That sounds dangerous.",
+            "response": "Then dont bother trying"
+          },
+          {
+            "text": "Goodbye.",
+            "response": "...",
+            "farewell": true
+          }
+        ]
+      }
+    }
+  },
+  "dialogue_Jaehaerys": {
+    "greeting": "Welcome to my great village dear traveller! Please feel free to ask me about anything.",
+    "options": [
+      {
+        "text": "About this village, what can you tell me my lord?",
+        "response": "Ah, this village is the heart of the peaks! It may be small, but it's home to some of the strongest and kindest people you'll ever meet."
+      },
+      {
+        "text": "I believe there may be something i can do for you my lord?",
+        "response": "aye.... I would like you to kill a certain person.",
+        "next": "Jaehaerys_quest"
+      },
+      {
+        "text": "Goodbye and thank you for your hospitality",
+        "response": "Safe journies traveller",
+        "farewell": true
+      }
+    ],
+    "branches": {
+      "Jaehaerys_quest": {
+        "response": "A person who goes by the name 'Targaryen' has been seen killing two innocient elder villagers just 5 days ago.",
+        "options": [
+          {
+            "text": "I will try my best to elimenate him",
+            "response": "Splended!, you will bring justice to this village"
+          },
+          {
+            "text": "Why not send your men",
+            "response": "Aye i have but to no success. Every one of them died..."
+          },
+          {
+            "text": "Goodbye",
+            "response": "Farewell",
+            "farewell": true
+          }
+        ]
+      }
+    }
   }
 }
