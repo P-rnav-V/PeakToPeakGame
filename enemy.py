@@ -130,7 +130,21 @@ witch ={
     "desc":"""You hear a cackle ahead of you. It scratched your ears in an uncomfortable way. You see a wizz go past you.
             The laughing gets louder and you hear a loud wooden thud. From the mist emarges a woman with large broom.
             The strands on the broom looked exactly the same as her hair as thet both grew out in a wild pattern and were standing up straight.
-            Her frizzy white hair and long nose that had pimples and boils covering it was what made you recognize the witch."""
+            Her frizzy white hair and long nose that had pimples and boils covering it was what made you recognize the witch.""",
+    "health":48,
+    "damage":34
+}
+
+ice_crow = {
+    "id":"ice_crow",
+    "name":"The Giant Ice Crow",
+    "desc":"""You hear flapping in the clouds. Snow and frost starts flying around in a swirl away from one locations. First its claws land down on the ground.
+            Next you see its giant wings flap down on the ground. Its wingspan was large enough to over the enitre ton hall but the feathers were as big as a
+            chickens tail feather. Its body was pure white and large as it also had a beak made of the deepest blue ice in the region. It screeched and you felt your
+            earddrums burst. It was a giant ice crow. It was using its powers and shedding a large amount of feathers to create the cloud cover. You need to kill it now
+            to save this place!""",
+    "damage": 130,
+    "health":1230
 }
 
 encounter = {
@@ -138,9 +152,8 @@ encounter = {
     
 }
 
-boss = {
+boss = ice_crow
 
-}
 
 monster =[
     goblin, ghoul, vampire, shadow_mimic, clay_person_fight

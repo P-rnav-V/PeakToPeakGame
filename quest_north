@@ -10,6 +10,13 @@
                 "amount":1,
                 "progress":0
             }
-        ]
+        ],
+        "rewards":{
+            "gold": 120,
+            "items":[
+
+            ]
+        },
+        "status":"inactive"
     }
 }
