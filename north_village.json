@@ -10,6 +10,11 @@
     {
         "id": "town_hall",
         "name": "Grand Town Hall",
+        "directions":{
+            "out": "town_hall_exterior",
+            "east":"office",
+            "west":"meetin_room"
+        },
         "npcs":[],
         "actions": []
 
@@ -18,6 +23,12 @@
         "id": "town_hall_exterior",
         "name": "Grand Town Hall(Exterior)",
         "description":"It's centre was made out of a white stone. The right and left wing of the building appeared to be made of ice.",
+        "directions":{
+            "south": "pub_exterior",
+            "east":"Library_exterior",
+            "west":"snow_forest_north",
+            "in":"town_hall"
+        },
         "npcs":[],
         "actions": []
 
@@ -26,13 +37,22 @@
         "id": "pub_exterior",
         "name": "Simon's Frozen Pub(Exterior)",
         "description": "A decently sized pub, it had a large tatched roof and an exterior that was painted red.",
+        "directions":{
+            "north":"town_hall_exterior",
+            "south":"square",
+            "west":"snow_forest_north",
+            "in":"pub"
+        },
         "npcs":[],
         "actions": []
     },
     {
         "id": "pub",
         "name": "Simon's Frozen Pub",
-        "description": "The inside was warm. You could smell beer, cider and rhubarb liqueur? And is that ice in the drinks?",
+        "description": "The inside was warm. You could smell beer, cider and rhubarb liqueur? A:nd is that ice in the drinks?",
+        "directions":{
+            "out":"pub_exterior"
+        },
         "npcs":[],
         "actions": []
     },
@@ -40,6 +60,11 @@
         "id": "square",
         "name": "Town Square",
         "description": "The square had a frozen fountain in the centre and people in thick winter coats were sitting around and talking.",
+        "directions":{
+            "north":"pub_exterior",
+            "east":"guild_exterior",
+            "west":"snow_forest_south"
+        },
         "npcs":[],
         "actions": []
     },
@@ -47,6 +72,11 @@
         "id": "temple_exterior",
         "name": "Old Temple(Exterior)",
         "description": "An old temple that had a spiral roof and was made out of an anciet greyish- green cement. It has two golden bells on its sides.",
+        "directions":{
+            "in":"temple",
+            "north":"snow_forest_south",
+            "west":"stalk_farm"
+        },
         "npcs":[],
         "actions": []
     },
@@ -54,6 +84,9 @@
         "id": "temple",
         "name": "Old Temple",
         "description": "The inside had paintings of the local deity and a strange painting on the ceiling that had a dragon.",
+        "directions":{
+            "out":"temple_exterior"
+        },
         "npcs":[],
         "actions": []
     },
@@ -61,6 +94,10 @@
         "id": "stalk_farm",
         "name": "Night Stalk Farm",
         "description": "A plant in a farm that grows well in the dark. Too well. This is the main food source of the area asmmits the only plant that grows well at night.",
+        "directions":{
+            "east":"temple_exterior",
+            "north":"snow_forest_south"
+        },
         "npcs":[],
         "actions": []
     },
@@ -68,6 +105,12 @@
         "id": "guild_exterior",
         "name": "Guild(Exterior)",
         "description": "This is the town guild full of the bounties for the mountain areas.",
+        "directions":{
+            "in":"guild",
+            "west":"square",
+            "east":"market",
+            "north":"library_exterior"
+        },
         "npcs":[],
         "actions": []
     },    
@@ -75,6 +118,9 @@
         "id": "guild",
         "name": "Guild",
         "description":"The place looked rundown and abandoned. Weapons and equipment left on tables. Dust left everywhere.",
+        "directions":{
+            "out":"guild_exterior"
+        },
         "npcs":[],
         "actions": []
 
@@ -83,6 +129,10 @@
         "id": "snow_forest_north",
         "name": "Snow Forest North",
         "description":"The northern half of the forest. The tall trees are covered in thick snow. You felt like something is watching you in the distance.",
+        "directions":{
+            "south":"snow_forest_south",
+            "east":"town_hall_exterior"
+        },
         "npcs":[],
         "actions": []
 
@@ -91,6 +141,11 @@
         "id": "snow_forest_south",
         "name": "Snow Forest South",
         "description":"The southern half of the forest has short trees. Your feet sink in the deep snow. You trudge your feet forward.",
+        "directions":{
+            "south":"stalk_farm",
+            "north":"snow_forest_north",
+            "east":"square"
+        },
         "npcs":[],
         "actions": []
 
@@ -99,6 +154,12 @@
         "id": "Library_exterior",
         "name": "Library(exterior)",
         "description":"The outside of the library. It was quaint and cute. It wasn't the largest and could be mistaken as a cottage.",
+        "directions":{
+            "east":"ice_farm",
+            "south":"guild_exterior",
+            "west":"town_hall",
+            "in":"library"
+        },
         "npcs":[],
         "actions": []
 
@@ -107,6 +168,7 @@
         "id": "Library",
         "name": "Library",
         "description":"Inside was very small, but it was even smaller with all the books that filled it. Shelves were filled and piles were acting as collums in the house.",
+        "out":"library_exterior",
         "npcs":[],
         "actions": []
 
@@ -115,22 +177,24 @@
         "id": "ice_farm",
         "name": "Ice Farm",
         "description":"A frozen lakes had square cut up holes. People were carrying them in large cloths. They were put on sleds as they were carried down the mountain.",
+        "directions":{
+            "south":"north_village_exit",
+            "west":"library_exterior"
+
+        },
         "npcs":[],
         "actions": []
 
     },
     {
-        "id": "markert",
+        "id": "market",
         "name": "Town Market",
         "description":"The Town market. A loud vendor is screaming out prices of his food. You decide to approach a quieter one.",
-        "npcs":[],
-        "actions": []
-
-    },
-    {
-        "id": "alleyway",
-        "name": "Shadey Alleyway",
-        "description":"A dark alley strange looking people are sitting outside their windows either lottering or gazing off in the distance. You see a man a long dark coat.",
+        "directions":{
+            "east":"north_village_exit",
+            "north":"ice_farm",
+            "west":"guild_exterior"
+        },
         "npcs":[],
         "actions": []
 
@@ -139,10 +203,38 @@
         "id": "north_village_exit",
         "name": "Town Exit",
         "description":"This leads you to the paths down the mountain",
+        "directions":{
+            "north":"ice_farm",
+            "west":"market"
+        },
         "npcs":[],
         "actions": []
 
-    }  
+    },
+    {
+        "id": "meeting_room",
+        "name": "Meeting Room",
+        "description":"A big room with a big leather coach and a purple velvet chair. In the chair was the mayor, who had grey hair all over his head but it was well kept. There was a table with a pot of tea and it had several lamps keeping the room alit and warm.",
+        "directions":{
+            "out":"town_hall"
+        },
+        "npcs":[],
+        "actions": []
+
+    },
+    {
+        "id": "office",
+        "name": "Mayor's Office",
+        "description":"A room that had a large wooden desk that resembled a coffin. The walls were covered in photographs with the mayor at different mountain tops.",
+        "directions":{
+            "out":"town_hall"
+        },
+        "npcs":[],
+        "actions": []
+
+    }
+    
+
 
 
 

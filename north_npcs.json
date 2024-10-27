@@ -10,7 +10,7 @@
         "location_id":""
     },
     {
-        "id": "npc_000",
+        "id": "npc_kiril",
         "name": "Kirill",
         "title": "Specter of the Peaks",
         "description": "You already know who this is",
@@ -20,7 +20,7 @@
         "location_id":"Guild"
     },
     {
-        "id": "npc_001",
+        "id": "npc_duckworth",
         "name": "Sir K.L. Duckworth",
         "title": "Poet",
         "description": "Renowned poet that can be often heard outside the popular locations reciting his poems",
@@ -30,7 +30,7 @@
         "location_id":"square"
     },
     {
-        "id": "npc_002",
+        "id": "npc_abbey",
         "name": "Abbey R. Revolver",
         "title": "Farmer",
         "description": "A ginger farm in charge of the night stalk plants. She is infamous for her crazy theories.",
@@ -40,7 +40,7 @@
         "location_id":"stalk_farm"
     },
     {
-        "id": "npc_003",
+        "id": "npc_hammond",
         "name": "J. Hammond",
         "title": "Mayor",
         "description": "A old man in his 60s who is the head of the town. He always wears a top hat and strokes the thick, but short, beard on his face.",
@@ -50,7 +50,7 @@
         "location_id":"town_hall"
     },
     {
-        "id": "npc_000",
+        "id": "npc_simon",
         "name": "Simon B. Pitt",
         "title": "Bartender",
         "description": "The owner and serve of the pub. He is bald and x shaped scar on his right cheek.",
@@ -58,5 +58,26 @@
         "inventory":[],
         "quest_id": "",
         "location_id":"pub"
+    },
+    {
+        "id": "npc_narukami",
+        "name": "Y. Narukami",
+        "title": "Librarian",
+        "description": "A young man with strands of white in his hair. He was reading a book but you couldn't tell on what exactly.",
+        "dialogue": "dialogue_narukami",
+        "inventory":[],
+        "quest_id": "",
+        "location_id":"Library"
+    },
+    {
+        "id": "npc_steve",
+        "name": "Steve. J",
+        "title": "Merchant",
+        "description": "A middle aged man wearing a dark jumper out in the cold. He is currently selling some items that could be useful for your adventure.",
+        "dialogue": "dialogue_steve",
+        "inventory":[],
+        "quest_id": "",
+        "location_id":""
     }
+    
 ]

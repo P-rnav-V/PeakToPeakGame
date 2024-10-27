@@ -1,5 +1,44 @@
 {
     "dialouge_kirill04":{
+        "greetings":"It's good to see you again.",
+        "options":[
+            {
+                "text":"What am I doing this time?",
+                "response":"This time you need to go talk to the towns people and try find a way to help this place out.",
+                "give_quest": "quest_kill"
+            },
+            {
+                "text":"Im guessing your not able to complete this task.",
+                "response":"I might be able to, but I feel you are more equipped to finish this task",
+                "conditional":"quest_kill_complete"
+            },
+            {
+                "text":"Well, I gotta go.",
+                "response":"Stay safe on your journey",
+                "farewell":true
+            }
+        ],
+        "branches":[
+            {
+                "complete_quest":{
+                    "response":"You've done it. You have saved this town! You truly are a hero!",
+                    "options":[
+                        {
+                            "text":"Thank you.",
+                            "response":"No, thank you. I grant you the title of oversear of the peaks. Let more mountain tops be protected by you and many more!",
+                            "farewell":true
+                        },
+                        {
+                            "text":"It's no big deal",
+                            "response":"No need to be so humble. You did something great. I grant you the title of oversear of the peaks. Let more mountain tops be protected by you and many more!",
+                            "farewell":true
+                        }
+
+                    ]
+                }
+            }
+        ]
+
 
     },
 
@@ -16,9 +55,9 @@
                 "response":"I say what the people are feeling in the streets. Spreading the complaints held in every ceiling and house seats."
             },
             {
-                "text":"You need any help with anything?",
-                "response":"A liar, a goblin and a theif stole my most recent poem. He also had an accomplice.",
-                "next":"offer_quest"
+                "text":"Goodbye",
+                "response":"Farewell, farwell. Have asafe journey. Let no bad luck befell you!",
+                "farewell":true
             }
         ],
         "offer_quest":{
@@ -82,7 +121,7 @@
             {
                 "text":"Nah, I will pass.",
                 "response":"No worries.",
-                "next":"options"
+                "goback":true
             }
         ]
 
@@ -118,6 +157,10 @@
         {"drink":[
             {
                 "text":"Vodka for 35 gold"
+            },
+            {
+                "text":"Actually I'm good for alcohol.",
+                "goback":true
             }
         ],
         "what_you_know":[
@@ -135,7 +178,7 @@
             },
             {
                 "text":"I don't feel as curious as I thought I would",
-                "next":"options"
+                "goback":true
             }
         ]
         }
@@ -152,6 +195,11 @@
                 "text":"Actually I am here for a reason. To kill the beast thats rumored in the town.",
                 "response":"Oh, you're a bounty hunter. I highly reccomend that you don't try and kill the beast. It can destoy your insides in a second and fighting it could be a danger to the town.",
                 "next":"kill_beast"
+            },
+            {
+                "text":"I will be off then",
+                "response":"See you again travler, and enjoy what the town has",
+                "farewell":true
             }
         ],
         "branches":[
@@ -159,11 +207,67 @@
                 "kill_beast":
                 [
                     {
-                        "":""
+                        "text":"Why not?",
+                        "response":"I'm trying to save you young one. Please listen to this old man's words."
+                    },
+                    {
+                        "text":"Why do you not want to kill it? The darkness clearly depresses your people!",
+                        "response":"Because I have seen too much death with this creature. I dont want to see annother condemed to it."
+                    },
+                    {
+                        "text":"You are truly sure there is no way to kill the beast",
+                        "response":"There is no possible way for you to kill it."
+                    },
+                    {
+                        "text":"I will be off then",
+                        "response":"See you again travler, and enjoy what the town has",
+                        "farewell":true
                     }
 
                 ]
             }
         ]
+    },
+    "dialouge_narukami":{
+        "greetings":"How is it going?",
+        "options":[
+            {
+                "text":"Who are you?",
+                "response":"I'm the librarian, and this is the narukami family library."
+            },
+            {
+                "text":"How are you in charge of this place at a young age.",
+                "response":"My dad passed away not too long after the beast came about, so natrually I inherited this place."
+            },
+            {
+                "text":"So, do you maybe have any books on the beast?",
+                "response":"Yeah, but it depends on why you want it? Last person who read them did some bad things, but I can't say more than that.",
+                "next":"why_book"
+            },
+            {
+                "text":"I'll see ya around.",
+                "response":"See ya.",
+                "goback":true
+            }
+
+        ],
+        "why_book":[
+            {
+                "text":"To kill the beast. Nothing more and nothing less",
+                "response":"Good answer. Lemme go get them for you.",
+                "goback":true
+            }
+        ]
+
+    },
+    "dialouge_steve":[
+        {
+        "greetings":"Get you potions for a reasonable price!",
+        "options":[
+            {
+            "text":""
+            }
+        ]
     }
+    ]
 }
