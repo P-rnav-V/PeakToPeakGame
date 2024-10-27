@@ -31,10 +31,10 @@ item_003 = {
 }
 
 item_004 = {
-    "id" : "item_004"
-    "name": "Silver Sword"
-    "type": "weaponM"
-    "description": "A silver blade perfect for destroying unworldly creatures."
+    "id" : "item_004",
+    "name": "Silver Sword",
+    "type": "weaponM",
+    "description": "A silver blade perfect for destroying unworldly creatures.",
     "damage": 10,
     "value": 50
 }

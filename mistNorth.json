@@ -1,6 +1,171 @@
+[
 {
-    "id":"mist_zone_entrance",
+    
+    "id":"mist_zone_eastnorth_entrance",
     "name":"",
-    "description":""
+    "description":"",
+    "directions":{
 
+    },
+    "items":"",
+    "is_mist_zone":true
+
+
+},
+{
+    "id":"mist_zone_eastnorth_enterance",
+    "name":"Mist Zone Enternace",
+    "description":" The thick mist covers the true shape of the mountain. They was it flowed in the air looked deceptivley playful.",
+    "directions":{
+        "south":{
+            "file": "assets/maps/mapEast.json",
+            "entry_point": "outer_courtyard",
+            "name": "Slaver Town"},
+        "north":"mist_mountainside"
+
+
+    },
+    "items":"",
+    "is_mist_zone":true
+
+
+},
+{
+    "id":"mist_mountainside",
+    "name":"Mountanside Foot Path",
+    "description":"The path was twisting and uneven. You needed to be careful with your steps. The fog may make it less clear which way you need to go.",
+    "directions":{
+        "south":"mist_zone_eastnorth_enterance",
+        "north":"mist_road",
+        "east":"mist_mountainside_slope"
+
+    },
+    "items":"",
+    "is_mist_zone":true
+
+
+},
+{
+    "id":"mist_mountainside_slope",
+    "name":"Slope",
+    "description":"The slope of the mountain. The traction under your feet isn't that good, but you need to fight against the pullign force of gravity in order to traverse the mountain safely",
+    "directions":{
+        "west":"mist_mountainside",
+        "north":"mist_foot_east"
+
+    },
+    "items":"",
+    "is_mist_zone":true
+
+
+},
+{
+    "id":"mist_road",
+    "name":"Pothole filled road",
+    "description":"The road you walk on is filled with pockets of heavy fog in its potholes. Boiling with poison ready to kill if you dump your face in the toxic dish. 'Becareful where you step', a coroded sign in the distance says.",
+    "directions":{
+        "south":"mist_mountainside",
+        "east":"mist_foot_east"
+
+    },
+    "items":"",
+    "is_mist_zone":true   
+},
+{
+    "id":"mist_foot_east",
+    "name":"Foot of Eastern Mountain",
+    "description":"You now at the foot of the mountain. You go further in the valley of fog or commit to the dangerous of a blindish climb.",
+    "directions":{
+        "east":"mist_cliffside",
+        "north":"mist_valley_north_east",
+        "south":"mist_mountainside_slope",
+        "west":"mist_road"
+
+    },
+    "items":"",
+    "is_mist_zone":true  
+},
+{
+    "id":"mist_valley_north_east",
+    "name":"Valley of Kipu",
+    "description":"The your in the deepest part between thed next town and the most previous. You are far away from anyone and the territory is dangerous. Threats of both the physical and mental variety may appear before you.",
+    "directions":{
+        "north":"mist_foot_north",
+        "south":"mist_foot_east"
+    },
+    "items":"",
+    "is_mist_zone":true
+},
+{
+    "id":"mist_cliffside",
+    "name":"Cliffside",
+    "description":"The edge of a cliff. If you are not careful you could slip off. You wonder how this place could have looked if the mist was gone. Who knows, would probably be a boring view.",
+    "directions":{
+        "west":"mist_foot_east"
+    },
+    "items":"",
+    "is_mist_zone":true
+},
+{
+    "id":"mist_foot_north",
+    "description":"Your at the foot of the north mountain. It was probably one of the tallest mountains youve seen in the region. yet somehow the fog was still almost reaching its top, as if it's limiting the region on purpose.",
+    "name":"North Mountain Foot",
+    "directions":{
+        "south":"mist_valley_north_east",
+        "west":"mist_north_path"
+
+    },
+    "items":"",
+    "is_mist_zone":true
+},
+{
+    "id":"mist_north_path",
+    "name":"Path",
+    "description":"The path was strangley clear but the area began to feel colder than before.",
+    "directions":{
+        "north":"mist_platue",
+        "east":"mist_foot_north",
+        "west":"mist_north_slope"
+
+    },
+    "items":"",
+    "is_mist_zone":true
+},
+{
+    "id":"mist_north_slope",
+    "name":"The slope was step and but the soil beneath your feet was frozen together so it didn't slip underneath your shoes. The frost was coloured slightly due to fog.",
+    "description":"",
+    "directions":{
+        "north":"mist_platue",
+        "west":"mist_north_path"
+
+    },
+    "items":"",
+    "is_mist_zone":true
+},
+{
+    "id":"mist_platue",
+    "name":"Platue",
+    "description":"The mist is almost receding from the mountain. It's not as thick buts its just as deadly. You better get out as fast as possible.",
+    "directions":{
+        "north":"mist_zone_north enterance",
+        "south":"mist_north_slope"
+    },
+    "items":"",
+    "is_mist_zone":true
+},
+{
+    "id":"mist_zone_north_entrance",
+    "name":"Vouri Järvi is on one side of you and the mist filled valley is on the opposite.",
+    "description":"",
+    "directions":{
+        "north":{
+            "file": "assets/maps/mapNorth.json",
+            "entry_point": "north_village_exit",
+            "name": "Vouri Järvi"},
+        "south":"mist_platue"
+    },
+    "items":"",
+    "is_mist_zone":true
 }
+]

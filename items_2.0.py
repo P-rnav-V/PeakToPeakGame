@@ -129,6 +129,9 @@ item_005 = {
 item_006 = {
     "key":{
         "id":"magic_flute",
+        "name":"Magic FLute",
+        "type":"key",
+        "description":"A well crafted instrument that gives off a magical aura as you hold it."
 
     }
 }

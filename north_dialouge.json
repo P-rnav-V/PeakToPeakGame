@@ -103,25 +103,9 @@
                 "response":"Ever since that damn beast destroyed the sky, no light has shone through with those thick clouds."
             },
             {
-                "text":"Can I buy a night stalk",
-                "response":"Sure, it cost 35 gold.",
-                "next":"purchase_nstalk"
-            },
-            {
                 "text":"Goodbye",
                 "response":"Well, Ill see ya around stranger",
                 "farewell": true
-            }
-        ],
-        "purchase_nstalk":[
-            {
-                "text":"Sure",
-                "response":"No problem. Here ya go."
-            },
-            {
-                "text":"Nah, I will pass.",
-                "response":"No worries.",
-                "goback":true
             }
         ]
 
@@ -154,15 +138,7 @@
             }
         ],
         "branches":[
-        {"drink":[
-            {
-                "text":"Vodka for 35 gold"
-            },
-            {
-                "text":"Actually I'm good for alcohol.",
-                "goback":true
-            }
-        ],
+        {
         "what_you_know":[
             {
                 "text":"So, do you know what the beast in the sky is?",
@@ -254,7 +230,7 @@
         "why_book":[
             {
                 "text":"To kill the beast. Nothing more and nothing less",
-                "response":"Good answer. Lemme go get them for you.",
+                "response":"Good answer. I'll just tell you myself. You just gotta be strong. Most of the people who fought that thing never even had a single wrestling match in their life.",
                 "goback":true
             }
         ]
