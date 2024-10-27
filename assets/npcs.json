@@ -126,7 +126,7 @@
     "description": "A former warlord, Temujin was enslaved by his rival after being defeated in battle. Most of his men were killed, and his wife Borte was enslaved too. He longs for the day when he can rescue her.",
     "dialogue_id": "dialogue_temujin",
     "inventory": [],
-    "quest_id": "quest_dungeon",
+    "quest_id": "quest_borte_rescue",
     "location_id": "thiefs_layer"
   },
   "npc_borte": {

@@ -164,7 +164,7 @@ class Player:
             return all(item in self.inventory for item in items)
         return False
 
-    def display_quest_log(self):
+    def display_quest_log(self, npc_list):
         print("\n=== Quest Log ===")
 
         # Display active quests
@@ -181,6 +181,16 @@ class Player:
                     elif obj_type == 'kill':
                         print(
                             f"  Objective: Kill {objective['amount']} {objective['target']} (Progress: {objective['progress']}/{objective['amount']})")
+                    elif obj_type == 'talk':
+                        npc_name = npc_list.get(objective['target'], objective['target'])
+                        status = objective['amount'] == objective['progress']
+                        if status:
+                            status = "Complete"
+                        else:
+                            status = "Incomplete"
+                        print(
+                            f" Objective: Talk to {npc_name}: {status}"
+                        )
         else:
             print("No active quests.")
 

@@ -8,6 +8,8 @@ class GameManager:
         self.quest_manager = quest_manager
         self.map_manager = map_manager
 
+        self.npc_name_map = {npc.id: npc.name for npc in npc_list}
+
     def process_command(self, player, quest_manager, command):
         """Process player commands and route to appropriate handlers."""
         command = command.lower()
@@ -19,6 +21,10 @@ class GameManager:
             npc_name = command.replace('talk to', '').strip()
             self.talk_to_npc(npc_name, player, quest_manager)
 
+        elif command.startswith('combat') or command in ['c', 'fight']:
+        # combat()
+            pass
+
         elif command.startswith("kill"):
             enemy_type = command[len("kill "):].strip()
             self.kill_enemy(player, enemy_type)
@@ -27,7 +33,7 @@ class GameManager:
             player.check_inventory()
 
         elif command in ['quest log', 'quests', 'ql'] or command.startswith('quest') or command.startswith('log'):
-            player.display_quest_log()
+            player.display_quest_log(self.npc_name_map)
 
         elif command.startswith('look at'):
             npc_name = command.replace('look at', '').strip()
@@ -105,7 +111,7 @@ class GameManager:
             dialogue_id = matched_npc.dialogue_id
 
             # Start conversation by passing the dialogue_id instead of the NPC name
-            self.dialogue_manager.start_conversation(dialogue_id, player, quest_manager)
+            self.dialogue_manager.start_conversation(dialogue_id, player, quest_manager, self)
         else:
             print(f"No NPC named '{npc_name}' found here.")
 
@@ -119,3 +125,10 @@ class GameManager:
             print(f"{matched_npc.name}: {matched_npc.description}")
         else:
             print(f"Could not find an NPC named '{npc_name}' here.")
+
+    def get_npc_by_dialogue_id(self, dialogue_id):
+        for npc in self.npc_list:
+            if npc.dialogue_id == dialogue_id:
+                return npc.id
+
+        return None

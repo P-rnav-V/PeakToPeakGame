@@ -11,8 +11,8 @@ class DialogueManager:
         """Fetch the dialogue for a given NPC by name."""
         return self.dialogue_data.get(f"dialogue_{npc_name}", None)
 
-    def start_conversation(self, dialogue_id, player, quest_manager):
-        """Starts a conversation based on the given dialogue ID and stays in the loop until farewell."""
+    def start_conversation(self, dialogue_id, player, quest_manager, game_manager):
+        """Starts a conversation based on the given dialogue ID."""
         npc_dialogue = self.dialogue_data.get(dialogue_id)
 
         if not npc_dialogue:
@@ -22,7 +22,14 @@ class DialogueManager:
         # Print the NPC greeting and start the conversation loop
         print(f"{npc_dialogue['greeting']}")
 
-        # Stay in dialogue loop until farewell option is chosen
+        # Assuming npc_id is part of dialogue_id or you have a way to associate the NPC
+        npc_id = game_manager.get_npc_by_dialogue_id(dialogue_id)
+
+
+        # Update quest progress related to 'talk' objectives
+        quest_manager.update_quest_on_talk(npc_id, player)
+
+        # Proceed with the conversation loop
         self.dialogue_loop(npc_dialogue['options'], npc_dialogue.get('branches', {}), player, quest_manager)
 
     def dialogue_loop(self, options, branches, player, quest_manager):

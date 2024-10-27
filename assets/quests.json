@@ -82,7 +82,7 @@
     "objectives": [
       {
         "type": "fetch",
-        "target": "whisperleaf",
+        "items": ["whisperleaf"],
         "amount": 1,
         "progress": 0
       }
@@ -197,7 +197,7 @@
     },
     "status": "inactive"
   },
-  "quest_dungeon": {
+  "quest_borte_rescue": {
     "name": "Rescuing Borte",
     "description": "You have to enter the dungeon and fight the guard stationed there in order to rescue Temujin's wife Borte.",
     "giver_npc": "temujin",

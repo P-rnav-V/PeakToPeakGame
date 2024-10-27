@@ -95,15 +95,6 @@ class QuestManager:
         # All objectives met
         return True
 
-    def update_quest_on_talk(self, npc_id, player):
-        """Update quest progress when the player talks to a specific NPC."""
-        for quest in player.quests['active_quests']:
-            for objective in quest['objectives']:
-                if objective['type'] == 'talk' and objective['target'] == npc_id:
-                    # Update progress for the 'talk' objective
-                    if objective['progress'] < objective['amount']:
-                        objective['progress'] += 1
-
     def complete_quest(self, quest_id, player):
         """Complete a quest and move it to the player's completed quests."""
         if quest_id in player.quests['active_quests']:

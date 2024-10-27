@@ -1,126 +1,29 @@
 {
-    "id": "player",
-    "name": "Oskar",
-    "level": 1,
-    "experience": 0,
-    "gold": 50,
-    "stats": {
-        "health": 60,
-        "mana": 50,
-        "strength": 10
-    },
-    "inventory": [
-        "heirloom_sword",
-        "heirloom_sword",
-        "elven_herbs"
-    ],
-    "equipment": {},
-    "location_id": "mag_citadel",
-    "current_map": "assets/maps/mapFarEast.json",
-    "quests": {
-        "active_quests": [],
-        "completed_quests": [
-            {
-                "name": "Sword Retrieval",
-                "description": "Sneak into the military barracks and confront the officer's beast, then bring back the stolen sword from his living quarters.",
-                "giver_npc": "officer",
-                "objectives": [
-                    {
-                        "type": "fetch",
-                        "items": [
-                            "heirloom_sword"
-                        ],
-                        "amount": 1,
-                        "progress": 1,
-                        "description": "Bring back the stolen sword from the officer's quarters."
-                    }
-                ],
-                "rewards": {
-                    "gold": 50,
-                    "items": [
-                        "chinese_hook_sword"
-                    ]
-                },
-                "status": "complete",
-                "id": "quest_father_sword"
-            },
-            {
-                "name": "Ghost Hunt",
-                "description": "The Accadian Noble has asked you to clear one of his mansions of an ancient ghost that was summoned there by an elven curse.",
-                "giver_npc": "accadian_noble",
-                "objectives": [
-                    {
-                        "type": "kill",
-                        "target": "ancient_ghost",
-                        "amount": 1,
-                        "progress": 1,
-                        "description": "Track down and defeat the ancient ghost terrorizing the old mansion."
-                    }
-                ],
-                "rewards": {
-                    "gold": 100,
-                    "items": []
-                },
-                "status": "complete",
-                "id": "quest_bounty_ghost"
-            },
-            {
-                "name": "Robbing the Robbers",
-                "description": "Sneak into the thief's lair and steal a large batch of their stolen elven herbs.",
-                "giver_npc": "thief_lord",
-                "objectives": [
-                    {
-                        "type": "fetch",
-                        "items": [
-                            "elven_herbs"
-                        ],
-                        "amount": 1,
-                        "progress": 1,
-                        "description": "Find and retrieve the stolen elven herbs."
-                    }
-                ],
-                "rewards": {
-                    "gold": 50,
-                    "items": []
-                },
-                "status": "complete",
-                "id": "quest_elven_herbs"
-            },
-            {
-                "id": "quest_bounty_002",
-                "name": "First Bounty",
-                "description": "Ashmyr the secretive has given you a very dangerous task! It is to find and hunt a dangerous individual in the mist. Ensure you complete this bounty because who knows what Ashmyr may do if you don't...",
-                "giver_npc": "",
-                "objectives": [
-                    {
-                        "type": "kill",
-                        "target": "mist_bandit_far_east",
-                        "amount": 1,
-                        "progress": 1
-                    }
-                ],
-                "status": "complete"
-            },
-            {
-                "name": "Second Bounty",
-                "description": "The great warlord Jaehaerys II Baratheon the Mighty has given you a royal task: to find and eliminate a person called 'Targaryen,' who is responsible for killing two elder villagers. Targaryen apparently resides in the mist zone, where you will likely find him. Be warned! He is said to be extremely skilled in combat.",
-                "objectives": [
-                    {
-                        "type": "kill",
-                        "target": "targaryen",
-                        "amount": 1,
-                        "progress": 1
-                    }
-                ],
-                "rewards": {
-                    "gold": 90,
-                    "items": [
-                        "sword"
-                    ]
-                },
-                "status": "complete",
-                "id": "quest_bounty_003"
-            }
-        ]
-    }
+  "id": "player",
+  "name": "Oskar",
+  "level": 1,
+  "experience": 0,
+  "gold": 50,
+  "stats": {
+    "health": 40,
+    "mana": 50,
+    "strength": 10
+  },
+  "inventory": [
+    "heirloom_sword",
+    "heirloom_sword",
+    "elven_herbs",
+    "healroot",
+    "ore",
+    "laser_stone",
+    "whisperleaf"
+  ],
+  "equipment": {},
+  "location_id": "thiefs_layer",
+  "current_map": "assets/maps/mapEast.json",
+  "quests": {
+    "active_quests": [],
+    "completed_quests": [
+    ]
+  }
 }
