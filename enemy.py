@@ -1,11 +1,11 @@
 
 goblin ={
-        "id" : "monster_000",
         "name" : "Goblin",
+        "health":50,
+        "damage":20
 } 
 
 ghoul ={
-    "id": "mist_ghoul",
     "name": "Ghoul",
     "desc": """You encounter a creature that looks human but upon further inspection you
              realise something horrific. Their skin is a pale green blue. The type you would see
@@ -20,7 +20,6 @@ ghoul ={
     }
 
 vampire ={
-    "id": "vampire",
     "name": "Vampire",
     "desc": """You felt a chill creep down your neck. You heard something squeak behind you. 
             As you move forward you see a man. A man with a figure that was well built considering
@@ -34,7 +33,6 @@ vampire ={
 }
 
 shadow_mimic ={
-    "id": "mimic",
     "name": "Shadow Mimic",
     "desc": """You feel something touch your feet. You look behind you and all you see is your shadow.
             You then look up to see if maybe something flew over, but all you see is the dim sun trying
@@ -48,7 +46,6 @@ shadow_mimic ={
 }
 
 mist_demon ={
-    "id":"demon",
     "name":"Mist Demon",
     "desc":"""Your breathing feels strained. As if each breath is becoming harder and harder. You feel like you 
                 are breathing in a weird mixture of smoke and water. The pain of the fluid filling your lungs is
@@ -88,7 +85,6 @@ clay_person_encounter = {
 }
 
 lost_soilder = {
-    "id":"soilder",
     "name":"Lost Soilder",
     "desc":"""As you walk you hear another persons footsteps. They sounded heavy. As the steps got louder and louder,
                 your heart began to beat faster and faster. Their breathing became audible and you turn around to see
@@ -100,7 +96,6 @@ lost_soilder = {
 }
 
 merkit_bandit = {
-    "id":"merkit_bandit",
     "name":"Merkit Bandit",
     "desc":"""In a large thick coat appproached a person. They were carrying a sword in one hand and had a slingshot in
                 the other. He was tall and had a thick beard. He was clad in several metal oranments, some his own, 
@@ -111,7 +106,6 @@ merkit_bandit = {
 }
 
 anciet_ghost = {
-    "id":"ancient_ghost",
     "name":"Anciet Ghost",
     "desc":"""You hear rattling of the shackles and a loud gasp nearby. A haunting presence is felt behind you.
             It decides to become more obvious to your eyes. A ghost, and one who looks to have left the mortal coil
@@ -124,7 +118,6 @@ anciet_ghost = {
 }
 
 witch ={
-    "id":"witch",
     "name":"Witch",
     "desc":"""You hear a cackle ahead of you. It scratched your ears in an uncomfortable way. You see a wizz go past you.
             The laughing gets louder and you hear a loud wooden thud. From the mist emarges a woman with large broom.
@@ -135,7 +128,6 @@ witch ={
 }
 
 ice_crow = {
-    "id":"ice_crow",
     "name":"The Giant Ice Crow",
     "desc":"""You hear flapping in the clouds. Snow and frost starts flying around in a swirl away from one locations. First its claws land down on the ground.
             Next you see its giant wings flap down on the ground. Its wingspan was large enough to over the enitre ton hall but the feathers were as big as a
@@ -146,14 +138,10 @@ ice_crow = {
     "health":1230
 }
 
-encounter = {
-    clay_person_encounter
-    
-}
 
 boss = ice_crow
 
 
-monster =[
-    goblin, ghoul, vampire, shadow_mimic, clay_person_fight
+enemies_data =[
+    goblin, ghoul, vampire, shadow_mimic, witch, anciet_ghost, merkit_bandit, lost_soilder, mist_demon
 ]
