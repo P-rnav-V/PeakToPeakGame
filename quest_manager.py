@@ -97,7 +97,38 @@ class QuestManager:
 
     def complete_quest(self, quest_id, player):
         """Complete a quest and move it to the player's completed quests."""
-        if quest_id in player.quests['active_quests']:
-            player.quests['active_quests'].remove(quest_id)
-            player.quests['completed_quests'].append(quest_id)
-            player.save()
+
+        # Find the quest in the active quests list
+        quest = next((q for q in player.quests['active_quests'] if q['id'] == quest_id), None)
+
+        if not quest:
+            print(f"Quest {quest_id} not found in active quests.")
+            return
+
+        # Move the quest from active to completed quests
+        player.quests['active_quests'].remove(quest)
+        player.quests['completed_quests'].append(quest)
+        print(f"Quest '{quest['name']}' completed!")
+
+        # Handle quest rewards (items, gold, experience)
+        rewards = quest.get('rewards', {})
+
+        # Give item rewards
+        for item_name in rewards.get('items', []):
+            player.inventory_manager.add_item(item_name, current_room=None)
+            print(f"Received item: {item_name}")
+
+        # Give gold reward
+        gold_reward = rewards.get('gold', 0)
+        if gold_reward > 0:
+            player.gold += gold_reward
+            print(f"Received {gold_reward} gold.")
+
+        # Give experience reward
+        exp_reward = rewards.get('experience', 0)
+        if exp_reward > 0:
+            player.experience += exp_reward
+            print(f"Received {exp_reward} experience points.")
+
+        # Save the player's updated state
+        player.save()

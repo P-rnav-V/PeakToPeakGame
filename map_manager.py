@@ -25,6 +25,12 @@ class MapManager:
             print("You are in an unknown location.")
             return
 
+        # Check for enemies in the room
+        if 'enemies' in location and location['enemies']:
+            enemy_id = location['enemies'][0]  # Take the first enemy for now
+            print(f"Enemy {enemy_id} is in the room.")
+            return enemy_id  # Return the enemy ID to use in combat
+
         # Print a formatted header for the room
         print(f"\n=== {location['name'].upper()} ===")
         print(location['description'])
@@ -82,7 +88,7 @@ class MapManager:
 
     def move_player(self, player, direction, npc_list):
         """Move the player in a specified direction and handle inter-map transitions."""
-        current_location = self.map_data[player.location_id]
+        current_location = self.map_data.get(player.location_id)
         directions = current_location.get('directions', {})
 
         if direction in directions:
@@ -90,42 +96,63 @@ class MapManager:
 
             # Handle inter-map transitions (dict)
             if isinstance(next_location_info, dict):
-                new_map_file = next_location_info['file']
-                entry_point = next_location_info['entry_point']
+                new_map_file = next_location_info.get('file')
+                entry_point = next_location_info.get('entry_point')
+
+                if not new_map_file or not entry_point:
+                    print("Error: Missing file or entry point for map transition.")
+                    return None
 
                 # Load the new map and update the player's location
                 new_map_data = self.load_map(new_map_file)
                 if new_map_data:
-                    self.map_data = new_map_data
+                    self.map_data = new_map_data  # Switch to the new map's data
                     player.move_to(entry_point, new_map_file)
                     self.current_map_file = new_map_file
                     print(f"\nYou have entered {next_location_info['name']}.")
+                    next_location = self.map_data.get(entry_point)
+                    if not next_location:
+                        print(f"Error: No location data found for entry point '{entry_point}' in the new map.")
+                        return None
                     self.describe_location(player, npc_list)
+                    return next_location
                 else:
                     print("Error: Failed to load the new map.")
+                    return None
 
             # Handle normal movement within the same map (string)
             elif isinstance(next_location_info, str):
-                print(next_location_info)
-                next_location = self.map_data[next_location_info]
+                next_location = self.map_data.get(next_location_info)
 
+                if not next_location:
+                    print(f"Error: No location data found for {next_location_info}.")
+                    return None  # Return None if the next location does not exist
+
+                # Check if the location is hidden
                 if next_location.get('hidden', False):
-                    if not player.has_condition_to_unhide(next_location['required_items']):
-                        print(f"Cannot go {direction} from here.")
-                        return  # Block movement to the hidden room
-                elif next_location.get('is_mist_zone', False):
+                    required_items = next_location.get('required_items', [])
+                    if not player.has_items(required_items):
+                        print(f"Cannot go {direction}. You need {', '.join(required_items)} to enter.")
+                        return None  # Player lacks required items, block the movement
+
+                # Check if it's a mist zone and apply mist damage
+                if next_location.get('is_mist_zone', False):
                     mist_damage = 5
                     player.take_damage(mist_damage)
-                # Check if there are item requirements
-                required_items = next_location.get('required_items', [])
-                if required_items and not player.has_items(required_items):
-                    print(f"You need {', '.join(required_items)} to enter {next_location['name']}.")
-                else:
-                    player.move_to(next_location_info)
-                    self.describe_location(player, npc_list)
+
+                # Update the player's location
+                player.location_id = next_location_info
+                print(f"\nMoved to {next_location['name']}.")
+                self.describe_location(player, npc_list)
+                return next_location
+
+            else:
+                print("Error: Invalid direction or unsupported map transition format.")
+                return None
 
         else:
             print(f"Cannot go {direction} from here.")
+            return None
 
     def display_mist_warning(self, player):
         """Display a warning when the player is in a mist zone."""

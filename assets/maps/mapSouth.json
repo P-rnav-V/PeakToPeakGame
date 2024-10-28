@@ -10,6 +10,7 @@
             "west": "tavern_exterior"
         },
         "npcs": [],
+        "enemies": ["mist_bandit_south"],
         "items": []
     },
     "village_entrance": {
@@ -67,7 +68,7 @@
             "in": "blacksmith_forge_interior"
         },
         "npcs": [],
-        "items": []
+        "items": ["ore"]
     },
     "blacksmith_forge_interior": {
         "id": "blacksmith_forge_interior",

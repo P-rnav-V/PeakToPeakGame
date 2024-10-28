@@ -54,7 +54,7 @@
     },
     "npcs": [],
     "items": [],
-    "enemies": []
+    "enemies": ["ancient_ghost"]
   },
   "blacksmith": {
     "id": "blacksmith",
@@ -79,7 +79,7 @@
     "name": "Town Outer Courtyard",
     "description": "You enter the outer courtyard and witness the mighty walls and barracks. Soldiers train in martial arts and classic sword fighting. In front of you is the large northern gate fiercely guarded by two giants.",
     "directions": {
-      "north": "mist_zone_3",
+      "north": "mist_world_portal",
       "east": "thiefs_layer",
       "south": "nobles_house",
       "west": "elven_mage_tower"
@@ -145,5 +145,18 @@
     ],
     "npcs": [],
     "enemies": []
+  },
+  "mist_world_portal": {
+    "id": "mist_world_portal",
+    "name": "Mist World Portal",
+    "description": "You just entered into the strange portal and now find yourself in a strange world full of mist, you finally encounter the strange beast you have been looking for across the lands.",
+    "directions": {
+      "south": "outer_courtyard"
+    },
+    "npcs": [],
+    "items": [],
+    "enemies": [
+      "Mountain_Overlord"
+    ]
   }
 }

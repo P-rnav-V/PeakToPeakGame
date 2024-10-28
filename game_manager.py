@@ -1,12 +1,16 @@
 import difflib
+import sys
+
+from enemy_definitions import enemy_definitions
 
 
 class GameManager:
-    def __init__(self, npc_list, dialogue_manager, quest_manager, map_manager):
+    def __init__(self, npc_list, dialogue_manager, quest_manager, map_manager, combat_manager):
         self.npc_list = npc_list
         self.dialogue_manager = dialogue_manager
         self.quest_manager = quest_manager
         self.map_manager = map_manager
+        self.combat_manager = combat_manager  # Add the combat manager
 
         self.npc_name_map = {npc.id: npc.name for npc in npc_list}
 
@@ -15,15 +19,28 @@ class GameManager:
         command = command.lower()
         if command.startswith('go '):
             direction = command.split()[1]
-            self.map_manager.move_player(player, direction, self.npc_list)
+            previous_room = player.location_id
+            print(f"Previous: {previous_room}")
+            current_room = self.map_manager.move_player(player, direction, self.npc_list)
+            print(f"Current: {current_room}")
+
+            # Check if we successfully moved to a valid room
+            if current_room is None:
+                print("No valid room to move into.")
+                return  # Exit early if the room is invalid
+
+            # Engage in combat if there's an enemy in the room
+            enemy_id = self.map_manager.describe_location(player, self.npc_list)
+            if enemy_id:
+                print(f"Enemy spotted! Starting combat.")
+                self.combat_manager.combat(enemy_id, current_room, previous_room)
 
         elif command.startswith('talk to'):
             npc_name = command.replace('talk to', '').strip()
             self.talk_to_npc(npc_name, player, quest_manager)
 
-        elif command.startswith('combat') or command in ['c', 'fight']:
-            # combat()
-            pass
+        elif command in ['check equipment', 'equipment']:
+            player.check_equipment()
 
         elif command.startswith("kill"):
             enemy_type = command[len("kill "):].strip()
@@ -67,6 +84,10 @@ class GameManager:
             item_name = command[len("remove "):].strip()
             player.remove_item(item_name)
             player.save()
+
+        elif command in ['quit', 'q']:
+            print("Thanks for playing!")
+            sys.exit()
         else:
             print("Unrecognized command.")
 

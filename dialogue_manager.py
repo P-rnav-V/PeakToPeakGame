@@ -131,7 +131,7 @@ class DialogueManager:
         if player.has_active_quest(quest_id, quest_manager):
             if player.check_quest_completion(quest_id):
                 # Complete the quest and move it to completed quests
-                player.complete_quest(quest_id)
+                quest_manager.complete_quest(quest_id, player)
                 print(f"Quest '{quest_id}' has been completed!")
             else:
                 print(f"You haven't completed the objectives for quest '{quest_id}' yet.")

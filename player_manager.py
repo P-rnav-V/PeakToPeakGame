@@ -1,11 +1,11 @@
 import json
 import sys
 from inventory_manager import InventoryManager
-from item_manager import Item, EquippableItem, HealingPotion
+from item_manager import Item, EquippableItem, HealingPotion, item_definitions
 
 
 class Player:
-    def __init__(self, player_data_path='assets/player_data.json'):
+    def __init__(self, item_definitions, player_data_path='assets/player_data.json'):
         self.id = "player"
         self.name = "Oskar"
         self.level = 1
@@ -31,7 +31,7 @@ class Player:
         }
 
         self.player_data_path = player_data_path
-        self.inventory_manager = InventoryManager(self)
+        self.inventory_manager = InventoryManager(self, item_definitions)
         self.load(player_data_path)  # Load player data
 
     def save(self):
@@ -96,7 +96,7 @@ class Player:
                 "completed_quests": data.get('quests', {}).get('completed_quests', [])
             }
 
-            self.inventory_manager = InventoryManager(self)
+            self.inventory_manager = InventoryManager(self, item_definitions)
 
             print("Player data loaded successfully.")
         except (FileNotFoundError, json.JSONDecodeError):
@@ -226,6 +226,29 @@ class Player:
 
             self.save()
 
+    def check_equipment(self):
+        """Display the player's currently equipped weapon and armor."""
+        weapon = self.equipment.get('weapon', None)
+        armor = self.equipment.get('armor', None)
+
+        print("\n=== Current Equipment ===")
+
+        # Check and display the equipped weapon
+        if weapon:
+            # Extract the 'attack' value from the dictionary if present
+            weapon_stat = weapon.stats.get('attack', 0)
+            print(f"Weapon: {weapon.name} (Attack: {weapon_stat})")
+        else:
+            print("Weapon: None equipped")
+
+        # Check and display the equipped armor
+        if armor:
+            # Extract the 'defense' value from the dictionary if present
+            armor_stat = armor.stats.get('defense', 0)
+            print(f"Armor: {armor.name} (Defense: {armor_stat})")
+        else:
+            print("Armor: None equipped")
+
     def display_quest_log(self, npc_list):
         print("\n=== Quest Log ===")
 
@@ -278,7 +301,8 @@ class Player:
 
     def use_healing_potion(self, potion_name):
         """Uses a healing potion from the inventory and restores health."""
-        potion = next((item for item in self.inventory if isinstance(item, HealingPotion) and item.name.lower() == potion_name.lower()), None)
+        potion = next((item for item in self.inventory if
+                       isinstance(item, HealingPotion) and item.name.lower() == potion_name.lower()), None)
 
         if potion:
             self.inventory.remove(potion)
@@ -286,7 +310,8 @@ class Player:
             max_health = 100  # Assuming max health is 100, adjust this as necessary
             if self.stats['health'] > max_health:
                 self.stats['health'] = max_health
-            print(f"Used {potion.name}, restored {potion.healing_amount} health. Current health: {self.stats['health']}.")
+            print(
+                f"Used {potion.name}, restored {potion.healing_amount} health. Current health: {self.stats['health']}.")
             self.save()
         else:
             print(f"No {potion_name} found in inventory.")

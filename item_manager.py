@@ -64,14 +64,25 @@ class HealingPotion(Item):
 
 
 item_definitions = {
-    "iron_sword": EquippableItem("Iron Sword", "weapon", {"attack": 10}, "A sturdy iron sword."),
-    "leather_armour": EquippableItem("Leather Armour", "armor", {"defense": 5}, "A simple leather armor."),
-    "healing_potion": HealingPotion("Health Potion", 50, "Restores 50 health points."),
-    "heirloom_sword": EquippableItem("Heirloom Sword", "weapon", {"attack": 15},
-                                     "A family heirloom sword, sharp and deadly."),
-    "bone_mingan_armor": EquippableItem("Bone Mingan Armor", "armor", {"defense": 8},
-                                        "Armor made from the bones of Mingan."),
+    "knights_sword": EquippableItem("Knight's sword", "weapon", {"attack": 2},
+                                    "A sturdy sword used by knights. Increases base damage by 2x."),
+    "bone_mingan_armor": EquippableItem("Bone Mingan Armor", "armor", {"defense": 2},
+                                        "A strong armor made from the bones of mythical creatures. Increases health by 2x."),
+    "healing_potion": Item("Health Potion", "potion", "Restores 50 health points."),
+    "heirloom_sword": Item("Heirloom Sword", "quest", "A sturdy iron sword gifted to Subutai by his father."),
+    "iron_altegin_armor": EquippableItem("Iron Altegin Armor", "armor", {"defense": 4},
+                                         "A heavy iron armor forged by the Altegin blacksmiths. Increases health by 4x."),
+    "tengris_spirit": EquippableItem("Tengri's Spirit", "armor", {"defense": 6},
+                                     "A mystical armor imbued with the spirit of Tengris. Increases health by 6x."),
     "whisperleaf": Item("Whisperleaf", "herb", "A mystical herb with healing properties."),
+    "katana_sword": EquippableItem("Katana", "weapon", {"attack": 3},
+                                   "A sharp and agile sword. Increases base damage by 3x."),
+    "chinese_hook_sword": EquippableItem("Chinese Hook Sword", "weapon", {"attack": 3.4},
+                                         "An exotic sword with a unique design. Increases base damage by 3.4x."),
+    "afghan_charay_sword": EquippableItem("Afghan Charay Sword", "weapon", {"attack": 4},
+                                          "A renowned sword famous for its craftsmanship. Increases base damage by 4x."),
+    "elven_herbs": Item("Elven Herbs", "herb",
+                        "A batch of Elven herbs, probably stolen from an elven caravan coming south from the Northern Boreal forests."),
     "laser_stone": Item("Laser Stone", "magical", "A mysterious stone with unknown powers."),
     "room_card": Item("Key Card", "key", "A key card, which door is used to open it?"),
     "task_item": Item("Notes", "note", "Come and find me at the square (if you already had, forget this note)"),
@@ -83,6 +94,11 @@ item_definitions = {
     "golden_garbage": Item("Golden Garbage", "treasure",
                            "The ultimate treasure the King of Trash Can is looking for,\nmaybe you can use it to lure the king out?"),
     "best_sword": Item("Salted Fish Sea Emperor", "weapon",
-                       "Strongman who is waving me around\n-ho, ho, ho\n-When all the water flows into the sea,\n-The day all the stars go out,\n-When all things meet in the sea of primordial life,\n-Would you like to have a fight with me?")
-
+                       "Strongman who is waving me around\n-ho, ho, ho\n-When all the water flows into the sea,\n-The day all the stars go out,\n-When all things meet in the sea of primordial life,\n-Would you like to have a fight with me?"),
+    "healroot": Item("Healroot", "herb", "Restores 70 health points."),
+    "ore": Item("Ore", "material", "A chunk of raw metal ore; it might be useful for crafting."),
+    "iron_sword": EquippableItem("Iron Sword", "weapon", {"attack": 10},
+                                 "A sturdy iron sword."),
+    "leather_armour": EquippableItem("Leather Armour", "armor", {"defense": 5},
+                                     "A simple leather armor offering basic protection.")
 }

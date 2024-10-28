@@ -3,11 +3,11 @@
     "name": "Oskar",
     "level": 1,
     "experience": 0,
-    "gold": 50,
+    "gold": 250,
     "stats": {
-        "health": 100,
+        "health": 65,
         "attack": 10,
-        "defense": 10
+        "defense": 15
     },
     "inventory": [
         {
@@ -19,14 +19,6 @@
             }
         },
         {
-            "name": "Leather Armour",
-            "item_type": "armor",
-            "description": "A simple leather armor.",
-            "stats": {
-                "defense": 5
-            }
-        },
-        {
             "name": "Iron Sword",
             "item_type": "weapon",
             "description": "A sturdy iron sword.",
@@ -35,23 +27,64 @@
             }
         },
         {
-            "name": "Iron Sword",
-            "item_type": "weapon",
-            "description": "A sturdy iron sword.",
-            "stats": {
-                "attack": 10
-            }
+            "name": "Ore",
+            "item_type": "material",
+            "description": "A chunk of raw metal ore; it might be useful for crafting."
+        },
+        {
+            "name": "Ore",
+            "item_type": "material",
+            "description": "A chunk of raw metal ore; it might be useful for crafting."
+        },
+        {
+            "name": "Ore",
+            "item_type": "material",
+            "description": "A chunk of raw metal ore; it might be useful for crafting."
+        },
+        {
+            "name": "Ore",
+            "item_type": "material",
+            "description": "A chunk of raw metal ore; it might be useful for crafting."
         }
     ],
     "equipment": {
         "weapon": null,
-        "armor": null
+        "armor": {
+            "name": "Leather Armour",
+            "item_type": "armor",
+            "description": "A simple leather armor offering basic protection.",
+            "stats": {
+                "defense": 5
+            }
+        }
     },
-    "location_id": "tavern_exterior",
+    "location_id": "blacksmith_forge_interior",
     "current_map": "assets/maps/mapSouth.json",
     "quests": {
         "active_quests": [],
         "completed_quests": [
+            {
+                "name": "Rescuing Borte",
+                "description": "You have to enter the dungeon and fight the guard stationed there in order to rescue Temujin's wife Borte.",
+                "giver_npc": "temujin",
+                "objectives": [
+                    {
+                        "type": "talk",
+                        "target": "npc_borte",
+                        "amount": 1,
+                        "progress": 1,
+                        "description": "Reach and free Borte after defeating the guard stationed at the dungeon."
+                    }
+                ],
+                "rewards": {
+                    "gold": 100,
+                    "items": [
+                        "tengris_spirit"
+                    ]
+                },
+                "status": "active",
+                "id": "quest_borte_rescue"
+            },
             {
                 "name": "Bandit Hunt",
                 "description": "Kirill, a man with a mysterious past as a wanderer, mercenary, and hunter, has taken an interest in the bandits lurking in the mists. He\u2019s tasked you with tracking down and eliminating two of these dangerous criminals, a task he might have done himself in years past. The mist is treacherous, and the bandits are cunning, but with Kirill\u2019s experience guiding you, success could mean a well-earned reward.\n\n",
@@ -70,8 +103,25 @@
                         "iron_sword"
                     ]
                 },
-                "status": "complete",
+                "status": "active",
                 "id": "quest_bounty_001"
+            },
+            {
+                "name": "Ore Retrieval",
+                "description": "Garron, the village blacksmith, needs a fresh supply of ore to continue his work. There\u2019s an ore deposit on the outskirts of the village, but the mist is dangerous, and the last crew sent to gather it never returned. Garron is trusting you to retrieve the ore and return safely so he can continue forging weapons and tools for the villagers.",
+                "giver_npc": "npc_garron",
+                "objectives": [
+                    {
+                        "type": "fetch",
+                        "items": [
+                            "ore"
+                        ],
+                        "amount": 1,
+                        "progress": 1
+                    }
+                ],
+                "status": "active",
+                "id": "quest_ore_001"
             }
         ]
     }
