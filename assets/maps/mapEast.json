@@ -85,7 +85,7 @@
       "west": "elven_mage_tower"
     },
     "npcs": [],
-    "items": [],
+    "items": ["afghan_charay_sword", "tengris_spirit"],
     "enemies": []
   },
   "thiefs_layer": {

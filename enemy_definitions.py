@@ -116,6 +116,18 @@ witch = {
     "damage": 35
 }
 
+Mountain_Overlord ={
+    "id":"Mountain_Overlord",
+    "name": "Mountain Overlord",
+    "desc": """The Overlord of the mountain.being feared by all who dare to speak his name. 
+            Born from stone and storm, he is an embodiment of the mountain's wrath, eternal and unyielding. 
+            His gaze is said to wither life itself, and his presence alone can summon avalanches that crush all beneath. 
+            No mortal has seen his face and lived to tell the tale, for he is both the guardian and executioner of the mountain’s secrets.""",
+    "health":250,
+    "damage":20
+}
+
+
 # Enemy dictionary for lookup by ID
 enemy_definitions = {
     "goblin": goblin,
@@ -130,5 +142,6 @@ enemy_definitions = {
     "witch": witch,
     "mist_bandit_south": mist_bandit_south,
     "mist_bandit_far_east": mist_bandit_far_east,
-    "targaryen": targaryen
+    "targaryen": targaryen,
+    "Mountain_Overlord": Mountain_Overlord
 }

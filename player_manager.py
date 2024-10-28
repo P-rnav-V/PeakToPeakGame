@@ -66,7 +66,7 @@ class Player:
 
         with open(self.player_data_path, 'w') as file:
             json.dump(player_data, file, indent=4)
-        print("Player data saved successfully.")
+        # print("Player data saved successfully.")
 
     def load(self, player_data_path):
         """Loads the player's data from a JSON file."""
@@ -164,7 +164,7 @@ class Player:
     def equip_item(self, item):
         """Equip an item if it's in the inventory and update the player's stats."""
         if item in self.inventory:
-            print(f"Item found in inventory: {item.name}, type: {type(item)}")
+            # print(f"Item found in inventory: {item.name}, type: {type(item)}")
             if isinstance(item, EquippableItem):
                 if item.item_type == 'armor':
                     self.equip_armor(item)

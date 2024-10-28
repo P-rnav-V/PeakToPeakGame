@@ -110,11 +110,6 @@
                 "file": "assets/maps/mapEast.json",
                 "name": "Slaver's Village",
                 "entry_point": "slaver_market"
-            },
-            "west": {
-                "file": "assets/maps/mapWest.json",
-                "name": "Hidden Resort",
-                "entry_point": "courtyard"
             }
         },
         "npcs": [],

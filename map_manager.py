@@ -28,7 +28,7 @@ class MapManager:
         # Check for enemies in the room
         if 'enemies' in location and location['enemies']:
             enemy_id = location['enemies'][0]  # Take the first enemy for now
-            print(f"Enemy {enemy_id} is in the room.")
+            # print(f"Enemy {enemy_id} is in the room.")
             return enemy_id  # Return the enemy ID to use in combat
 
         # Print a formatted header for the room
@@ -142,7 +142,7 @@ class MapManager:
 
                 # Update the player's location
                 player.location_id = next_location_info
-                print(f"\nMoved to {next_location['name']}.")
+                # print(f"\nMoved to {next_location['name']}.")
                 self.describe_location(player, npc_list)
                 return next_location
 

@@ -5,61 +5,16 @@
     "experience": 0,
     "gold": 250,
     "stats": {
-        "health": 65,
-        "attack": 10,
+        "health": 100,
+        "attack": 14,
         "defense": 15
     },
     "inventory": [
-        {
-            "name": "Iron Sword",
-            "item_type": "weapon",
-            "description": "A sturdy iron sword.",
-            "stats": {
-                "attack": 10
-            }
-        },
-        {
-            "name": "Iron Sword",
-            "item_type": "weapon",
-            "description": "A sturdy iron sword.",
-            "stats": {
-                "attack": 10
-            }
-        },
-        {
-            "name": "Ore",
-            "item_type": "material",
-            "description": "A chunk of raw metal ore; it might be useful for crafting."
-        },
-        {
-            "name": "Ore",
-            "item_type": "material",
-            "description": "A chunk of raw metal ore; it might be useful for crafting."
-        },
-        {
-            "name": "Ore",
-            "item_type": "material",
-            "description": "A chunk of raw metal ore; it might be useful for crafting."
-        },
-        {
-            "name": "Ore",
-            "item_type": "material",
-            "description": "A chunk of raw metal ore; it might be useful for crafting."
-        }
     ],
     "equipment": {
-        "weapon": null,
-        "armor": {
-            "name": "Leather Armour",
-            "item_type": "armor",
-            "description": "A simple leather armor offering basic protection.",
-            "stats": {
-                "defense": 5
-            }
-        }
     },
-    "location_id": "blacksmith_forge_interior",
-    "current_map": "assets/maps/mapSouth.json",
+    "location_id": "outer_courtyard",
+    "current_map": "assets/maps/mapEast.json",
     "quests": {
         "active_quests": [],
         "completed_quests": [

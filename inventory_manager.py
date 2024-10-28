@@ -11,13 +11,13 @@ class InventoryManager:
 
         # If the current room is provided (e.g., when picking up items from a room)
         if current_room is not None:
-            print(current_room['items'])
+            # print(current_room['items'])
             item = next((i for i in current_room['items'] if i.name.lower() == item_name.lower()), None)
             if item:
                 self.player.inventory.append(item)
                 print(f"{item_name} has been added to inventory.")
                 current_room['items'].remove(item)
-                print(f"{item_name} has been removed from the current room.")
+                # print(f"{item_name} has been removed from the current room.")
                 self.check_quest_updates(item)
             else:
                 print(f"Cannot pick up this item because it does not exist in the current room.")
@@ -78,7 +78,7 @@ class InventoryManager:
         and updates the progress of those objectives without directly changing quest status.
         """
         item_name_lower = item.name.lower()
-        print(f"Checking quest updates for item: {item_name_lower}")
+        # print(f"Checking quest updates for item: {item_name_lower}")
 
         for quest in self.player.quests['active_quests']:
             for objective in quest.get('objectives', []):

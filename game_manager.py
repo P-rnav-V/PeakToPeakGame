@@ -20,9 +20,9 @@ class GameManager:
         if command.startswith('go '):
             direction = command.split()[1]
             previous_room = player.location_id
-            print(f"Previous: {previous_room}")
+            # print(f"Previous: {previous_room}")
             current_room = self.map_manager.move_player(player, direction, self.npc_list)
-            print(f"Current: {current_room}")
+            # print(f"Current: {current_room}")
 
             # Check if we successfully moved to a valid room
             if current_room is None:

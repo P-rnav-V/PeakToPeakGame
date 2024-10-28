@@ -900,5 +900,505 @@
         ]
       }
     }
+  },
+  "receptionist": {
+    "greeting": "Welcome to the Summer Hotel, how can I assist you?",
+    "options": [
+      {
+        "text": "What is this place?",
+        "response": "This is the Summer Hotel, a place for travelers to rest and enjoy the serene atmosphere."
+      },
+      {
+        "text": "I would like a room.",
+        "response": "Certainly! Here's your key. Your room can be found on the west of the hallway!",
+        "state_update": {
+          "room_key_given": true
+        },
+        "inventory_add": "room_card"
+      },
+      {
+        "text": "Goodbye.",
+        "response": "leave Have a nice day!",
+        "farewell": true
+      }
+    ]
+  },
+  "bartender": {
+    "greeting": "What can I get for you?\nA Drink? Some Snacks?\nOr A Little Flames?",
+    "options": [
+      {
+        "text": "Mocktails Mixers Ice.",
+        "response": "A whole powerful piece of music starts playing as the mocktail is served..."
+      },
+      {
+        "text": "The David Martinez.",
+        "response": "You feel an energy surge as if you've become faster."
+      },
+      {
+        "text": "What do you have here?",
+        "response": "Here’s our drink menu:\nWould you like a Mojito, Margarita, or a Bloody Mary?",
+        "next": "drink_menu"
+      },
+      {
+        "text": "Do you know anything about the prophecy?",
+        "response": "Ahh, you mean the story of the trash can king.\nI heard that the warrior is going to fight him in the theater."
+      },
+      {
+        "text": "Goodbye.",
+        "response": "leave Have a nice day!",
+        "farewell": true
+      }
+    ],
+    "branches": {
+      "drink_menu": {
+        "greeting": "Here’s our drink menu:",
+        "options": [
+          {
+            "text": "Mojito",
+            "response": "You ordered a Mojito, refreshing!"
+          },
+          {
+            "text": "Margarita",
+            "response": "You ordered a Margarita, tangy and delicious!"
+          },
+          {
+            "text": "Bloody Mary",
+            "response": "You ordered a Bloody Mary, a classic choice!"
+          },
+          {
+            "text": "Goodbye.",
+            "response": "leave You decided that's enough of drinking.",
+            "farewell": true
+          }
+        ]
+      }
+    }
+  },
+  "trash_can": {
+    "greeting": "This is a trash can.",
+    "options": [
+      {
+        "text": "How are you?",
+        "response": "You wouldn't expect a trash can to talk to you, would you?"
+      },
+      {
+        "text": "Open it!",
+        "response": "Rummaging through trash cans in public is detrimental to your image.",
+        "next": "open_decision"
+      },
+      {
+        "text": "Why am I talking to a trash can?",
+        "response": "leave You left the trash can alone.",
+        "farewell": true
+      }
+    ],
+    "branches": {
+      "open_decision": {
+        "greeting": "After an inner struggle, you made a decision:",
+        "options": [
+          {
+            "text": "Yes, open it.",
+            "response": [
+              "You accidentally knock over the trash can, drawing strange looks from the people around you.",
+              "A stray cat jumps out of the trash can and runs away.",
+              "It is just a trash can, what do you expect inside?",
+              "The trash can returns None. Does it even understand Python?",
+              "It is empty."
+            ]
+          },
+          {
+            "text": "Goodbye.",
+            "response": "leave You left the trash can alone.",
+            "farewell": true
+          }
+        ]
+      }
+    }
+  },
+  "anxious_can": {
+    "greeting": "This is a trash can who looks quite anxious.",
+    "options": [
+      {
+        "text": "Are you okay?",
+        "response": "Ah, the one foretold in the prophecy!\nYou finally arrived, I've been waiting for you for so long...",
+        "next": "prophecy_mission"
+      }
+    ],
+    "branches": {
+      "prophecy_mission": {
+        "greeting": "We have been ruled by the evil King of the Trash Can for a long time.\nThe king of Trash Can canceled all the summer holidays,\nand everyone is gradually descending into madness.\nOnly the legendary Prophecy can defeat the King of the Trash Can to save us.\nTalk to Archimecan if you haven't already; he will lead you to save our summer holiday!",
+        "options": [
+          {
+            "text": "Do I really have to?",
+            "response": "This is something only the one foretold can accomplish.",
+            "next": "important_choice"
+          },
+          {
+            "text": "Why should I help you?",
+            "response": "Because your destiny is intertwined with his fate."
+          }
+        ],
+        "branches": {
+          "important_choice": {
+            "greeting": "It's really important!",
+            "options": [
+              {
+                "text": "Fine, I'll do it.",
+                "response": "Thank you! You are my only hope."
+              },
+              {
+                "text": "Where can I find Archimecan?",
+                "response": "I believe he is in the exhibition."
+              },
+              {
+                "text": "Goodbye.",
+                "response": "leave ...",
+                "farewell": true
+              }
+            ]
+          }
+        }
+      }
+    }
+  },
+  "test_npc": {
+    "greeting": "This is a test NPC which the programmer forgot to delete.",
+    "options": [
+      {
+        "text": "Tell me something.",
+        "response": "I hate Python.",
+        "next": "more_info"
+      },
+      {
+        "text": "What else?",
+        "response": "It will take me forever to finish debugging this."
+      },
+      {
+        "text": "Goodbye.",
+        "response": "leave Goodbye!",
+        "farewell": true
+      }
+    ],
+    "branches": {
+      "more_info": {
+        "greeting": "Here's more information:",
+        "options": [
+          {
+            "text": "Keep going.",
+            "response": "error!!!!!",
+            "next": "details"
+          },
+          {
+            "text": "That's enough.",
+            "response": "hello world"
+          },
+          {
+            "text": "Goodbye.",
+            "response": "leave Alright, see you later!",
+            "farewell": true
+          }
+        ],
+        "branches": {
+          "details": {
+            "greeting": "More details on that:",
+            "options": [
+              {
+                "text": "hello?",
+                "response": "Enjoy playing my game."
+              },
+              {
+                "text": "Goodbye.",
+                "response": "leave I will take my leave now.",
+                "farewell": true
+              }
+            ]
+          }
+        }
+      }
+    }
+  },
+  "math_trash_can": {
+    "greeting": "A trash can that looks like it struggles with numbers.",
+    "options": [
+      {
+        "text": "Can you ask me a math question?",
+        "response": "Here's one: What is 2 + 2?",
+        "next": "math_question"
+      },
+      {
+        "text": "Why are you asking math questions?",
+        "response": "I'm trying to improve, but I keep getting simple things wrong."
+      },
+      {
+        "text": "Goodbye.",
+        "response": "leave You leave the trash can to its number problems.",
+        "farewell": true
+      }
+    ],
+    "branches": {
+      "math_question": {
+        "greeting": "How much is 2 + 2?",
+        "options": [
+          {
+            "text": "It's 4.",
+            "response": "You're right! I always forget that."
+          },
+          {
+            "text": "I don't know.",
+            "response": "Me neither... maybe we can learn together?"
+          },
+          {
+            "text": "Goodbye.",
+            "response": "leave You walk away, leaving the trash can perplexed.",
+            "farewell": true
+          }
+        ]
+      }
+    }
+  },
+  "jack_can": {
+    "greeting": "I am Tom Jack Su the Second, Emperor of Trash Cans! What do you seek?",
+    "options": [
+      {
+        "text": "Your majesty, I seek your favor.",
+        "response": "Ah, flattery will get you far! Bring me something shiny, and I shall consider it."
+      },
+      {
+        "text": "Why do you call yourself the Emperor?",
+        "response": "Because I reign over all trash cans, of course!"
+      },
+      {
+        "text": "Goodbye.",
+        "response": "leave You leave the self-proclaimed emperor to his kingdom of trash.",
+        "farewell": true
+      }
+    ]
+  },
+  "greedy_can": {
+    "greeting": "I wish I had more credits... but working is so tiresome.",
+    "options": [
+      {
+        "text": "Why don't you work for it?",
+        "response": "Work? That's for others! I'd rather just wait for credits to come to me."
+      },
+      {
+        "text": "Here, take some credits.",
+        "response": "Oh! You're too kind! More, please?",
+        "next": "greedy_followup"
+      },
+      {
+        "text": "Goodbye.",
+        "response": "leave You leave the lazy trash can dreaming of riches.",
+        "farewell": true
+      }
+    ],
+    "branches": {
+      "greedy_followup": {
+        "greeting": "I can give you something in return?",
+        "options": [
+          {
+            "text": "You want even more?",
+            "response": "Please?"
+          },
+          {
+            "text": "Here you go.",
+            "response": "Thank you! Here is a shield for you.",
+            "state_update": {
+              "shield_given": true
+            },
+            "inventory_add": "shield"
+          },
+          {
+            "text": "Goodbye.",
+            "response": "leave You left the greedy_can",
+            "farewell": true
+          }
+        ]
+      }
+    }
+  },
+  "riddle_can": {
+    "greeting": "Care for a riddle? Guess right, and you'll get a prize!",
+    "options": [
+      {
+        "text": "Sure, hit me with the first one.",
+        "response": "What has keys but can't open doors?",
+        "next": "riddle_answer"
+      },
+      {
+        "text": "Why do you like riddles?",
+        "response": "Riddles are the spice of life, keeping the mind sharp!"
+      },
+      {
+        "text": "Goodbye.",
+        "response": "leave You walk away, leaving the riddles unsolved.",
+        "farewell": true
+      }
+    ],
+    "branches": {
+      "riddle_answer": {
+        "greeting": "What has keys but can't open doors?",
+        "options": [
+          {
+            "text": "A piano.",
+            "response": "Correct! And your prize shall be another riddle:\nIn heaps of refuse, I quietly reign,\nBut gold in the trash my summon my name.\nFind what glimmers where none should seek,\nAnd the King of the cans might come for a peak."
+          },
+          {
+            "text": "I don't know.",
+            "response": "Wrong! Think harder next time."
+          },
+          {
+            "text": "Goodbye.",
+            "response": "leave You give up on solving the riddles.",
+            "farewell": true
+          }
+        ]
+      }
+    }
+  },
+  "self_esteem_can": {
+    "greeting": "I'm just a trash can... nothing special.",
+    "options": [
+      {
+        "text": "Why are you so down?",
+        "response": "Nobody appreciates a trash can like me..."
+      },
+      {
+        "text": "You're more useful than you think!",
+        "response": "Really? Do you think so? Maybe there's more to me than I thought..."
+      },
+      {
+        "text": "Goodbye.",
+        "response": "leave You leave the self-conscious trash can to its thoughts.",
+        "farewell": true
+      }
+    ]
+  },
+  "philosophy_can": {
+    "greeting": "Tell me, traveler, what is the meaning of existence?",
+    "options": [
+      {
+        "text": "Isn't it to find happiness?",
+        "response": "Ah, happiness... but what is happiness, really?"
+      },
+      {
+        "text": "Why ask such deep questions?",
+        "response": "Because without questions, there are no answers."
+      },
+      {
+        "text": "Goodbye.",
+        "response": "leave You leave the philosophical trash can pondering life's mysteries.",
+        "farewell": true
+      }
+    ]
+  },
+  "strict_can": {
+    "greeting": "You young ones have no manners these days!",
+    "options": [
+      {
+        "text": "I'm sorry if I was rude.",
+        "response": "Apology accepted, but remember, respect is key!"
+      },
+      {
+        "text": "What's the right way to behave then?",
+        "response": "Respect, politeness, and always saying 'please' and 'thank you.'"
+      },
+      {
+        "text": "Prithee, might you kindly inform me where I may locate the King of Trash can?",
+        "response": "Young one, I fear I do not possess such trivial information."
+      },
+      {
+        "text": "Goodbye.",
+        "response": "leave You leave the strict trash can to its rules of etiquette.",
+        "farewell": true
+      }
+    ]
+  },
+  "archimecan": {
+    "greeting": "...",
+    "options": [
+      {
+        "text": "Hello?",
+        "response": "....."
+      },
+      {
+        "text": ".....",
+        "response": ".....",
+        "next": "archimedes_story"
+      }
+    ],
+    "branches": {
+      "archimedes_story": {
+        "greeting": "So here you are.",
+        "options": [
+          {
+            "text": ".....",
+            "response": "....."
+          },
+          {
+            "text": "Why do you want me?",
+            "response": "I was a part of the team from the King of Trash Can,\nHowever, I was banished here for questioning the king.\nI can no longer defy the king, but you still can! Take this key, find the dungeon, you shall know what to do once you arrive there.",
+            "inventory_add": "dungeon_key",
+            "next": "archimedes_farewell"
+          },
+          {
+            "text": "............",
+            "response": "................."
+          }
+        ],
+        "branches": {
+          "archimedes_farewell": {
+            "greeting": "Now go, my friend; it is time for your journey.",
+            "options": [
+              {
+                "text": "Got it.",
+                "response": "......"
+              },
+              {
+                "text": "Goodbye.",
+                "response": "leave I will take my leave now.",
+                "farewell": true
+              }
+            ]
+          }
+        }
+      }
+    }
+  },
+  "gang_can": {
+    "greeting": "I used to run this place, now look at me... a fallen leader.",
+    "options": [
+      {
+        "text": "What happened?",
+        "response": "We were the best, but times changed, and now... I'm just picking up trash."
+      },
+      {
+        "text": "Do you want to rebuild your gang?",
+        "response": "Yes! But we need the right people, loyal and true!"
+      },
+      {
+        "text": "Goodbye.",
+        "response": "leave You leave the trash can reminiscing about its past.",
+        "farewell": true
+      }
+    ]
+  },
+  "lost_trash_can": {
+    "greeting": "Who am I? What am I supposed to be?",
+    "options": [
+      {
+        "text": "You're a trash can, right?",
+        "response": "I guess... but it doesn't feel right."
+      },
+      {
+        "text": "Maybe you're something more.",
+        "response": "You really think so? I need to find out the truth."
+      },
+      {
+        "text": "Goodbye.",
+        "response": "leave You leave the trash can lost in thought.",
+        "farewell": true
+      }
+    ]
   }
 }
