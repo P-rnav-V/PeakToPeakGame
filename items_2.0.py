@@ -142,6 +142,7 @@ swords = [
         "multiplier": 4,
         "value": 250  # Example value for trading
     }
+
 ]
 
 
