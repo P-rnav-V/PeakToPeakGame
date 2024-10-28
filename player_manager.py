@@ -1,5 +1,7 @@
 import json
 import sys
+from inventory_manager import InventoryManager
+from item_manager import Item, EquippableItem, HealingPotion
 
 
 class Player:
@@ -11,11 +13,14 @@ class Player:
         self.gold = 50
         self.stats = {
             "health": 100,
-            "mana": 50,
-            "strength": 10
+            "attack": 10,
+            "defense": 10
         }
         self.inventory = []
-        self.equipment = {}
+        self.equipment = {
+            'weapon': None,
+            'armor': None
+        }
         self.location_id = "village_entrance"
         self.current_map = "assets/maps/mapSouth.json"
 
@@ -26,6 +31,7 @@ class Player:
         }
 
         self.player_data_path = player_data_path
+        self.inventory_manager = InventoryManager(self)
         self.load(player_data_path)  # Load player data
 
     def save(self):
@@ -37,13 +43,24 @@ class Player:
             "experience": self.experience,
             "gold": self.gold,
             "stats": self.stats,
-            "inventory": self.inventory,
-            "equipment": self.equipment,
+
+            # Convert the inventory to a list of dictionaries
+            "inventory": [item.to_dict() for item in self.inventory],
+
+            # Save the equipment (weapon and armor), ensuring they are serialized correctly
+            "equipment": {
+                "weapon": self.equipment['weapon'].to_dict() if self.equipment['weapon'] else None,
+                "armor": self.equipment['armor'].to_dict() if self.equipment['armor'] else None
+            },
+
+            # Save the player's location and map
             "location_id": self.location_id,
             "current_map": self.current_map,
+
+            # Save the player's quests
             "quests": {
-                "active_quests": [self.format_quest_for_save(q) for q in self.quests['active_quests']],
-                "completed_quests": self.quests['completed_quests']
+                "active_quests": self.quests.get("active_quests", []),
+                "completed_quests": self.quests.get("completed_quests", [])
             }
         }
 
@@ -64,8 +81,12 @@ class Player:
             self.experience = data.get('experience', self.experience)
             self.gold = data.get('gold', self.gold)
             self.stats = data.get('stats', self.stats)
-            self.inventory = data.get('inventory', [])
-            self.equipment = data.get('equipment', {})
+            self.inventory = [self.item_from_dict(item_data) for item_data in data.get("inventory", [])]
+            equipment_data = data.get('equipment', {})
+            self.equipment = {
+                'weapon': self.item_from_dict(equipment_data.get('weapon')) if equipment_data.get('weapon') else None,
+                'armor': self.item_from_dict(equipment_data.get('armor')) if equipment_data.get('armor') else None
+            }
             self.location_id = data.get('location_id', self.location_id)
             self.current_map = data.get('current_map', self.current_map)
 
@@ -75,9 +96,19 @@ class Player:
                 "completed_quests": data.get('quests', {}).get('completed_quests', [])
             }
 
+            self.inventory_manager = InventoryManager(self)
+
             print("Player data loaded successfully.")
         except (FileNotFoundError, json.JSONDecodeError):
             print(f"Error loading player data from {player_data_path}. Initializing with default values.")
+
+    def item_from_dict(self, item_data):
+        """Recreates an item (Item or EquippableItem) from a dictionary."""
+        item_type = item_data["item_type"]
+        if item_type == "weapon" or item_type == "armor":
+            return EquippableItem.from_dict(item_data)
+        else:
+            return Item.from_dict(item_data)
 
     def format_quest_for_save(self, quest):
         """Prepare quest data for saving, ensuring the quest id is included."""
@@ -109,44 +140,20 @@ class Player:
                 return 'handed_in'  # Optional state if you want to distinguish between completed and handed in quests
         return 'inactive'  # Quest not started yet
 
-    # Methods for inventory management
-    def add_item_to_inventory(self, item):
-        """Adds an item to the player's inventory."""
-        self.inventory.append(item)
-        print(f"{item} added to inventory.")
-
-        # Loop through active quests to check for fetch objectives
-        for quest in self.quests['active_quests']:
-            if quest is None:
-                print("Warning: Encountered None quest in active quests.")
-                continue  # Skip if the quest is None
-
-            for objective in quest.get('objectives', []):
-                if objective['type'] == 'fetch' and item in objective['items']:
-                    objective['progress'] += 1
-                    print(
-                        f"Progress for quest '{quest['name']}': {objective['progress']}/{objective['amount']} items collected.")
-
-                    # Check if the objective is complete
-                    if objective['progress'] >= objective['amount']:
-                        print(f"Objective for '{quest['name']}' completed!")
-                        # You can add additional logic here to mark the quest as completed
-
-        # After updating quest progress, save the player data
-        self.save()
+    def pick_item_up(self, item, current_room):
+        self.inventory_manager.add_item(item, current_room)
 
     def remove_item(self, item):
-        if item in self.inventory:
-            self.inventory.remove(item)
-            print(f"{item} removed from inventory.")
+        self.inventory_manager.remove_item(item)
 
     def check_inventory(self):
-        if self.inventory:
-            print("Your inventory contains:")
-            for item in self.inventory:
-                print(f"- {item}")
-        else:
-            print("Your inventory is empty.")
+        self.inventory_manager.check_inventory()
+
+    def has_items(self, required_items):
+        return self.inventory_manager.has_items(required_items)
+
+    def has_condition_to_unhide(self, required_items):
+        return self.inventory_manager.has_conditions_to_unhide(required_items)
 
     def move_to(self, new_location_id, new_map_file=None):
         self.location_id = new_location_id
@@ -154,15 +161,70 @@ class Player:
             self.current_map = new_map_file  # Update current map if provided
         self.save()
 
-    def has_items(self, required_items):
-        return all(item in self.inventory for item in required_items)
+    def equip_item(self, item):
+        """Equip an item if it's in the inventory and update the player's stats."""
+        if item in self.inventory:
+            print(f"Item found in inventory: {item.name}, type: {type(item)}")
+            if isinstance(item, EquippableItem):
+                if item.item_type == 'armor':
+                    self.equip_armor(item)
+                elif item.item_type == 'weapon':
+                    self.equip_weapon(item)
+            else:
+                print(f"{item.name} is not equippable.")
+        else:
+            print(f"{item.name} is not in the inventory.")
 
-    def has_condition_to_unhide(self, items):
-        if isinstance(items, str):
-            return items in self.inventory
-        elif isinstance(items, list):
-            return all(item in self.inventory for item in items)
-        return False
+    def unequip_item(self, item_type):
+        """Unequip an item of the given type (armor or weapon)."""
+        if item_type == 'armor':
+            self.unequip_armor()
+        elif item_type == 'weapon':
+            self.unequip_weapon()
+
+    def equip_armor(self, armor):
+        """Equip armor and update the player's defense stats."""
+        if armor in self.inventory:
+            self.inventory.remove(armor)
+        self.equipment['armor'] = armor
+        self.stats['defense'] += armor.stats.get('defense', 0)
+        print(f"Equipped {armor.name}. Defense is now {self.stats['defense']}.")
+
+    def unequip_armor(self):
+        """Unequip current armor and adjust defense stats."""
+        current_armor = self.equipment['armor']
+        if current_armor:
+            self.stats['defense'] -= current_armor.stats.get('defense', 0)
+            self.equipment['armor'] = None
+            print(f"Unequipped {current_armor.name}. Defense is now {self.stats['defense']}.")
+
+    def equip_weapon(self, weapon):
+        """Equip weapon and update the player's attack stats."""
+        if weapon in self.inventory:
+            self.inventory.remove(weapon)
+
+        # Equip the new weapon
+        self.equipment['weapon'] = weapon
+        self.stats['attack'] += weapon.stats.get('attack', 0)
+        print(f"Equipped {weapon.name}. Attack is now {self.stats['attack']}.")
+
+        self.save()
+
+    def unequip_weapon(self):
+        """Unequip the current weapon and adjust attack stats."""
+        current_weapon = self.equipment['weapon']
+        if current_weapon:
+            # Reduce the player's attack by the weapon's attack stat
+            self.stats['attack'] -= current_weapon.stats.get('attack', 0)
+
+            # Add the weapon back to the inventory
+            self.inventory.append(current_weapon)
+
+            # Remove the weapon from the equipment slot
+            self.equipment['weapon'] = None
+            print(f"Unequipped {current_weapon.name}. Attack is now {self.stats['attack']}.")
+
+            self.save()
 
     def display_quest_log(self, npc_list):
         print("\n=== Quest Log ===")
@@ -213,6 +275,21 @@ class Player:
         """Handle player's death."""
         print("You have succumbed to the mist...")
         sys.exit()
+
+    def use_healing_potion(self, potion_name):
+        """Uses a healing potion from the inventory and restores health."""
+        potion = next((item for item in self.inventory if isinstance(item, HealingPotion) and item.name.lower() == potion_name.lower()), None)
+
+        if potion:
+            self.inventory.remove(potion)
+            self.stats['health'] += potion.healing_amount
+            max_health = 100  # Assuming max health is 100, adjust this as necessary
+            if self.stats['health'] > max_health:
+                self.stats['health'] = max_health
+            print(f"Used {potion.name}, restored {potion.healing_amount} health. Current health: {self.stats['health']}.")
+            self.save()
+        else:
+            print(f"No {potion_name} found in inventory.")
 
     def has_active_quest(self, quest_id, quest_manager):
         """Check if the player has a given quest in their active quests."""

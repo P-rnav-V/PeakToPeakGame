@@ -22,15 +22,30 @@ class GameManager:
             self.talk_to_npc(npc_name, player, quest_manager)
 
         elif command.startswith('combat') or command in ['c', 'fight']:
-        # combat()
+            # combat()
             pass
 
         elif command.startswith("kill"):
             enemy_type = command[len("kill "):].strip()
             self.kill_enemy(player, enemy_type)
 
-        elif command in ['inventory', 'inv'] or command.startswith('check inv'):
+        elif command in ['check inv', 'inventory', 'inv'] or command.startswith('check inv'):
             player.check_inventory()
+
+        elif command.startswith('equip '):  # Adding equip command
+            item_name = command[len('equip '):].strip()
+            self.equip_item(player, item_name)  # Call the equip method
+
+        elif command.startswith('use '):  # Command to use an item
+            item_name = command[len('use '):].strip()
+            self.use_item(player, item_name)
+
+        elif command.startswith('unequip '):  # New unequip command
+            item_type = command[len('unequip '):].strip().lower()
+            if item_type in ['weapon', 'armor']:
+                self.unequip_item(player, item_type)
+            else:
+                print(f"Invalid item type to unequip: {item_type}")
 
         elif command in ['quest log', 'quests', 'ql'] or command.startswith('quest') or command.startswith('log'):
             player.display_quest_log(self.npc_name_map)
@@ -39,9 +54,13 @@ class GameManager:
             npc_name = command.replace('look at', '').strip()
             self.look_at_npc(npc_name, player)
 
-        elif command.startswith('add'):
-            item_name = command[len("add "):].strip()
-            player.add_item_to_inventory(item_name)
+        elif command in ["where am i", "where", "this location", "wai"]:
+            self.map_manager.describe_location(player, self.npc_list)
+
+        elif command.startswith('pick up'):
+            item_name = command[len("pick up "):].strip()
+            current_location = self.map_manager.get_current_location(player.location_id)
+            player.pick_item_up(item_name, current_location)
             player.save()
 
         elif command.startswith('remove'):
@@ -130,5 +149,27 @@ class GameManager:
         for npc in self.npc_list:
             if npc.dialogue_id == dialogue_id:
                 return npc.id
-
         return None
+
+    def equip_item(self, player, item_name):
+        """Handle equipping an item."""
+        if item_name:
+            player.inventory_manager.equip_item(item_name)  # Delegate to the player's InventoryManager
+        else:
+            print("Specify an item to equip.")
+
+    def use_item(self, player, item_name):
+        """Handle using an item like a potion."""
+        if "health" in item_name.lower():  # Case-insensitive check for 'potion'
+            player.use_healing_potion(item_name)
+        else:
+            print(f"Cannot use {item_name}.")
+
+    def unequip_item(self, player, item_type):
+        """Handle unequipping an item."""
+        if item_type == 'weapon':
+            player.unequip_weapon()  # Unequip the weapon
+        elif item_type == 'armor':
+            player.unequip_armor()  # If you have a method for armor
+        else:
+            print(f"No item of type {item_type} to unequip.")

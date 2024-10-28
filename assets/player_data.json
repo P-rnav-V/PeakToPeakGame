@@ -1,29 +1,78 @@
 {
-  "id": "player",
-  "name": "Oskar",
-  "level": 1,
-  "experience": 0,
-  "gold": 50,
-  "stats": {
-    "health": 40,
-    "mana": 50,
-    "strength": 10
-  },
-  "inventory": [
-    "heirloom_sword",
-    "heirloom_sword",
-    "elven_herbs",
-    "healroot",
-    "ore",
-    "laser_stone",
-    "whisperleaf"
-  ],
-  "equipment": {},
-  "location_id": "thiefs_layer",
-  "current_map": "assets/maps/mapEast.json",
-  "quests": {
-    "active_quests": [],
-    "completed_quests": [
-    ]
-  }
+    "id": "player",
+    "name": "Oskar",
+    "level": 1,
+    "experience": 0,
+    "gold": 50,
+    "stats": {
+        "health": 100,
+        "attack": 10,
+        "defense": 10
+    },
+    "inventory": [
+        {
+            "name": "Iron Sword",
+            "item_type": "weapon",
+            "description": "A sturdy iron sword.",
+            "stats": {
+                "attack": 10
+            }
+        },
+        {
+            "name": "Leather Armour",
+            "item_type": "armor",
+            "description": "A simple leather armor.",
+            "stats": {
+                "defense": 5
+            }
+        },
+        {
+            "name": "Iron Sword",
+            "item_type": "weapon",
+            "description": "A sturdy iron sword.",
+            "stats": {
+                "attack": 10
+            }
+        },
+        {
+            "name": "Iron Sword",
+            "item_type": "weapon",
+            "description": "A sturdy iron sword.",
+            "stats": {
+                "attack": 10
+            }
+        }
+    ],
+    "equipment": {
+        "weapon": null,
+        "armor": null
+    },
+    "location_id": "tavern_exterior",
+    "current_map": "assets/maps/mapSouth.json",
+    "quests": {
+        "active_quests": [],
+        "completed_quests": [
+            {
+                "name": "Bandit Hunt",
+                "description": "Kirill, a man with a mysterious past as a wanderer, mercenary, and hunter, has taken an interest in the bandits lurking in the mists. He\u2019s tasked you with tracking down and eliminating two of these dangerous criminals, a task he might have done himself in years past. The mist is treacherous, and the bandits are cunning, but with Kirill\u2019s experience guiding you, success could mean a well-earned reward.\n\n",
+                "giver_npc": "npc_kirill",
+                "objectives": [
+                    {
+                        "type": "kill",
+                        "target": "mist_bandit_south",
+                        "amount": 1,
+                        "progress": 1
+                    }
+                ],
+                "rewards": {
+                    "gold": 100,
+                    "items": [
+                        "iron_sword"
+                    ]
+                },
+                "status": "complete",
+                "id": "quest_bounty_001"
+            }
+        ]
+    }
 }

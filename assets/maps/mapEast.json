@@ -112,7 +112,8 @@
       "npc_elven_mage"
     ],
     "items": [
-      "healing_potion"
+      "healing_potion",
+      "mist_potion"
     ],
     "enemies": []
   },
@@ -124,7 +125,8 @@
       "east": "slaver_market"
     },
     "items": [
-      "bone_mingan_armor"
+      "bone_mingan_armor",
+      "health_potion"
     ],
     "npcs": [
       "npc_borte"

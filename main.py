@@ -29,6 +29,6 @@ if player:
     while True:
         command = input("Enter command (e.g., 'go north', 'talk to NPC'): ")
         print()
-        game_manager.process_command(player, quest_manager, command, )
+        game_manager.process_command(player, quest_manager, command)
 else:
     print("Error: Player data could not be loaded.")

@@ -125,7 +125,7 @@
             "north": "village_exit_north"
         },
         "npcs": [],
-        "items": ["health_potion"]
+        "items": ["healing_potion"]
     },
     "village_exit_north": {
         "id": "village_exit_north",

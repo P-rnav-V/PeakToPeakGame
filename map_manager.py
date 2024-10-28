@@ -1,5 +1,7 @@
 import json
 
+from item_manager import item_definitions
+
 
 class MapManager:
     def __init__(self, map_file):
@@ -60,8 +62,12 @@ class MapManager:
         # Display items in the room
         if location.get('items'):
             print("\nItems here:")
-            for item in location['items']:
-                print(f"  - {item}")
+            for item_id in location['items']:
+                item = item_definitions.get(item_id)  # Get the actual item object from item_definitions
+                if item:
+                    print(f"  - {item.name}")  # Print the item's name
+                else:
+                    print(f"  - Unknown item: {item_id}")  # Handle case where the item ID doesn't exist
         else:
             print("\nThere are no items here.")
 
@@ -78,7 +84,6 @@ class MapManager:
         """Move the player in a specified direction and handle inter-map transitions."""
         current_location = self.map_data[player.location_id]
         directions = current_location.get('directions', {})
-
 
         if direction in directions:
             next_location_info = directions[direction]
@@ -130,3 +135,13 @@ class MapManager:
             print("🔴  Urgent: The mist feels heavier... your body weakens!")
         else:
             print("💀  Critical: The mist is overwhelming! You must leave soon!")
+
+    def get_current_location(self, location_id):
+        location = self.map_data.get(location_id)
+
+        if location:
+            location['items'] = [item_definitions[item] for item in location['items'] if item in item_definitions]
+            return location
+        else:
+            print(f"Error: No location data found for {location_id}")
+            return None
