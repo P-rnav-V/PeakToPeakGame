@@ -2,7 +2,7 @@
     "slaver_market": {
         "id": "slaver_market",
         "name": "Karakorum Central Slaver Market",
-        "description": "You just arrived in the central slave market of Karakorum, it is a famous slave trading town in the region where nomads bring captured POWs and civilians for sale. You are confronted by the stench of corpses and loud slave traders. A slave trader approaches you and offers a reward if you bring back his runaway slave.",
+        "description": "You just arrived in the central slave market of Karakorum, it is a large market in this famous slave trading town where nomads bring captured POWs and civilians for sale. You are confronted by the stench of corpses and loud slave traders selling their latest stock. This town is a true testament to human brutality.",
         "directions": {
             "north": "nobles_house",
             "south": {
