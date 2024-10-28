@@ -82,7 +82,7 @@
             "north": "mist_world_portal",
             "south": "nobles_house",
             "east": "thiefs_layer",
-            "west": "dungeon"
+            "west": "military_barracks"
         },
         "npcs": [],
         "items": [],
@@ -114,7 +114,7 @@
         },
         "npcs": [],
         "items": [],
-        "enemies": []
+        "enemies": ["Mountain_Overlord"]
     },
     "dungeon": {
         "id": "dungeon",
